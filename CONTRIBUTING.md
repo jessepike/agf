@@ -29,27 +29,27 @@ For direct content improvements:
 
 1. Fork the repository
 2. Create a branch (`content/fix-owasp-mapping`, `content/add-nist-reference`)
-3. Make your changes to the **canonical source files** in `docs/`
+3. Make your changes in the canonical home for that content (see [Canonical Source Convention](#canonical-source-convention) below)
 4. Submit a pull request with a clear description of what you changed and why
 
 ## What's in Scope
 
 | Directory | Contributions Welcome | Notes |
 |-----------|----------------------|-------|
-| `docs/` | Yes | Framework content — the canonical source files |
-| `docs/profiles/` | Yes | Domain-specific profiles |
-| `docs/white-papers/` | Yes | Deep-dive topics |
+| `agf-docs/content/docs/` | Yes | Canonical home for living site content: Start Here, Source Guide, playbooks, overview proposals, role profiles, and transparency pages |
+| `docs/` | Yes | Canonical home for deep reference specs (`agentic-primitives.md`, `governance-decision-record.md`, `schemas/gdr.yaml`, operating model, capability layers, vocabulary) |
 | `diagrams/` | Yes | Architecture diagrams |
-| `agf-docs/` | Yes | Documentation site improvements |
+| `agf-docs/` | Yes | Documentation site layout and tooling improvements |
 | `intent.md` | Discussion only | The project philosophy. Propose changes via Discussion, not PR. |
 
 ## Content Guidelines
 
 ### Canonical Source Convention
 
-The `docs/*.md` files are the **source of truth** for all framework content. The documentation site (`agf-docs/content/docs/*.mdx`) is derived from these files.
+Ownership is split cleanly by layer per [Decision #13](DECISIONS.md):
 
-**If you're contributing content changes, edit the `docs/*.md` files.** The site MDX files will be updated to match.
+- **Living site content** (`Start Here`, `Source Guide`, `First 30 Days`, `Reference Walkthrough`, overview proposals, role profiles, and transparency pages): edit directly in **`agf-docs/content/docs/**.mdx`**.
+- **Deep reference specs & machine schemas** (`agentic-primitives.md`, `governance-decision-record.md`, `schemas/gdr.yaml`, `agentic-governance-framework.md`, `decision-intelligence.md`, `agentic-observability.md`, `shared-vocabulary.md`, `relationship-to-frameworks.md`): edit in **`docs/`**.
 
 ### Voice and Tone
 

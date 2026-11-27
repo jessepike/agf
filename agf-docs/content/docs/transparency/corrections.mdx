@@ -5,6 +5,16 @@ description: "Dated record of what AGF changed its mind about and which facts we
 
 Content pages say what is true now. This page records what they used to say and what was corrected. The full history is in the [changelog on GitHub](https://github.com/jessepike/agf/blob/main/CHANGELOG.md).
 
+## 2026-11-27
+
+### Site sync and factual corrections
+
+- **Security Profile (OWASP Agentic Top 10 & CSA ATF).** Corrected ASI06–ASI10 on the site (`Memory & Context Poisoning`, `Insecure Inter-Agent Communication`, `Cascading Failures`, `Human-Agent Trust Exploitation`, `Rogue Agents`) and aligned the five CSA ATF elements (`Identity`, `Behavior`, `Data Governance`, `Segmentation`, `Incident Response`) with the upstream specifications. Earlier site text had stale/diverged labels.
+- **GRC Profile (maturity model & control crosswalk).** Aligned the site maturity model to the D6 scale (`Non-existent → Foundation → Governed → Adaptive → Optimized`), reframed the Level 3 EU AI Act guidance as an informed design recommendation (D12), and added the NIST 800-53 Rev. 5 / ISO 27001:2022 / EU AI Act control crosswalk referenced by other pages.
+- **Reference Walkthrough (GDR examples, audit integrity & EU AI Act retention).** Updated both GDR YAML examples to match `docs/schemas/gdr.yaml` and lifecycle invariants (removing `resolved_at` from the pending record), aligned timeout transition prose with the schema, reconciled the repeat-refund threshold, preserved the resolved GDR approval on payment execution failure (recording execution failure separately rather than rolling back approval evidence), and corrected the retention note to EU AI Act Art. 19 (providers) and Art. 26(6) (deployers).
+- **Trust Ladders evidence & framing.** Separated established external research from AGF's `informed` proposal, removed an invalid comparison between Claude Code turn duration (42 min) and human task time (5 hr) from the February 2026 Anthropic study summary, and narrowed the CSA ATF comparison to task-scoped runtime demotion (noting ATF already specifies immediate demotion after critical incidents).
+- **Remaining Layer 0 / front-door alignment.** Removed leftover "architecture beneath" wording in Relationship to Frameworks, replaced remaining "prior art" instances with "existing work" (D2), and aligned the `Docs` navigation link, `index.mdx`, and `llms.txt` with D12.
+
 ## 2026-11-10
 
 ### Positioning

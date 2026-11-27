@@ -14,7 +14,7 @@ AGF: A Reference Architecture for Governed Agentic Systems
 │
 │  THE ENTRY POINT — routes readers to everything else
 │
-├── Domain Profiles (profiles/)
+├── Domain Profiles (agf-docs/content/docs/profiles/)
 │   ├── Security Profile ─────── For CISOs, security architects
 │   ├── Platform Profile ─────── For platform engineers
 │   ├── GRC Profile ──────────── For compliance officers, auditors
@@ -26,7 +26,7 @@ AGF: A Reference Architecture for Governed Agentic Systems
 │   ├── Agentic Observability ── Capability layer: SIEM for agents
 │   └── Decision Intelligence ── Capability layer: governed decision flows
 │
-├── White Papers (docs/white-papers/)
+├── Overview Proposals (agf-docs/content/docs/overview/)
 │   ├── Trust Ladders ────────── How agents earn autonomy
 │   └── The Rings Model ─────── Concentric governance architecture
 │

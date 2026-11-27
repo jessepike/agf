@@ -21,7 +21,7 @@ This repository is public. Commercial, client, employer, and strategy material g
 
 | Area | Path |
 |---|---|
-| Framework docs | `docs/` |
+| Framework deep specs | `docs/` |
 | Baselines | `docs/baseline/` |
 | Estate map | `docs/operations/estate-map.md` |
 | Research (public, dated) | `research/YYYY-MM/` |
@@ -29,13 +29,18 @@ This repository is public. Commercial, client, employer, and strategy material g
 | Decision log | `DECISIONS.md` |
 | Changelog | `CHANGELOG.md` |
 | Diagrams | `diagrams/` |
-| Site source | `agf-docs/` |
+| Site & living docs (canonical for map, playbooks, profiles) | `agf-docs/content/docs/` |
 | Backlog / status / lessons | `BACKLOG.md` / `status.md` / `lessons.md` |
 | Tooling guide | `docs/tooling-guide.md` |
 | Release playbook | `docs/release-playbook.md` |
 | Reviews (verbatim) | `docs/reviews/` |
 | Findings ledger | `docs/findings-ledger.md` |
 | Intent (sacred — read-only for agents) | `intent.md` |
+
+## Single-source-of-truth boundary (Decision #13)
+
+- **`agf-docs/content/docs/**.mdx`** is canonical for living site content: Start Here, Source Guide, playbooks, overview proposals, role profiles, and transparency pages. Edit directly there; do not maintain `.md` twins under `docs/`.
+- **`docs/`** is canonical for deep reference specifications (`agentic-primitives.md`, `governance-decision-record.md`, `schemas/gdr.yaml`, operating model, capability layers, vocabulary, relationship docs) plus governance/ops artifacts. Read `docs/agentic-primitives.md` (~200 KB) by section.
 
 ## Confidence gradient (applied to content and findings)
 
@@ -57,6 +62,7 @@ Full spec: `docs/reviews/README.md`.
 - DECISIONS.md entry for: new primitive, vocab change, semantic change, novel framing, architectural repositioning
 - CHANGELOG.md entry for any release
 - Do not commit `.private/research/` without explicit direction
+- Commit identity (set 2026-11-10): agent-initiated commits for pre-approved/low-risk work use `Claude <noreply@anthropic.com>`; changes Jesse reviews and approves use `Jesse Pike <jp@jessepike.dev>`. Agents do not commit under Jesse's name or email.
 
 ## Constraints
 

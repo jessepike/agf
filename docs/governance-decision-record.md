@@ -3,7 +3,7 @@
 **Status:** Active
 **Related decisions:** DECISIONS.md #5 (Dual-Form at Gate Boundaries), #8 (Gate Vocabulary Disambiguation), #9 (GDR as Canonical Audit Artifact)
 
-The Governance Decision Record (GDR) is AGF's canonical audit artifact at gate boundaries. It is a single record format with polymorphic content that serializes any governed runtime decision — across primitives, across domain applications, across automation modes — into a reusable, auditable form. GDR is the format that fulfills the evidence-artifact promises already made in `docs/profiles/grc-profile.md` for Primitive #8 (Governance Gates) and Primitive #11 (Trust Ladders).
+The Governance Decision Record (GDR) is AGF's canonical audit artifact at gate boundaries. It is a single record format with polymorphic content that serializes any governed runtime decision — across primitives, across domain applications, across automation modes — into a reusable, auditable form. GDR is the format that fulfills the evidence-artifact promises already made in `agf-docs/content/docs/profiles/grc.mdx` for Primitive #8 (Governance Gates) and Primitive #11 (Trust Ladders).
 
 ## What a GDR is
 
@@ -14,7 +14,7 @@ GDRs are emitted at two boundary classes (see DECISIONS.md #8):
 - **Gate Resolution** — when a Governance Gate (Primitive #8) fires and an authorizer returns one of `APPROVE / REJECT / MODIFY / DEFER / ESCALATE`
 - **Domain Outcome** — when a domain application of a gate produces a domain-specific outcome (e.g., Tool Gate emits `Authorized / Conditionally Authorized / Denied`); a Domain Outcome maps onto a Gate Resolution
 
-Ring Control Signals (`PASS / REVISE / HALT / GATE / DELEGATE / ERROR`) crossing ring boundaries continue to emit observability events per Primitive #10 (`policy_evaluated`, `gate_triggered`, `gate_resolved`, etc., as catalogued in `docs/profiles/observability-profile.md`). Observability events are the **log** that something happened; GDRs are the **record** of the decision and its reasoning. Both are emitted at gate resolution; they are not redundant.
+Ring Control Signals (`PASS / REVISE / HALT / GATE / DELEGATE / ERROR`) crossing ring boundaries continue to emit observability events per Primitive #10 (`policy_evaluated`, `gate_triggered`, `gate_resolved`, etc., as catalogued in `agf-docs/content/docs/profiles/observability.mdx`). Observability events are the **log** that something happened; GDRs are the **record** of the decision and its reasoning. Both are emitted at gate resolution; they are not redundant.
 
 ## What a GDR is not
 
@@ -40,7 +40,7 @@ A canonical YAML schema lives at `docs/schemas/gdr.yaml`. The schema enforces st
 
 ### Sensitive Content Handling
 
-Per `docs/profiles/observability-profile.md` § Known Limitations and Operational Realities, governance records MUST minimize sensitive content. GDRs follow the same principle and extend it as a normative requirement:
+Per `agf-docs/content/docs/profiles/observability.mdx` § Known Limitations and Operational Realities, governance records MUST minimize sensitive content. GDRs follow the same principle and extend it as a normative requirement:
 
 - **Inputs containing PII/PHI/financial/regulated data**: store data classifications and content hashes in the GDR; store the raw evidence in a separate access-controlled location with an opaque URI reference in the GDR.
 - **Scanner findings with embedded payloads** (e.g., a finding that includes the leaked credential value): store the finding code, severity, and a hash of the payload; do NOT embed the raw payload.
@@ -267,11 +267,11 @@ GDR formalizes the format for evidence artifacts AGF has already promised in oth
 
 | Existing artifact / promise | Source | GDR's relationship |
 |---|---|---|
-| Gate resolution records, evidence packages, human decision records, override logs (Primitive #8) | `docs/profiles/grc-profile.md` Evidence Artifacts table | GDR IS the format for the resolution / human-decision / override records. **Gate trigger records** (the event that a gate was fired) are observability events per Primitive #10 (`gate_triggered`), NOT GDRs. The `gate_triggered` event creates the corresponding `pending` GDR; on resolution, the `gate_resolved` event references the GDR by `decision_id`. |
-| Trust level history, promotion/demotion records, calibration justifications (Primitive #11) | `docs/profiles/grc-profile.md` Evidence Artifacts table | GDR IS the format for promotion/demotion records. |
-| `gate_triggered`, `gate_resolved` observability events (Primitive #10) | `docs/profiles/observability-profile.md` Governance events | Observability events log THAT a decision occurred (and its enum value). GDRs RECORD the decision with full reasoning. Both emitted at gate resolution; not redundant. The event references the GDR by `decision_id`. |
+| Gate resolution records, evidence packages, human decision records, override logs (Primitive #8) | `agf-docs/content/docs/profiles/grc.mdx` Evidence Artifacts table | GDR IS the format for the resolution / human-decision / override records. **Gate trigger records** (the event that a gate was fired) are observability events per Primitive #10 (`gate_triggered`), NOT GDRs. The `gate_triggered` event creates the corresponding `pending` GDR; on resolution, the `gate_resolved` event references the GDR by `decision_id`. |
+| Trust level history, promotion/demotion records, calibration justifications (Primitive #11) | `agf-docs/content/docs/profiles/grc.mdx` Evidence Artifacts table | GDR IS the format for promotion/demotion records. |
+| `gate_triggered`, `gate_resolved` observability events (Primitive #10) | `agf-docs/content/docs/profiles/observability.mdx` Governance events | Observability events log THAT a decision occurred (and its enum value). GDRs RECORD the decision with full reasoning. Both emitted at gate resolution; not redundant. The event references the GDR by `decision_id`. |
 | `Final Decision` and `Approval` nodes in the Risk Decision Graph (RDG) | `docs/decision-intelligence.md` Risk Decision Graph | The RDG is AGF's rich internal reasoning substrate (claims, beliefs, evidence relationships, scenarios). The GDR is the externally shareable serialization of the Final Decision + Approval nodes plus their supporting context. RDG holds the full graph; GDR is the export format for governance handoffs. |
-| Verification decision records (pass/revise/fail per output) for Primitive #1 | `docs/profiles/grc-profile.md` Evidence Artifacts table | NOT a GDR. Verification records are produced inside Ring 1 by the Verifier as part of normal output verification — they are observability event records, not gate-boundary decisions. Distinct artifact class. |
+| Verification decision records (pass/revise/fail per output) for Primitive #1 | `agf-docs/content/docs/profiles/grc.mdx` Evidence Artifacts table | NOT a GDR. Verification records are produced inside Ring 1 by the Verifier as part of normal output verification — they are observability event records, not gate-boundary decisions. Distinct artifact class. |
 
 The current promotion ships GDR + the canonical schema. Cross-doc integration passes (updating grc-profile evidence table to reference GDR, adding GDR id references to observability event payloads, RDG export format spec) are tracked as backlog items.
 
@@ -280,10 +280,10 @@ The current promotion ships GDR + the canonical schema. Cross-doc integration pa
 GDRs provide evidence in support of regulatory record-keeping and decision-documentation requirements. They do not by themselves satisfy these requirements; the host organization's overall governance program does. Specific regulatory mappings:
 
 - **EU AI Act Art. 14 (Human Oversight)** — GDRs capture the authorizer identity, evidence presented, and decision rationale for gates that satisfy Art. 14 oversight requirements. This is GDR's primary EU AI Act mapping.
-- **EU AI Act Art. 12 (Record-keeping)** — Art. 12 mandates **automatic event recording throughout the high-risk system's lifecycle** (continuous telemetry, not governance decision records). The primary AGF mapping for Art. 12 is therefore **Agentic Observability** events (Primitive #10), not GDRs. GDRs *complement* the Art. 12 event log by serializing the governance-decision context at gate boundaries; the host organization satisfies Art. 12 through observability-event retention and integrity controls. See `docs/profiles/observability-profile.md` for the canonical Art. 12 evidence story.
+- **EU AI Act Art. 12 (Record-keeping)** — Art. 12 mandates **automatic event recording throughout the high-risk system's lifecycle** (continuous telemetry, not governance decision records). The primary AGF mapping for Art. 12 is therefore **Agentic Observability** events (Primitive #10), not GDRs. GDRs *complement* the Art. 12 event log by serializing the governance-decision context at gate boundaries; the host organization satisfies Art. 12 through observability-event retention and integrity controls. See `agf-docs/content/docs/profiles/observability.mdx` for the canonical Art. 12 evidence story.
 - **NIST AI RMF MANAGE 4.1** — GDRs document override decisions, appeal outcomes, incident-response gates, and change-management approvals that fall under MANAGE 4.1's scope.
 - **ISO/IEC 42001** — GDRs support the **documented information** requirements (Clause 7.5) and the **operational planning and control** requirements (Clause 8.1) where governance decisions are operational outputs that need to be evidenced. GDRs do **not** map to Clause 9.3 (Management Review) — that clause requires top management to review the entire AI Management System (AIMS) at planned intervals; a runtime governance decision record is an operational output, not a systemic management-review mechanism. <Confidence level="informed">ISO 42001 clause numbers used here are mapped from Annex SL where applicable. Annex A controls (which are AI-specific and not in Annex SL) are NOT yet independently verified against the published ISO 42001 text; the broader Annex A crosswalk is queued in `BACKLOG.md` as a pre-v0.3 standards-fidelity audit item.</Confidence>
-- **AICM** — where AICM controls require documented governance decisions, GDRs provide a consistent format. Specific control crosswalks live in `docs/profiles/grc-profile.md`.
+- **AICM** — where AICM controls require documented governance decisions, GDRs provide a consistent format. Specific control crosswalks live in `agf-docs/content/docs/profiles/grc.mdx`.
 
 The GDR schema does not encode any single regulatory framework's vocabulary; it carries the decision content, and crosswalks between GDR fields and regulatory fields are produced per regime.
 

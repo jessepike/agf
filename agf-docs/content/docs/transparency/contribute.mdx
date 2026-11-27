@@ -13,7 +13,7 @@ The [canonical `CONTRIBUTING.md`](https://github.com/jessepike/agf/blob/main/CON
 |---|---|
 | Ask a question or discuss an experience | [GitHub Discussions](https://github.com/jessepike/agf/discussions) |
 | Report a factual error or broken reference | [GitHub Issues](https://github.com/jessepike/agf/issues) |
-| Propose a content change | Pull request against `docs/*.md` (canonical source) |
+| Propose a content change | Pull request against `agf-docs/content/docs/**.mdx` (living site pages & profiles) or `docs/*.md` (deep specs) |
 | Challenge a claim or framework decision | [Discussion under "Challenge & Critique"](https://github.com/jessepike/agf/discussions) |
 | Propose a change to `intent.md` | Discussion only — `intent.md` is sacred |
 
@@ -29,18 +29,20 @@ The [canonical `CONTRIBUTING.md`](https://github.com/jessepike/agf/blob/main/CON
 
 | Directory | Contributions welcome | Notes |
 |---|---|---|
-| `docs/` | Yes | Framework content — the canonical source files |
-| `docs/profiles/` | Yes | Domain-specific profiles (security, GRC, platform, AI engineering, observability) |
-| `docs/white-papers/` | Yes | Deep-dive topics |
+| `agf-docs/content/docs/` | Yes | Canonical home for living site content: Start Here, Source Guide, playbooks, overview proposals, role profiles, and transparency pages |
+| `docs/` | Yes | Canonical home for deep reference specs (`agentic-primitives.md`, `governance-decision-record.md`, `schemas/gdr.yaml`, operating model, capability layers, vocabulary) |
 | `diagrams/` | Yes | Architecture diagrams |
-| `agf-docs/` | Yes | Documentation site improvements |
+| `agf-docs/` | Yes | Documentation site layout and tooling improvements |
 | `intent.md` | Discussion only | Project philosophy. Propose changes via Discussion, not PR. |
 
 ## Content conventions
 
 ### Canonical source
 
-Edit `docs/*.md` files (the canonical source). The site MDX files (`agf-docs/content/docs/*.mdx`) are derived. If you submit a PR against an `.mdx` file, it will be redirected to the canonical source.
+Ownership is split by layer per [Decision #13](/docs/transparency/decisions):
+
+- Edit living site content (`Start Here`, `Source Guide`, playbooks, overview proposals, role profiles, and transparency pages) directly in **`agf-docs/content/docs/**.mdx`**.
+- Edit deep reference specifications and machine schemas (`agentic-primitives.md`, `governance-decision-record.md`, `schemas/gdr.yaml`, capability layers, vocabulary) in **`docs/`**.
 
 ### Voice
 

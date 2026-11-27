@@ -56,11 +56,11 @@ AGF is a reference architecture and operating model for organizations developing
 | First-time reader | `docs/agf-reference-architecture.md` | Tour of the whole framework |
 | 30-day starter | `agf-docs/content/docs/overview/first-30-days.mdx` | Minimum Viable Control workplan |
 | End-to-end walkthrough | `agf-docs/content/docs/overview/reference-walkthrough.mdx` | Refund scenario across Rings 0–3 with GDR examples |
-| CISO / Security | `docs/profiles/security-profile.md` | Threat surface, primitive-to-control mapping, three-level security |
-| GRC / Compliance | `docs/profiles/grc-profile.md` | Standards crosswalks, evidence artifacts (GDR), maturity criteria |
-| Platform / SRE | `docs/profiles/platform-profile.md` | Deployment modes, observability profile, agent SRE |
-| AI Engineering | `docs/profiles/ai-engineering-profile.md` | Composition patterns, Rings, primitive composition |
-| Observability | `docs/profiles/observability-profile.md` | OTel-aligned event taxonomy, three-layer observability |
+| CISO / Security | `agf-docs/content/docs/profiles/security.mdx` | Threat surface, OWASP/ATF mapping, three-level security |
+| GRC / Compliance | `agf-docs/content/docs/profiles/grc.mdx` | Standards alignment, control crosswalks, evidence artifacts (GDR), maturity |
+| Platform / SRE | `agf-docs/content/docs/profiles/platform.mdx` | Deployment modes, MCP integration, cost of governance |
+| AI Engineering | `agf-docs/content/docs/profiles/ai-engineering.mdx` | Composition patterns, Rings, primitive composition |
+| Observability | `agf-docs/content/docs/profiles/observability.mdx` | OTel-aligned event taxonomy, three-layer observability |
 
 The framework's top-level operating model (`docs/agentic-governance-framework.md`) defines five governance functions — Discover, Assess, Govern, Monitor, Evolve — and provides agent lifecycle, risk classification, persona model, and enterprise integration points.
 

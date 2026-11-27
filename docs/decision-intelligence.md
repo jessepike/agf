@@ -4,7 +4,6 @@
 **Last updated:** 2026-03-19
 **Terminology:** [Shared Vocabulary](shared-vocabulary.md)
 **Relationship:** A **Governed Decision Flow** built on the Agentic Primitives framework — Ring 0 through Ring 2 applied to risk-bearing decisions, with Ring 3 learning across decision cases over time.
-**Detailed architecture:** `research/vision/decision-intelligence-platform-vision.md` (consolidated from 10+ session documents)
 
 ---
 
@@ -16,9 +15,7 @@
 4. [Key Patterns](#key-patterns) — Risk Decision Graph, Belief Layer, Challenger, Multi-Agent Governance
 5. [Architecture Through the Rings](#architecture-through-the-rings)
 6. [Zero Trust for Decision Systems](#zero-trust-for-decision-systems)
-7. [Build Sequence](#build-sequence)
-8. [Threads to Current Work](#threads-to-current-work)
-9. [Open Questions](#open-questions)
+7. [Open Questions](#open-questions)
 
 ---
 
@@ -353,79 +350,12 @@ These map to Primitive #15 (Adversarial Robustness) applied specifically to the 
 
 ---
 
-## Build Sequence (Directional)
-
-Each phase implements additional primitives and ring capabilities:
-
-### Phase 1 — Assessment Pipeline (Current)
-
-**What's built:** Headless governance intelligence pipeline. Document in, structured assessment out. Verification layer in shadow mode.
-
-**Primitives active:** Structured Output (#5), early Provenance (#6), early Policy as Code (#9), Separation of Producer/Verifier (#1), Validation Loops (#2), Error Handling (#13), Event-Driven Observability (#10)
-
-**Ring coverage:** Ring 0 (built), Ring 1 (partially built — verification spec), Ring 2 (minimal — framework mapping)
-
-### Phase 2 — Defensible Decision Core
-
-**Build:** Case intake, entity/evidence/claim capture, belief layer, policy tests, decision recommendation, approvals, memo export.
-
-**New primitives:** Full Governance Gates (#8), full Policy as Code (#9), Identity & Attribution (#14), Transaction Control (#16)
-
-**Ring coverage:** Ring 0 + Ring 1 + Ring 2 (full Governed Decision Flow)
-
-### Phase 3 — Challenger and Replay
-
-**Build:** Counterclaims, belief revision history, review triggers, replay views, prior-case references.
-
-**New primitives:** Full Adversarial Critique (#4), Adversarial Robustness (#15)
-
-### Phase 4 — Quantified Decisioning
-
-**Build:** FAIR factor models, Monte Carlo simulation, scenario comparison, threshold-based escalation.
-
-### Phase 5 — Portfolio Intelligence
-
-**Build:** Cross-case analytics, control effectiveness trends, recurring policy conflict detection, reusable parameter baselines.
-
-**New primitives:** Full Self-Improving Cycles (#3), Memory-Augmented Reasoning (#12), Trust Ladders (#11)
-
-**Ring coverage:** Ring 3 (learning system) fully operational
-
-Each phase should be funded by the previous phase's revenue or a funding event.
-
----
-
-## Threads to Current Work
-
-| Current Work | Connection | Status |
-|-------------|-----------|--------|
-| AI Risk Tools assessment pipeline | Phase 1 — document in, structured assessment out. Ring 0 + partial Ring 1. | Built |
-| Pipeline verification spec (v0.3) | Event envelope, artifact lineage, gate logic — engineering primitives for Ring 1 and observability fabric. | Specified |
-| Agentic Primitives framework | Decision Intelligence is a Governed Decision Flow — the composition pattern for Ring 0 + Ring 1 + Ring 2 applied to risk-bearing decisions. | Defined (19 primitives, rings model, zero trust) |
-| Agentic Observability concept | Decision Intelligence produces decisions and emits events. Observability monitors the decision agents, detects quality degradation and adversarial patterns, and provides the security monitoring layer. | Concept stage |
-
----
-
-## Case Type Wedge Strategy
-
-Build in this order:
-
-1. **AI Use Case Governance** ← Phase 1 (current pipeline)
-2. **Security Architecture Review** — best fit for repeatability and enterprise depth
-3. **Policy Exception / Compensating Control Case** — best fit for governance workflows
-4. **Third-Party Vendor Risk Decisions** — best fit for expansion
-
-Do not start broader than this.
-
----
-
 ## Open Questions
 
-- **Belief layer complexity vs. adoption:** Is the belief layer too conceptually novel for enterprise buyers to understand and trust? Or is it the thing that makes them buy? The revision cascade is the most powerful capability — but also the hardest to explain.
-- **Case type breadth vs. depth:** How many case types before the platform is credible? One deep (AI governance) may beat four shallow.
-- **Relationship to Agentic Observability:** Shared primitives, distinct products, eventual convergence. Decision Intelligence produces decisions and emits events. Observability consumes those events for monitoring, security detection, and learning. The Agentic Observability layer IS the security monitoring layer for Decision Intelligence.
-- **Graph storage timing:** When does Postgres-first hit its limits and graph projection becomes necessary? Case-bound-first design defers this, but cross-case intelligence (Phase 5) may force it.
-- **Revenue gate per phase:** Phase 1 has a revenue model. Phase 2+ needs either customer pull or funding. What's the trigger?
+- **Belief layer complexity vs. adoption:** Is the belief layer too conceptually novel for enterprise teams to understand and trust, or is it the core reason to adopt structured decision intelligence? The revision cascade is the most powerful capability — but also the hardest to explain.
+- **Case type breadth vs. depth:** How many decision domains should an initial deployment cover before expanding? One deep domain (such as AI governance reviews) may beat four shallow ones.
+- **Relationship to Agentic Observability:** Shared primitives, distinct capability layers, eventual convergence. Decision Intelligence produces decisions and emits events. Observability consumes those events for monitoring, security detection, and learning. The Agentic Observability layer IS the security monitoring layer for Decision Intelligence.
+- **Graph storage timing:** When does relational-first storage hit its limits and graph projection become necessary? Case-bound-first design defers this, but cross-case intelligence (Phase 5) may force it.
 - **Zero trust overhead:** How much does evidence integrity verification (source authentication, tampering detection, grounding verification) add to per-assessment cost and latency? Is this a Trust Ladder candidate — full verification early, relaxed for trusted document sources?
 - **Ring deployment mode for interactive review:** When a human reviewer is interacting with the decision system (reviewing evidence, challenging claims, modifying beliefs), is that wrapper mode or middleware mode? Likely middleware — the human's actions are interrupt points in the decision graph.
 

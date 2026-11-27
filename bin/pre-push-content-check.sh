@@ -45,60 +45,8 @@ fi
 echo "[content-check] Running single-model lightweight check (claude -p)..."
 echo ""
 
-# Use a temp file for the response to avoid heredoc parsing snags.
+# Use temp files for the prompt and response to avoid heredoc expansion snags.
 TMP_RESPONSE="$(mktemp -t agf-precheck.XXXXXX)"
-trap 'rm -f "$TMP_RESPONSE"' EXIT
-
-# Single-model prompt. Tight scope: only flag Critical/High findings against
-# AGF's well-defined dimensions. The prompt is deliberately narrow so the model
-# doesn't try to redo a full audit.
-claude -p --output-format json --allowedTools "Read,Grep,Glob" - >"$TMP_RESPONSE" <<'PROMPT' || true
-You are running an AGF pre-push lightweight content check. You have NO prior
-context on this session.
-
-1. Read the AGF review rubric: docs/reviews/README.md (8-dim rubric, severity ×
-   confidence grid, F-ID schema).
-2. Read the AGF primer for context: docs/agf-primer.md.
-3. Read each of the changed canonical doc files listed below.
-4. Check for Critical or High severity findings ONLY. Lower severity is out of
-   scope for the pre-push gate — the full /agf-audit handles those.
-
-Look specifically for:
-- Broken or invented standards crosswalks (clause numbers, control IDs)
-- Confidence-marker errors on novel claims (unmarked, or wrong level)
-- Vocabulary drift from shared-vocabulary.md
-- Internal contradictions with DECISIONS.md or canonical docs
-- Defensibility-load-bearing assertions without evidence
-
-Files changed in this push:
-__FILES_LIST__
-
-Do NOT suggest features, additions, or scope expansion. Only flag Critical or
-High severity defects. Mechanical issues (broken links, lint, slugs) are
-already handled by other steps — skip them.
-
-Output a JSON object:
-{
-  "verdict": "pass" | "block",
-  "findings": [
-    {
-      "severity": "Critical" | "High",
-      "file": "docs/...",
-      "line_or_section": "...",
-      "issue": "...",
-      "fix": "..."
-    }
-  ]
-}
-
-If you find no Critical or High issues, return verdict "pass" with empty
-findings array.
-PROMPT
-
-# Substitute the file list (claude -p heredoc doesn't expand shell vars).
-# Re-run with the file list inline if the response file is empty (the heredoc
-# above passes the literal __FILES_LIST__ token; we need to actually inject).
-# Simpler: rebuild the prompt file with sed substitution.
 PROMPT_FILE="$(mktemp -t agf-precheck-prompt.XXXXXX)"
 trap 'rm -f "$TMP_RESPONSE" "$PROMPT_FILE"' EXIT
 
@@ -132,7 +80,7 @@ Output a JSON object:
   "findings": [
     {
       "severity": "Critical" | "High",
-      "file": "docs/...",
+      "file": "docs/... or agf-docs/content/docs/...",
       "line_or_section": "...",
       "issue": "...",
       "fix": "..."

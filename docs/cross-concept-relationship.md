@@ -6,7 +6,7 @@
 
 ## The Question
 
-AGF produces three major concept areas: Agentic Primitives, Decision Intelligence, and Agentic Observability. How do they relate? Are they one product? Two? Three? A platform? Adjacent offerings?
+AGF defines three major architectural areas: Agentic Primitives, Decision Intelligence, and Agentic Observability. How do they relate, what do they share, and where should organizations adopt them separately vs. together?
 
 ---
 
@@ -17,20 +17,20 @@ AGF produces three major concept areas: Agentic Primitives, Decision Intelligenc
 │                   AGF Reference Architecture                     │
 │                   (19 Primitives, Rings Model)                   │
 │                                                                  │
-│  The shared foundation. Every capability layer builds on this.   │
+│  The shared vocabulary. Every capability layer builds on this.   │
 └──────────────────────────┬──────────────────────────────────────┘
                            │
               ┌────────────┼────────────────┐
               │            │                │
               ▼            ▼                ▼
 ┌──────────────────┐ ┌──────────────┐ ┌──────────────────────┐
-│   Decision       │ │   Agentic    │ │   Commercial         │
+│   Decision       │ │   Agentic    │ │   Applied            │
 │   Intelligence   │ │ Observability│ │   Implementations    │
 │                  │ │              │ │                      │
-│ Governed Decision│ │ SIEM for     │ │ Risk Tools, Consulting│
-│ Flows for risk-  │ │ Agents —     │ │ Custom governance     │
-│ bearing decisions│ │ monitoring,  │ │ systems built on      │
-│                  │ │ detection,   │ │ the framework         │
+│ Governed Decision│ │ SIEM for     │ │ Tools, platforms,    │
+│ Flows for risk-  │ │ Agents —     │ │ and governance       │
+│ bearing decisions│ │ monitoring,  │ │ programs built on    │
+│                  │ │ detection,   │ │ the framework        │
 │ Ring 0+1+2       │ │ response     │ │                      │
 │ applied to       │ │              │ │                      │
 │ decisions        │ │ Event fabric │ │                      │
@@ -93,32 +93,22 @@ These are **distinct but symbiotic capability layers:**
 
 **Key principle:** They are independently valuable. An organization can deploy Agentic Observability without Decision Intelligence (to monitor any agentic system). An organization can deploy Decision Intelligence without a dedicated Agentic Observability product (using the event fabric built into the primitives). But together, they are significantly more powerful.
 
-### 3. Commercial Implementations (Applied Layer)
+### 3. Applied Implementations
 
-Products and services built on the framework:
+Systems and practices built on the framework select primitives appropriate to their risk profile:
 
-| Implementation | Primary Composition Pattern | Primitives Used |
-|---------------|---------------------------|----------------|
-| **AI Risk Tools** (assessment pipeline) | Governed Decision Flow (DI, Ring 0+1+2) | #1, #2, #5, #6, #7, #8, #9, #10, #13, #14 |
-| **Governance consulting** | Framework + profiles applied to client context | All primitives as assessment criteria |
-| **Agent monitoring product** | Agentic Observability (event fabric + Ring 3) | #10, #11, #15, #3 |
-| **Custom governance systems** | Variable — depends on client need | Selective primitives per use case |
+| Implementation Pattern | Primary Composition Pattern | Primitives Used |
+|-----------------------|---------------------------|----------------|
+| **Risk-bearing decision pipeline** | Governed Decision Flow (DI, Ring 0+1+2) | #1, #2, #5, #6, #7, #8, #9, #10, #13, #14 |
+| **Governance advisory / assessment** | Framework + role profiles applied to org context | All primitives as diagnostic criteria |
+| **Agent monitoring / telemetry layer** | Agentic Observability (event fabric + Ring 3) | #10, #11, #15, #3 |
+| **Custom governed workflows** | Variable — depends on risk tier | Selective primitives per use case |
 
 ---
 
-## Product Strategy Implications
+## Architectural Boundaries: What They Share vs. Where They Differ
 
-### One Platform vs. Separate Products
-
-**The framework is one thing.** AGF — the reference architecture, the primitives, the profiles — is a unified publication. It is thought leadership and community contribution.
-
-**The implementations may be separate products.** Decision Intelligence (a governed decision platform) and Agentic Observability (a monitoring/detection platform) serve different buyers, have different sales motions, and solve different problems. They share architecture but not necessarily packaging.
-
-**The recommended approach:**
-
-1. **Publish the framework as one unified body of work** — the reference architecture, primitives, profiles, and white papers. This is the thought leadership layer.
-2. **Build products selectively** — each implementation focuses on one composition pattern and serves one buyer. The AI Risk Tools pipeline is a Decision Intelligence product. A pipeline observatory would be an Agentic Observability product.
-3. **Let the framework create cross-sell** — an organization that adopts DI for risk decisions will naturally want AO for monitoring those decisions. The shared vocabulary and architecture make the bridge obvious.
+Decision Intelligence and Agentic Observability share the same primitives, Rings Model, event envelope, identity context (#14), Policy as Code (#9), Trust Ladders (#11), and security posture, but serve different operational teams and can be adopted independently.
 
 ### What They Share
 
@@ -136,10 +126,9 @@ Products and services built on the framework:
 
 | Dimension | Decision Intelligence | Agentic Observability |
 |-----------|----------------------|-----------------------|
-| **Buyer** | Risk managers, compliance officers, governance leads | Platform engineering, SRE, SOC, CISO |
+| **Primary audience** | Risk managers, compliance officers, governance leads | Platform engineering, SRE, SOC, CISO |
 | **Problem** | "Our risk decisions are manual, slow, and poorly documented" | "We can't see what our agents are doing or prove they're governed" |
-| **Moat** | Structured decision persistence — the accumulated graph of how an organization makes decisions | SIEM-for-agents intelligence — correlation across quality, security, and governance domains |
-| **Revenue model** | Per-decision or per-case | Per-event-volume or per-agent |
+| **Core value** | Structured decision persistence — the accumulated graph of how an organization makes decisions | SIEM-for-agents intelligence — correlation across quality, security, and governance domains |
 | **Build complexity** | Higher (belief layer, RDG, multi-agent pipeline) | Medium (event ingestion, correlation, dashboards, playbooks) |
 
 ---

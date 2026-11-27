@@ -94,7 +94,7 @@ export default function Home() {
             <Link href="/docs/reference/source-guide" className="hover:text-stone-800 transition-colors">
               Sources
             </Link>
-            <Link href="/docs/overview/what-is-agf" className="hover:text-stone-800 transition-colors">
+            <Link href="/docs" className="hover:text-stone-800 transition-colors">
               Docs
             </Link>
             <a

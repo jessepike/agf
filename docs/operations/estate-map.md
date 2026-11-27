@@ -1,6 +1,6 @@
 # AGF Estate Map
 
-**Last verified:** 2026-10-28
+**Last verified:** 2026-11-27
 
 This page shows how the AGF source, GitHub, Vercel, the public site, and the local folders fit together. This repository is the single home for AGF. If anything below stops being true, fix this page in the same commit.
 
@@ -27,15 +27,16 @@ https://agf.jessepike.dev  (production custom domain)
 - The local pre-push hook (`.githooks/pre-push`, enabled with `git config core.hooksPath .githooks`) runs lint, link, and build checks before a push.
 - `llms.txt` at the site root carries nearly the full doc set for machine readers.
 
-## How content moves inside the repo
+## How content is owned inside the repo (Decision #13)
 
-| Source of truth | Published copy | How it gets there |
+| Content class | Canonical home | How it publishes |
 |---|---|---|
-| `docs/*.md`, `docs/profiles/*.md`, `docs/white-papers/*.md` | `agf-docs/content/docs/**.mdx` | `agf-docs/scripts/sync-content.sh`, then hand edits for MDX components |
-| `diagrams/*.png` | `agf-docs/public/diagrams/` | `bin/sync-to-site.sh` |
-| `CHANGELOG.md`, `DECISIONS.md`, `GOVERNANCE.md` | `agf-docs/content/docs/transparency/` | manual sync |
+| Living site content (Start Here, Source Guide, playbooks, overview proposals, role profiles, transparency) | `agf-docs/content/docs/**.mdx` | Published directly by Next.js / Fumadocs (no `.md` twins under `docs/`) |
+| Deep reference specs & schemas (`agentic-primitives.md`, `governance-decision-record.md`, `schemas/gdr.yaml`, operating model, capability layers, vocabulary) | `docs/*.md`, `docs/schemas/` | Concise web entry points in `agf-docs/content/docs/reference/` and `resources/` summarize and link to GitHub; drift monitored by `bin/drift-report.mjs` |
+| Diagrams | `diagrams/*.png` | Mirrored to `agf-docs/public/diagrams/` via `bin/sync-to-site.sh` |
+| Root governance logs | `CHANGELOG.md`, `DECISIONS.md`, `GOVERNANCE.md` | Summarized manually in `agf-docs/content/docs/transparency/` |
 
-Only what is under `agf-docs/` is published. Everything else in the repo is public on GitHub but not on the site.
+`agf-docs/scripts/sync-content.sh` was retired on 2026-11-27 (Decision #13). Only what is under `agf-docs/` is published on the site. Everything else in the repo is public on GitHub.
 
 ## What is in the repo
 

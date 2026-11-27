@@ -48,22 +48,19 @@ function getAllFiles(dir, ext, results = []) {
   return results;
 }
 
+// Deep-spec docs/*.md → site summary MDX pairs (Decision #13).
+// Living site pages (Start Here, Source Guide, playbooks, profiles, overview proposals)
+// live canonically in agf-docs/content/docs/ and are intentionally not paired here.
 const KNOWN_MAPPINGS = {
   "agentic-primitives.md": "reference/primitives.mdx",
   "shared-vocabulary.md": "resources/vocabulary.mdx",
-  "agf-reference-architecture.md": "reference/governance-framework.mdx",
-  "agentic-governance-framework.md": "overview/what-is-agf.mdx",
+  "agf-reference-architecture.md": "overview/what-is-agf.mdx",
+  "agentic-governance-framework.md": "reference/governance-framework.mdx",
   "decision-intelligence.md": "reference/decision-intelligence.mdx",
-  "agentic-observability.md": "reference/observability-concept.mdx",
+  "agentic-observability.md": "reference/agentic-observability.mdx",
   "governance-decision-record.md": "reference/governance-decision-record.mdx",
   "relationship-to-frameworks.md": "reference/relationship-to-frameworks.mdx",
   "cross-concept-relationship.md": "resources/relationship-model.mdx",
-  // Profiles
-  "profiles/security-profile.md": "profiles/security.mdx",
-  "profiles/grc-profile.md": "profiles/grc.mdx",
-  "profiles/platform-profile.md": "profiles/platform.mdx",
-  "profiles/compliance-profile.md": "profiles/ai-engineering.mdx",
-  "profiles/ai-engineering-profile.md": "profiles/ai-engineering.mdx",
 };
 
 function slugify(s) {
@@ -102,24 +99,12 @@ function findMdxForCanonical(canonicalRelPath) {
   return null;
 }
 
-// --- Gather canonical docs ---
+// --- Gather deep-spec canonical docs (top-level mapped specs in docs/) ---
 const canonicalFiles = [];
-for (const entry of readdirSync(DOCS_DIR)) {
-  const full = join(DOCS_DIR, entry);
-  if (entry.endsWith(".md") && statSync(full).isFile()) {
-    canonicalFiles.push({ rel: entry, full });
-  }
-}
-// Profiles subdirectory
-const profilesDir = join(DOCS_DIR, "profiles");
-if (existsSync(profilesDir)) {
-  for (const entry of readdirSync(profilesDir)) {
-    if (entry.endsWith(".md")) {
-      canonicalFiles.push({
-        rel: `profiles/${entry}`,
-        full: join(profilesDir, entry),
-      });
-    }
+for (const rel of Object.keys(KNOWN_MAPPINGS)) {
+  const full = join(DOCS_DIR, rel);
+  if (existsSync(full) && statSync(full).isFile()) {
+    canonicalFiles.push({ rel, full });
   }
 }
 

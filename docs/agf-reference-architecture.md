@@ -371,12 +371,12 @@ Not everything carries the same certainty:
 
 | If you are... | Start with... |
 |--------------|---------------|
-| A CISO or security architect | **[Security Profile](../profiles/security-profile.md)** — Threat modeling, OWASP mappings, MITRE ATLAS alignment, red team scenarios, incident response playbooks |
-| A platform or infrastructure engineer | **[Platform Profile](../profiles/platform-profile.md)** — Deployment modes, Mode Selection Matrix, environment architecture, MCP integration, cost of governance |
-| A compliance officer or auditor | **[GRC Profile](../profiles/grc-profile.md)** — Regulatory mappings, control crosswalks, maturity model, risk classification, evidence guides |
-| An AI engineer building agents | **[AI Engineering Profile](../profiles/ai-engineering-profile.md)** — Full primitive catalog, 5-phase implementation priority, composition patterns, tensions |
-| An SRE or detection engineer | **[Observability Profile](../profiles/observability-profile.md)** — Event architecture, correlation rules, playbooks, zero trust monitoring |
-| An executive or business owner | **This document** — plus the [GRC Profile](../profiles/grc-profile.md) for regulatory evidence |
+| A CISO or security architect | **[Security Profile](../agf-docs/content/docs/profiles/security.mdx)** — Threat modeling, OWASP mappings, three-level security model |
+| A platform or infrastructure engineer | **[Platform Profile](../agf-docs/content/docs/profiles/platform.mdx)** — Deployment modes, Mode Selection Matrix, environment architecture, MCP integration, cost of governance |
+| A compliance officer or auditor | **[GRC Profile](../agf-docs/content/docs/profiles/grc.mdx)** — Regulatory mappings, control crosswalks, maturity model, evidence guides |
+| An AI engineer building agents | **[AI Engineering Profile](../agf-docs/content/docs/profiles/ai-engineering.mdx)** — Primitives, composition patterns, tensions, checklists |
+| An SRE or detection engineer | **[Observability Profile](../agf-docs/content/docs/profiles/observability.mdx)** — Event architecture, correlation rules, playbooks, zero trust monitoring |
+| An executive or business owner | **This document** — plus the [GRC Profile](../agf-docs/content/docs/profiles/grc.mdx) for regulatory evidence |
 
 ### Deep-Dive Topics
 
@@ -385,8 +385,8 @@ These explore specific aspects of the framework in depth:
 - **[Agentic Primitives](agentic-primitives.md)** — The full 19-primitive catalog with complete patterns, tensions, deployment modes, security architecture, and existing work mapping
 - **[Agentic Observability](agentic-observability.md)** — The SIEM pattern for agents: event architecture, correlation engine, playbooks, maturity model
 - **[Decision Intelligence](decision-intelligence.md)** — Governed decision flows: Risk Decision Graph, Belief Layer, revision cascade, multi-agent decision pipeline
-- **[Trust Ladders](white-papers/trust-ladders.md)** — How agentic systems earn autonomy through demonstrated performance
-- **[The Rings Model](white-papers/rings-model.md)** — Concentric architecture for governed agentic systems
+- **[Trust Ladders](../agf-docs/content/docs/overview/trust-ladders.mdx)** — How agentic systems earn autonomy through demonstrated performance
+- **[The Rings Model](../agf-docs/content/docs/overview/rings-model.mdx)** — Concentric architecture for governed agentic systems
 
 ### Community & Contribution
 

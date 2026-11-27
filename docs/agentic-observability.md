@@ -33,8 +33,7 @@ Rule: **Primitive #10 emits. Agentic Observability correlates. The Profile imple
 10. [Maturity Model](#maturity-model) — From logging to predictive governance
 11. [What This Is NOT](#what-this-is-not)
 12. [Market Context](#market-context)
-13. [Threads to Current Work](#threads-to-current-work)
-14. [Open Questions](#open-questions)
+13. [Open Questions](#open-questions)
 
 ---
 
@@ -511,7 +510,7 @@ Most organizations will start at Level 1-2 and take months to reach Level 3. Lev
 
 *Platform-native agent governance (ecosystem-locked):*
 
-- **Microsoft Agent 365** (announced March 9, 2026, GA May 1, 2026) — "the control plane for agents." Three pillars: Observability, Security, Governance. Agent Registry, Agent ID (Entra identity), integration with Defender/Purview/Sentinel. Tens of millions of agents in registry within two months. $15/user/month. The most direct competitive threat — but Microsoft-ecosystem-locked.
+- **Microsoft Agent 365** (announced March 9, 2026, GA May 1, 2026) — "the control plane for agents." Three pillars: Observability, Security, Governance. Agent Registry, Agent ID (Entra identity), integration with Defender/Purview/Sentinel. Broad platform-native coverage, scoped to the Microsoft ecosystem.
 - **AWS Bedrock AgentCore** — AgentCore Policy GA March 3, 2026. Fine-grained, centralized controls using Cedar policy language. AgentCore Evaluations (preview) for continuous quality monitoring. Framework-agnostic (CrewAI, LangGraph, LlamaIndex). Most comprehensive cloud-native agent platform. AWS-ecosystem-locked.
 - **ServiceNow AI Control Tower** — centralized command center for AI agents. AI Gateway for governed connectivity. Enterprise-grade but ServiceNow-ecosystem-scoped.
 - **Salesforce Agentforce** — Einstein Trust Layer, shared responsibility model. Salesforce-ecosystem-scoped.
@@ -546,29 +545,16 @@ Most organizations will start at Level 1-2 and take months to reach Level 3. Lev
 
 ---
 
-## Threads to Current Work
-
-| Current Work | Connection | Status |
-|-------------|-----------|--------|
-| Agentic Primitives framework | Agentic Observability implements #10 (Event-Driven Observability), provides detection/response for #15 (Adversarial Robustness), calibrates #11 (Trust Ladders), feeds #3 (Self-Improving Cycles). Monitors all other primitives. | Defined (19 primitives, rings, zero trust) |
-| Pipeline verification spec (v0.3) | The event envelope schema, verification middleware, gate logic, and observatory vision are a working implementation of Level 1-2 for one specific pipeline. | Specified |
-| Pipeline Observatory concept | Section 7.5 of the Deep Dive Analysis names the SIEM pattern explicitly. The first concrete implementation of Agentic Observability, scoped to the assessment pipeline. | Conceptualized |
-| Decision Intelligence concept | Decision Intelligence produces decisions and emits events. Agentic Observability consumes those events for quality monitoring, security detection, and governance compliance. Complementary layers — DI governs decisions, AO monitors the agents making them. | Updated |
-| AI Risk Tools assessment pipeline | The pipeline's event system is the first Agentic Observability implementation. Verification events, gate decisions, human review outcomes — all Level 1 event capture. | Built (Level 1) |
-
----
-
 ## Open Questions
 
 - **Event schema standardization:** ~~OpenTelemetry GenAI semantic conventions are standardizing LLM-level tracing. Build on OTel or separate?~~ **Resolved:** OTel-compatible base + governance extensions. OTel GenAI conventions (still at Development maturity as of September 2026; moved to a dedicated repository in June 2026 at schema 1.42.0) already cover agent spans, tool calls, model identity. AGF adds governance-specific extensions (ring, deployment_mode, policy_reference, gate_type) as custom attributes within the OTel data model. Pursue standardization of reusable governance extensions through OTel community process.
-- **Ingestion breadth vs. depth:** Start with deep observability for one agent framework (LangGraph, CrewAI, custom) or broad but shallow ingestion from many? Deep-first is likely — prove the value, then broaden.
-- **Standalone vs. layer:** Start standalone, integrate over time — same path as cloud SIEM. Feed audit packages into existing GRC platforms. Feed security alerts into existing SIEM. But own the agentic intelligence.
+- **Ingestion breadth vs. depth:** Should implementations start with deep telemetry integration for one agent framework (LangGraph, CrewAI, custom) or broad, shallow ingestion from many? Deep-first is likely — prove the signal value, then broaden.
+- **Standalone vs. integrated layer:** Should agentic observability operate as a dedicated telemetry pipeline that feeds audit packages into GRC platforms and security alerts into existing SIEMs, or live directly inside existing SIEM tooling? Dedicated correlation feeding upstream GRC/SIEM is the likely starting pattern.
 - **Correlation rule authoring:** Who writes correlation rules? Security team? Governance team? Platform team? Likely all three — domain-specific rule authoring with shared infrastructure.
-- **Relationship to Decision Intelligence:** Shared primitives, distinct products, eventual convergence. AO is the monitoring layer for DI. DI is a primary event source for AO. They are symbiotic but independently valuable.
-- **Personal vs. enterprise:** Is there a "personal agent governance" product? Lightweight trust ladders, basic quality monitoring, simple audit trail. The Level 1-2 maturity model could map to personal use. Level 3+ is enterprise.
-- **Privacy tension:** ~~Event-driven observability says "log everything." Privacy regulations say "minimize data."~~ **Resolved (pattern):** Log governance events (ring signals, gate decisions, trust changes, identity context) with **redacted content** — the event records *that* an action happened, *who* did it, and *what the governance outcome was*, without persisting full input/output content. Full content available only in investigation mode with access controls and audit trail. For GDPR contexts, retention policies must account for data subject rights. See Observability Profile Known Limitations for operational details.
-- **Pricing model:** Per event volume? Per agent monitored? Per audit package generated? Platform fee? Likely: platform fee + event volume tier — same model as SIEM (Splunk charges by data ingestion volume).
+- **Relationship to Decision Intelligence:** Shared primitives, distinct capability layers, eventual convergence. AO is the monitoring layer for DI; DI is a primary event source for AO. They are symbiotic but independently valuable.
+- **Personal vs. enterprise scope:** How does the pattern scale down to individual or small-team agent setups? Lightweight trust calibration, basic quality checks, and a simple audit log (Level 1–2 maturity) fit small setups; Level 3+ fits enterprise environments.
+- **Privacy tension:** ~~Event-driven observability says "log everything." Privacy regulations say "minimize data."~~ **Resolved (pattern):** Log governance events (ring signals, gate decisions, trust changes, identity context) with **redacted content** — the event records *that* an action happened, *who* did it, and *what the governance outcome was*, without persisting full input/output content. Full content available only in investigation mode with access controls and audit trail. For GDPR contexts, retention policies must account for data subject rights. See the Observability Profile Known Limitations for operational details.
 
 ---
 
-*This is an AGF capability layer document. For the framework overview, see [AGF: A Reference Architecture for Governed Agentic Systems](agf-reference-architecture.md). For the practitioner-facing view, see the [Observability Profile](../profiles/observability-profile.md). For the foundational primitives, see [Agentic Primitives](agentic-primitives.md).*
+*This is an AGF capability layer document. For the framework overview, see [AGF: A Reference Architecture for Governed Agentic Systems](agf-reference-architecture.md). For the practitioner-facing view, see the [Observability Profile](../agf-docs/content/docs/profiles/observability.mdx). For the foundational primitives, see [Agentic Primitives](agentic-primitives.md).*

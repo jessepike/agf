@@ -50,7 +50,8 @@ function getAllFiles(dir, exts, results = []) {
 function mdxPathToRoute(filePath) {
   // agf-docs/content/docs/reference/primitives.mdx → /docs/reference/primitives
   const rel = relative(CONTENT_DIR, filePath);
-  const route = "/docs/" + rel.replace(/\.mdx?$/, "").replace(/\/index$/, "");
+  const slug = rel.replace(/\.mdx?$/, "").replace(/(^|\/)index$/, "");
+  const route = slug ? `/docs/${slug}` : "/docs";
   return route;
 }
 

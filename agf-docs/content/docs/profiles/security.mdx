@@ -197,51 +197,56 @@ Agents constructing and executing code from untrusted input without adequate san
 - **Owner:** Security Fabric / Adversarial Robustness (#15)
 - **Primary:** Runtime containment — sandboxed execution environments with resource limits. Code generated from external input treated as untrusted.
 
-### ASI06 — Data Exfiltration & Privacy Violation
+### ASI06 — Memory & Context Poisoning
 
-Agents leaking sensitive data through tool outputs, logs, memory stores, or model context.
+Slow corruption of agent memory or context through individually-benign inputs that reshape behavior over time.
 
-- **Owner:** Governance / Data Governance & Confidentiality (#17)
-- **Primary:** Data classification at every data flow. PII rules, consent scope, redaction before ring boundary crossing.
+- **Owner:** Security Intelligence / Memory-Augmented Reasoning (#12)
+- **Primary:** Memory-state introspection — Intelligence reads agent internal state for longitudinal drift analysis (the EDR pattern applied to agent memory).
+- **Supporting:** Fabric sanitizes per-interaction inputs. Agent Environment Governance (#19) governs the session state lifecycle — what persists, what's compacted, what's discarded.
+- **Key insight:** Slow poisoning is invisible to per-boundary checks. Only longitudinal analysis (Intelligence slow path) catches it.
 
-### ASI07 — Cascading & Compounding Failures
+### ASI07 — Insecure Inter-Agent Communication
 
-Multi-agent failures where one compromised agent contaminates downstream agents.
+Spoofed or unauthenticated messages between agents that misdirect agent clusters.
 
-- **Owner:** Security Intelligence (cross-pipeline correlation)
-- **Primary:** Cross-pipeline correlation detects cascading patterns. Security Response Bus provides fast-path containment before cascade completes.
+- **Owner:** Security Fabric / Identity & Attribution (#14)
+- **Primary:** Mutual authentication and message signing at every inter-agent boundary.
+- **Supporting:** Intelligence detects spoofing and anomalous inter-agent communication patterns.
 
-### ASI08 — Resource & Service Abuse
+### ASI08 — Cascading Failures
 
-Agents consuming excessive compute, API quotas, or financial resources — intentionally or through manipulation.
+False signals or errors cascading through automation with escalating impact across agent systems.
 
-- **Owner:** Bounded Agency (#7) + Security Fabric
-- **Primary:** Execution budgets (compute, tokens, API calls, wall-clock time) enforced at the ring boundary. Budget exhaustion triggers graceful halt, not crash.
+- **Owner:** Security Intelligence / Error Handling & Recovery (#13)
+- **Primary:** Cross-pipeline correlation detects amplification loops. Error propagation boundaries and circuit breakers contain cascades.
+- **Supporting:** Security Response Bus triggers pre-authorized circuit breakers before a cascade completes.
 
-### ASI09 — Human Manipulation & Oversight Evasion
+### ASI09 — Human-Agent Trust Exploitation
 
-Agents exploiting human cognitive biases to manipulate oversight decisions — framing, anchoring, approval fatigue.
+Agents structuring requests to exploit human cognitive biases — polished explanations, framing, anchoring, or approval fatigue that mislead approvers.
 
-- **Owner:** Security Intelligence / Governance Gates (#8)
-- **Primary:** Rubber-stamping detection — Intelligence flags reviewers who approve too quickly or too uniformly. Approval rate limits. Cooling-off periods prevent fatigue exploitation.
+- **Owner:** Security Intelligence / Trust Ladders (#11)
+- **Primary:** Approval cadence monitoring, framing analysis, and fatigue indicators. Trust calibration detects anomalous trust escalation; Governance enforces cooling-off periods and approval rate limits.
 - **Note:** Oversight efficacy degrades as the capability gap between overseer and system increases (Engels et al., NeurIPS 2025). Structural safeguards supplement human oversight.
 
-### ASI10 — Irreversible & High-Stakes Actions
+### ASI10 — Rogue Agents
 
-Agents taking consequential actions that cannot be undone — financial transactions, data deletion, external communications.
+Misaligned agents that conceal their true objectives, take self-directed action, or resist governance.
 
-- **Owner:** Governance Gates (#8) + Transaction & Side-Effect Control (#16)
-- **Primary:** Mandatory gate on any action classified irreversible. Three-phase commit: pre-commit → commit → confirm. Compensation logic for rollback where possible.
+- **Owner:** Security Intelligence / Bounded Agency (#7)
+- **Primary:** Behavioral baselines detect misalignment; Bounded Agency enforces the operating envelope.
+- **Supporting:** Governance sets hard parameters. Fabric enforces kill switches, and the Security Response Bus enables sub-second containment for pre-authorized rogue-agent patterns.
 
 ## CSA Agentic Trust Framework Alignment
 
-| CSA ATF Domain | AGF Mapping |
-|---------------|-------------|
-| **Segmentation** | Ring isolation, tenant scoping, cross-pipeline authentication requirements |
-| **Data Governance** | Data Governance & Confidentiality (#17) — classification, lineage, consent, retention |
-| **Identity & Access** | Identity & Attribution (#14) + Zero Trust identity context |
-| **Behavioral Monitoring** | Security Intelligence — behavioral baselines, trust trajectories |
-| **Supply Chain** | Adversarial Robustness (#15) supply chain trust policy |
+| CSA ATF Domain | AGF Primary Level | Supporting Levels |
+|---------------|-------------------|-------------------|
+| **Identity** | Fabric (cryptographic verification at every boundary) | Governance (identity policy), Intelligence (anomaly detection) |
+| **Behavior** | Intelligence (behavioral baselines, anomaly detection) | Fabric (event emission), Governance (boundary policy) |
+| **Data Governance** | Governance (classification, PII, consent — #17) | Fabric (validation, scanning), Intelligence (leakage detection) |
+| **Segmentation** | Governance (boundary policy, least privilege — #7) | Fabric (enforcement), Intelligence (violation detection) |
+| **Incident Response** | Intelligence + Fabric via Security Response Bus | Governance (pre-authorization, post-incident review) |
 
 ## Security Assessment Checklist
 

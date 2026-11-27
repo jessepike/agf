@@ -56,14 +56,14 @@ if ! pnpm --dir "$REPO_ROOT/agf-docs" build; then
 fi
 echo ""
 
-# Step 5: Single-model lightweight content check on changed canonical docs.
+# Step 5: Single-model lightweight content check on changed canonical docs (MDX + deep specs).
 # Blocks on Critical/High findings only. Low/Medium logged but do not block.
 # Skipped if no canonical docs changed in the push range, or if SKIP_CONTENT_CHECK=1.
 echo "--- Step 5/5: Single-Model Content Check (changed canonical docs) ---"
 if [ "${SKIP_CONTENT_CHECK:-0}" = "1" ]; then
   echo "[SKIPPED] SKIP_CONTENT_CHECK=1"
 else
-  # Compute changed canonical docs: docs/*.md in the push range.
+  # Compute changed canonical docs: living site MDX + deep-spec docs/*.md in the push range.
   # Use upstream..HEAD if upstream exists; else HEAD~5..HEAD as a sensible fallback.
   RANGE=""
   if git rev-parse --abbrev-ref --symbolic-full-name @{u} >/dev/null 2>&1; then
@@ -71,7 +71,7 @@ else
   else
     RANGE="HEAD~5..HEAD"
   fi
-  CHANGED_DOCS="$(git diff --name-only "$RANGE" -- 'docs/*.md' 'docs/**/*.md' 2>/dev/null | grep -E '\.md$' || true)"
+  CHANGED_DOCS="$(git diff --name-only "$RANGE" -- 'docs/*.md' 'docs/**/*.md' 'agf-docs/content/docs/*.mdx' 'agf-docs/content/docs/**/*.mdx' 2>/dev/null | grep -E '\.mdx?$' | grep -v '^docs/archive/' | grep -v '^docs/reviews/' || true)"
 
   if [ -z "$CHANGED_DOCS" ]; then
     echo "[SKIPPED] No canonical docs changed in $RANGE."

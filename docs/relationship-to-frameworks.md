@@ -67,8 +67,8 @@ The landscape can be read as a stack. Five layers (1 through 5) describe what an
 ├────────────────────────────────────────────────────────────────────┤
 │ 1. Threat baseline              OWASP Agentic Top 10 (ASI-01–10)   │
 ├────────────────────────────────────────────────────────────────────┤
-│ 0. Reference architecture       AGF — 4 Rings + 19 Primitives +    │
-│    (guide across)               3 deployment modes + 3-level       │
+│ Guide across                    AGF — 4 Rings + 19 Primitives +    │
+│ (not a layer)                   3 deployment modes + 3-level       │
 │                                 security + 7 tensions + OTAA       │
 └────────────────────────────────────────────────────────────────────┘
 ```
@@ -97,7 +97,7 @@ AGF provides:
 
 AGF does not replicate content from the other layers. It provides the structural map onto which the other layers project.
 
-**What AGF is not:** a control catalog, a certification regime, a product, a threat list, or a runtime. It is the architectural model sitting beneath all of those.
+**What AGF is not:** a control catalog, a certification regime, a product, a threat list, or a runtime. It is a guide across those layers, with proposals where they leave gaps.
 
 ### Layer 1 — Threat Baseline (OWASP Agentic Top 10)
 
@@ -116,7 +116,7 @@ Where Layer 1 enumerates risk categories, Layer 2 provides structured frameworks
 - **CSA MAESTRO** (Multi-Agent Environments, Security, Threat, Risk, and Outcome) provides a seven-layer reference architecture for threat-analyzing agentic systems. Layers include Foundation Models, Data Operations, Agent Frameworks, Deployment and Infrastructure, Observability and Monitoring, Security and Compliance, and Agent Ecosystem. Note (2026-11-10): CSA has published a MAESTRO v2.0 draft for peer review with ten layers in three domains. AGF's mappings use the seven-layer v1 model until v2 is final.
 - **Microsoft Failure Mode Taxonomy** (Ram Shankar Siva Kumar et al., Apr 2025) organizes 28 named failure modes into a 2×2 grid: Safety vs Security × Novel vs Existing. Ten modes are classified as "novel" to agentic systems.
 
-These two frameworks are complementary, not competitive. MAESTRO is architectural. The Microsoft taxonomy is mode-by-mode. AGF cites both. Specific per-failure-mode-to-primitive mappings live in `docs/profiles/security-profile.md`.
+These two frameworks are complementary, not competitive. MAESTRO is architectural. The Microsoft taxonomy is mode-by-mode. AGF cites both. Specific per-failure-mode-to-primitive mappings live in `agf-docs/content/docs/profiles/security.mdx`.
 
 ### Layer 3 — Control Catalog (AICM, ISO 42001, NIST, EU AI Act, BSI AIC4)
 
@@ -131,7 +131,7 @@ Control catalogs are enumerative. They tell you what to do, not why or how it fi
 - **EU AI Act** — high-risk system requirements (Articles 9, 10, 12, 15, 16, 20, 26, 73 are the most commonly relevant).
 - **BSI AIC4** — Germany's AI cloud service compliance criteria catalogue.
 
-AGF primitives crosswalk to some of these catalogs today. `docs/profiles/grc-profile.md` holds a crosswalk to NIST 800-53, ISO 27001 and the EU AI Act, and alignment sections for NIST AI RMF and CSA MAESTRO. Crosswalks to CSA AICM and ISO/IEC 42001 are not yet written. AGF does not replicate the catalogs; AGF provides the architectural map of how controls cluster.
+AGF primitives crosswalk to some of these catalogs today. `agf-docs/content/docs/profiles/grc.mdx` holds a crosswalk to NIST 800-53, ISO 27001 and the EU AI Act, and alignment sections for NIST AI RMF and CSA MAESTRO. Crosswalks to CSA AICM and ISO/IEC 42001 are not yet written. AGF does not replicate the catalogs; AGF provides the architectural map of how controls cluster.
 
 **An important honest observation:** AICM's explicit agentic coverage is thin — about 5 of 247 controls (the five listed above) are agent-native as of v1.1. This reflects the youth of the agentic field, not a flaw in AICM. AGF's gap analysis ("Agentic Compliance Blind Spots," forthcoming) surfaces the agent-specific failure modes that current control catalogs do not yet cover.
 
@@ -154,10 +154,10 @@ ATF's specification is open (CC BY 4.0). Its repository names one author, Josh W
 A crosswalk from AGF primitives to ATF's five elements and 25 requirements is not yet written.
 
 **Relationship to AGF Primitive #11 (Trust Ladders).**
-AGF's Trust Ladders primitive and ATF's four-tier maturity model are parallel expressions of the earned-autonomy pattern, operating at different scopes and cadences. AGF Primitive #11 governs per-agent, per-task runtime trust adjustment — promotion and demotion signals, asymmetric degradation, the mandatory-vs-adaptive control distinction. ATF's tiers specify organizational deployment-maturity stages with explicit promotion gates (Performance, Security Validation, Business Value, Incident Record, Governance Sign-off). Both draw on the same principle that autonomy should be earned, not assumed. Organizations adopting AGF typically implement both — the primitive at runtime, the tiers at program governance. See `docs/white-papers/trust-ladders.md` for the primitive specification.
+AGF's Trust Ladders primitive and ATF's four-tier maturity model are parallel expressions of the earned-autonomy pattern, operating at different scopes and cadences. AGF Primitive #11 governs per-agent, per-task runtime trust adjustment — promotion and demotion signals, asymmetric degradation, the mandatory-vs-adaptive control distinction. ATF's tiers specify organizational deployment-maturity stages with explicit promotion gates (Performance, Security Validation, Business Value, Incident Record, Governance Sign-off). Both draw on the same principle that autonomy should be earned, not assumed. Organizations adopting AGF typically implement both — the primitive at runtime, the tiers at program governance. See `agf-docs/content/docs/overview/trust-ladders.mdx` for the primitive specification.
 
 **Relationship to AGF's maturity model (DECISIONS.md #6).**
-AGF maintains its own five-level maturity model (L1 Non-existent → L2 Foundation → L3 Governed → L4 Adaptive → L5 Optimized) in `docs/agentic-governance-framework.md`. The AGF levels describe organizational progression across the full framework (Rings, primitives, observability, decision intelligence). ATF's four tiers describe per-deployment autonomy posture. These are complementary — AGF's L1–L5 is a program scale; ATF's Intern→Principal is a per-agent-cohort scale. A crosswalk will live in `docs/profiles/grc-profile.md`.
+AGF maintains its own five-level maturity model (L1 Non-existent → L2 Foundation → L3 Governed → L4 Adaptive → L5 Optimized) in `docs/agentic-governance-framework.md`. The AGF levels describe organizational progression across the full framework (Rings, primitives, observability, decision intelligence). ATF's four tiers describe per-deployment autonomy posture. These are complementary — AGF's L1–L5 is a program scale; ATF's Intern→Principal is a per-agent-cohort scale. A crosswalk will live in `agf-docs/content/docs/profiles/grc.mdx`.
 
 ### Layer 5 — Runtime Reference (Microsoft AGT + CAF + Agent 365)
 
@@ -213,13 +213,13 @@ Different roles approach this stack from different entry points. AGF's job is to
 **If you are a security lead** starting from OWASP Agentic Top 10 or MAESTRO:
 
 - You are at Layers 1–2.
-- AGF's `docs/profiles/security-profile.md` maps each threat to AGF primitives, then down to specific controls and runtime implementations.
+- AGF's `agf-docs/content/docs/profiles/security.mdx` maps each threat to AGF primitives, then down to specific controls and runtime implementations.
 - Your primary AGF docs: security-profile, agentic-primitives, three-level security model.
 
 **If you are a GRC or compliance lead** starting from AICM, ISO 42001, or EU AI Act:
 
 - You are at Layer 3.
-- AGF's `docs/profiles/grc-profile.md` maps AGF primitives to control-catalog entries and identifies gaps where the catalogs do not yet cover agentic concerns.
+- AGF's `agf-docs/content/docs/profiles/grc.mdx` maps AGF primitives to control-catalog entries and identifies gaps where the catalogs do not yet cover agentic concerns.
 - Your primary AGF docs: grc-profile, agentic-governance-framework, shared-vocabulary.
 
 **If you are an executive or board-level sponsor** starting from ATF, CxOtrust, or similar:
@@ -231,7 +231,7 @@ Different roles approach this stack from different entry points. AGF's job is to
 **If you are a platform engineer or AI engineering lead** starting from Microsoft AGT, AWS Bedrock, or an open-source agent framework:
 
 - You are at Layer 5.
-- AGF's `docs/profiles/platform-profile.md` and `docs/profiles/ai-engineering-profile.md` show how runtime components implement AGF primitives.
+- AGF's `agf-docs/content/docs/profiles/platform.mdx` and `agf-docs/content/docs/profiles/ai-engineering.mdx` show how runtime components implement AGF primitives.
 - Your primary AGF docs: platform-profile, ai-engineering-profile, agentic-primitives, deployment modes.
 
 **If you are a risk officer, CFO, or portfolio lead** starting from FAIR, ISO 31000, or internal risk programs:
@@ -272,7 +272,7 @@ AGF-to-TOGAF, AGF-to-SABSA, and AGF-to-COBIT crosswalks are not currently priori
 
 To be honest about the limits of AGF's position in this stack:
 
-- **AGF is not a runtime.** Do not install AGF. Install Microsoft AGT, or AWS-native agent governance, or whatever runtime your organization converges on. AGF is the architecture these runtimes implement.
+- **AGF is not a runtime.** Do not install AGF. Install Microsoft AGT, or AWS-native agent governance, or whatever runtime your organization converges on. AGF maps how these runtimes fit alongside threat, control, and governance frameworks.
 - **AGF is not a certification.** CSA STAR for AI and ISO 42001 certification are the relevant assurance programs. AGF is the architecture assurance auditors can use to explain why specific controls meet specific primitive requirements.
 - **AGF is not a control catalog.** AICM, NIST 800-53, and ISO 42001 are the catalogs. AGF maps to them.
 - **AGF is not a threat list.** OWASP Agentic Top 10 is the canonical list. AGF uses it as a baseline.
@@ -289,7 +289,7 @@ This document evolves when:
 - AGF's own positioning pillars evolve (tracked in `DECISIONS.md`)
 - The seven-layer stack needs revision based on evidence from production AGF implementations
 
-This document is the public orientation point for AGF's relationship to external frameworks. Per-primitive crosswalks live in `docs/profiles/`. Specific control-to-primitive mappings live in the security, GRC, and AI engineering profiles. Positioning decisions — including the seven-layer stack, the four verbs, OTAA, dual-form, tempo taxonomy, the maturity model, and harness terminology — live in `DECISIONS.md`.
+This document is the deep reference for AGF's relationship to external frameworks. Role profiles live canonically in `agf-docs/content/docs/profiles/` (Decision #13). Positioning decisions — including the landscape map, the four verbs, OTAA, dual-form, tempo taxonomy, the maturity model, and harness terminology — live in `DECISIONS.md`.
 
 ---
 
@@ -301,13 +301,13 @@ This document is the public orientation point for AGF's relationship to external
 - **`decision-intelligence.md`** — the belief/decision capability layer where FAIR integrates
 - **`agentic-observability.md`** — the observability capability layer
 - **`shared-vocabulary.md`** — definitions, including OTAA, dual-form, tempo taxonomy, wire-speed
-- **`profiles/security-profile.md`** — threat-to-primitive-to-control crosswalks, MAESTRO integration, Microsoft Failure Mode mapping
-- **`profiles/grc-profile.md`** — NIST 800-53, ISO 27001 and EU AI Act crosswalk; NIST AI RMF and CSA MAESTRO alignment
-- **`profiles/platform-profile.md`** — deployment modes, MCP integration and cost of governance
-- **`profiles/ai-engineering-profile.md`** — agent framework integration guidance
-- **`profiles/observability-profile.md`** — OpenTelemetry and telemetry schemas
-- **`DECISIONS.md`** — positioning and terminology decisions, including #3 (positioning pillars), #4 (seven-layer stack), #5 (gate-boundary dual-form), #6 (maturity model), and #7 (harness definition)
+- **`agf-docs/content/docs/profiles/security.mdx`** — threat-to-primitive-to-control mappings, OWASP Agentic Top 10, CSA ATF alignment
+- **`agf-docs/content/docs/profiles/grc.mdx`** — NIST 800-53, ISO 27001 and EU AI Act crosswalk; NIST AI RMF and CSA MAESTRO alignment
+- **`agf-docs/content/docs/profiles/platform.mdx`** — deployment modes, MCP integration and cost of governance
+- **`agf-docs/content/docs/profiles/ai-engineering.mdx`** — agent framework integration guidance
+- **`agf-docs/content/docs/profiles/observability.mdx`** — OpenTelemetry and telemetry schemas
+- **`DECISIONS.md`** — positioning and structural decisions, including #3–#13
 
 ---
 
-*AGF is the architecture beneath the frameworks you already use. When the next one ships, AGF is the map that tells you where it fits.*
+*AGF is a guide across the frameworks you already use. When the next one ships, AGF helps show where it fits and what it leaves out.*

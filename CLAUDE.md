@@ -23,15 +23,15 @@ On session start, read in order: `status.md` (current state, kept short), the ne
 
 | Area | Path | Purpose |
 |---|---|---|
-| Framework docs | `docs/` | Canonical MDs: governance framework, primitives, DI, observability, profiles |
+| Framework deep specs | `docs/` | Deep canonical specs (`agentic-primitives.md`, `governance-decision-record.md`, `schemas/gdr.yaml`, operating model, capability layers, vocabulary) |
 | Baselines | `docs/baseline/` | Dated current-state baselines |
 | Estate map | `docs/operations/estate-map.md` | How the repo, GitHub, Vercel, the site, and related folders connect |
 | Research (public) | `research/YYYY-MM/` | Dated research passes |
-| Archive | `docs/archive/` | Retired context files, such as the March to May 2026 status log |
+| Archive | `docs/archive/` | Retired context files and pre-split `docs/profiles/` & `docs/white-papers/` drafts |
 | Decision log | `DECISIONS.md` | Architectural decisions; every substantive change logs here |
 | Changelog | `CHANGELOG.md` | Keep-a-Changelog per release |
 | Diagrams | `diagrams/` | Architecture diagrams + `DIAGRAM-SPECS.md` |
-| Site source | `agf-docs/` | Next.js + Fumadocs site for agf.jessepike.dev |
+| Site & living docs | `agf-docs/content/docs/` | Canonical home for Start Here, Source Guide, playbooks, overview proposals, role profiles, and transparency pages |
 | Intent (sacred) | `intent.md` | North star. Do not auto-edit; surface proposed changes for Jesse |
 | Backlog | `BACKLOG.md` | Prioritized work queue |
 | Status | `status.md` | Current state only; history goes to `docs/archive/` |
@@ -41,7 +41,7 @@ On session start, read in order: `status.md` (current state, kept short), the ne
 | Voice guide | `.private/voice.md` | Read before writing or revising framework content |
 | Private research | `.private/research/` | Source extractions and raw research media (large, local only) |
 
-Content flows one way: edit `docs/*.md` first, then sync to `agf-docs/content/docs/*.mdx` with `agf-docs/scripts/sync-content.sh`. Never edit MDX as the primary source. `docs/agentic-primitives.md` is about 200 KB, so read it by section.
+**Single-source-of-truth boundary (Decision #13):** Edit living site content (`Start Here`, `Source Guide`, playbooks, overview proposals, role profiles, transparency) directly in `agf-docs/content/docs/**.mdx` — do not create duplicate `.md` twins under `docs/`. Edit deep specifications (`agentic-primitives.md`, `governance-decision-record.md`, `schemas/gdr.yaml`, `agentic-governance-framework.md`, `decision-intelligence.md`, `agentic-observability.md`, `shared-vocabulary.md`, `relationship-to-frameworks.md`) in `docs/`; their short site entry points under `agf-docs/content/docs/reference/` and `resources/` summarize and link to them. `docs/agentic-primitives.md` is about 200 KB, so read it by section.
 
 ## Release + review infrastructure
 

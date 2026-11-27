@@ -1,15 +1,15 @@
 # AGF: Agentic Governance Framework
 
-**A Reference Architecture for Governed Agentic Systems**
+**A Practitioner's Map for Governing AI Agents — with Architectural Proposals for the Gaps**
 
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
-[![Status: Draft](https://img.shields.io/badge/Status-0.1%20Draft-orange.svg)]()
+[![Version: v0.2.0](https://img.shields.io/badge/Version-v0.2.0-teal.svg)](CHANGELOG.md)
 
-AGF is a synthesis framework that integrates NIST AI RMF, OWASP, CSA, ISO, EU AI Act, OpenTelemetry, Singapore IMDA, MITRE ATLAS, and academic research into a single coherent reference architecture for organizations building safe, secure, durable, auditable, and observable agentic systems.
+AGF is a vendor- and consortium-neutral map across the leading agentic governance sources — NIST, OWASP, CSA, ISO, EU AI Act, Singapore IMDA, OpenTelemetry, IETF, and MCP — written for security and risk leaders who are early in building an agent governance program. Where existing sources leave gaps, AGF offers clearly labeled architectural proposals.
 
-We did not invent these patterns. We sorted the pieces and showed how they fit together.
+We do not replace these standards or compete with the bodies that publish them. We sort the pieces, show how they connect, and propose bridges where nothing exists yet.
 
-**Documentation site:** [agf.jessepike.dev](https://agf.jessepike.dev)
+**Live site (best reading experience):** [agf.jessepike.dev](https://agf.jessepike.dev)
 
 ---
 
@@ -17,72 +17,56 @@ We did not invent these patterns. We sorted the pieces and showed how they fit t
 
 | If you are... | Start with... |
 |--------------|---------------|
-| New to AGF | **[Reference Architecture](docs/agf-reference-architecture.md)** — the entry point |
-| A CISO or security architect | **[Security Profile](docs/profiles/security-profile.md)** — threat modeling, OWASP mappings, red team scenarios |
-| A platform engineer | **[Platform Profile](docs/profiles/platform-profile.md)** — deployment modes, MCP integration, cost model |
-| A compliance officer or auditor | **[GRC Profile](docs/profiles/grc-profile.md)** — regulatory mappings, control crosswalks, maturity model |
-| An AI engineer | **[AI Engineering Profile](docs/profiles/ai-engineering-profile.md)** — 19 primitives, implementation priority, composition patterns |
-| An SRE or detection engineer | **[Observability Profile](docs/profiles/observability-profile.md)** — event architecture, correlation rules, playbooks |
+| New to governing AI agents | **[Start Here](agf-docs/content/docs/overview/start-here.mdx)** ([live](https://agf.jessepike.dev/docs/overview/start-here)) — pick your stage and get three actions |
+| Looking up which source covers what | **[Source Guide](agf-docs/content/docs/reference/source-guide.mdx)** ([live](https://agf.jessepike.dev/docs/reference/source-guide)) — versions, dates, coverage, and gaps |
+| Putting a floor in place | **[First 30 Days](agf-docs/content/docs/overview/first-30-days.mdx)** ([live](https://agf.jessepike.dev/docs/overview/first-30-days)) — four-week Minimum Viable Control plan |
+| A CISO or security architect | **[Security Profile](agf-docs/content/docs/profiles/security.mdx)** — threat modeling, OWASP mappings, three-level security |
+| A platform engineer | **[Platform Profile](agf-docs/content/docs/profiles/platform.mdx)** — deployment modes, MCP integration, cost model |
+| A compliance officer or auditor | **[GRC Profile](agf-docs/content/docs/profiles/grc.mdx)** — regulatory mappings, control crosswalks, maturity model |
+| An AI engineer | **[AI Engineering Profile](agf-docs/content/docs/profiles/ai-engineering.mdx)** — primitives, composition patterns, checklists |
+| An SRE or detection engineer | **[Observability Profile](agf-docs/content/docs/profiles/observability.mdx)** — event architecture, correlation rules, playbooks |
 
-## Core Concepts
+## Where AGF Proposes Something New
 
-**The Rings Model** — Four concentric rings (Execution → Verification → Governance → Learning) plus cross-cutting fabric and environment substrate. A vendor-neutral logical architecture that adapts to any agentic system.
-
-**19 Primitives** — Named patterns for governed agentic systems: separation of producer/verifier, validation loops, governance gates, policy as code, trust ladders, identity & attribution, adversarial robustness, and more. Not invented — named for the agentic context.
-
-**Three-Level Security Model** — Security Fabric (enforcement), Security Governance (policy), Security Intelligence (detection). Unified because agentic threats cross quality, security, and compliance boundaries.
-
-**Three Deployment Modes** — Wrapper (batch pipelines), Middleware/Interrupt (coding agents, MCP), Graph-Embedded (conversational agents). Same logical rings, different physical manifestation.
+- **The Rings Model** — Four concurrent control loops (Execution → Verification → Governance → Learning) separating producer from verifier and preventing learning loops from self-enacting production changes.
+- **Governance Decision Record (GDR)** — A canonical YAML/JSON record ([`docs/schemas/gdr.yaml`](docs/schemas/gdr.yaml)) for gate resolutions, release approvals, policy changes, and trust transitions — with approval expiry and context invalidation.
+- **Trust Ladders** — Graduated, task-scoped runtime autonomy where trust builds slowly, degrades fast, and mandatory gates never relax.
+- **19 Named Primitives** — Reusable governance patterns organized across the Rings and a cross-cutting fabric.
 
 ## Repository Structure
 
-```
-docs/
-  agf-reference-architecture.md   ← Entry point
-  agentic-primitives.md           ← Foundation: 19 primitives, Rings Model
-  agentic-observability.md        ← Capability layer: SIEM for agents
-  decision-intelligence.md        ← Capability layer: governed decisions
+Content ownership follows [Decision #13](DECISIONS.md): living site pages live canonically in `agf-docs/content/docs/`; deep reference specifications, machine schemas, and governance records live in `docs/`.
+
+```text
+agf-docs/content/docs/            ← Living site content (canonical for agf.jessepike.dev)
+  overview/                       ← Start Here, First 30 Days, Reference Walkthrough, Rings, Trust Ladders
+  profiles/                       ← Security, Platform, GRC, AI Engineering, Observability
+  reference/                      ← Source Guide + concise entry points to deep specs
+  resources/                      ← Vocabulary, Diagrams, Standards Alignment
+  transparency/                   ← Corrections, Decisions, Changelog, Roadmap, Contribute
+
+docs/                             ← Deep specifications, schemas & repo operations
+  agentic-primitives.md           ← Full 19-primitive catalog & Rings spec (~200 KB)
+  governance-decision-record.md   ← GDR narrative spec
+  schemas/gdr.yaml                ← GDR JSON Schema (draft-2020-12)
   agentic-governance-framework.md ← Top-level operating model
+  agentic-observability.md        ← Capability layer: observability correlation
+  decision-intelligence.md        ← Capability layer: governed decisions
   shared-vocabulary.md            ← Canonical terminology
-  cross-concept-relationship.md   ← How the concept areas relate
-  publication-map.md              ← How all artifacts connect
-  white-papers/
-    trust-ladders.md              ← White Paper No. 1
-    rings-model.md                ← White Paper No. 2
-  profiles/
-    security-profile.md           ← For CISOs, security architects
-    platform-profile.md           ← For platform engineers
-    grc-profile.md                ← For compliance officers, auditors
-    ai-engineering-profile.md     ← For AI engineers
-    observability-profile.md      ← For SREs, detection engineers
+  relationship-to-frameworks.md   ← Deep landscape analysis
+  baseline/ · operations/ · reviews/ · findings-ledger.md
 
-diagrams/                         ← 21 architecture diagrams (PNG)
-
-agf-docs/                         ← Documentation site (agf.jessepike.dev)
+research/                         ← Dated public landscape research passes (e.g. research/2026-10/)
+diagrams/                         ← Architecture diagrams + DIAGRAM-SPECS.md
 ```
-
-## Standards Alignment
-
-| Standard | AGF Coverage |
-|----------|-------------|
-| **EU AI Act** | Article-level mapping (Art. 6, 9-15, 50) with phased applicability |
-| **NIST AI RMF** | AGF as an agentic AI RMF-style profile (GOVERN, MAP, MEASURE, MANAGE) |
-| **OWASP ASI Top 10** | All 10 threats mapped to three-level security model |
-| **OWASP MCP Top 10** | All 10 MCP threats mapped to primitives |
-| **CSA MAESTRO** | 7-layer threat model mapped to primitives |
-| **CSA ATF** | Trust Ladders aligned with earned autonomy maturity model |
-| **MITRE ATLAS** | Security architecture aligned to adversarial technique taxonomy |
-| **NIST 800-53 / ISO 27001** | Control crosswalks in GRC Profile |
-| **Singapore IMDA** | 4-dimension mapping to AGF primitives |
-| **OpenTelemetry GenAI** | Event architecture as OTel-compatible base + governance extensions |
 
 ## Philosophy
 
 - **Humility before authority.** We synthesize, we don't decree. We acknowledge what came before.
-- **Rigor before opinion.** Every claim grounded in evidence, existing work, or clearly marked as a proposal.
+- **Rigor before opinion.** Every claim is grounded in dated sources or clearly marked as a proposal.
 - **Community > credit.** If this framework helps one organization build a safer agentic system, it has served its purpose.
 
-Read the full philosophy in [intent.md](intent.md).
+Read the full philosophy and the four tests for judging AGF in [intent.md](intent.md).
 
 ## Contributing
 
@@ -90,11 +74,11 @@ We welcome challenges, evidence, proposals, and corrections. See [CONTRIBUTING.m
 
 ## Status
 
-**Version:** 0.1 Draft — All core documents drafted, 5 domain profiles complete, 3 rounds of external review on primitives, 1 round on profiles with errors corrected, 21 architecture diagrams, 2 white papers.
+**Version:** v0.2.0 (see [CHANGELOG.md](CHANGELOG.md), [DECISIONS.md](DECISIONS.md), and [status.md](status.md)).
 
 ## License
 
-[CC BY 4.0](LICENSE) — free to share and adapt with attribution.
+[CC BY 4.0](LICENSE) for framework documentation; Apache-2.0 / MIT for reference implementations and tooling.
 
 ## About
 

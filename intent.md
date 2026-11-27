@@ -1,7 +1,7 @@
 # Concepts — Intent
 
 **Status:** Active
-**Last updated:** 2026-11-10 (added "Who This Is For"; the rest is unchanged since 2026-03-17)
+**Last updated:** 2026-11-27 (generalized item 3 under "What We're Building Toward"; "Who This Is For" added 2026-11-10; the rest is unchanged since 2026-03-17)
 
 ---
 
@@ -73,7 +73,7 @@ This work produces multiple outcomes:
 
 2. **Community products** — Open-source reference implementations, agent specification templates, event schemas, policy-as-code libraries, trust calibration tools. Things the community can use directly.
 
-3. **Commercial products** — AI Risk Tools (assessment pipeline), Agentic Observability platform, Decision Intelligence platform, and governance consulting engagements built on the framework.
+3. **Commercial applications** — Tools, platforms, and governance advisory practices built on the framework by practitioners and organizations.
 
 4. **Thought leadership** — White papers on specific areas (Trust Ladders, the Rings Model, Belief Layer), conference talks, NIST RFI responses, industry working group participation, published architecture guides.
 

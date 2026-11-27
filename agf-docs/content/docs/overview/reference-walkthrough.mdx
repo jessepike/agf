@@ -18,9 +18,9 @@ Policy says:
 - Refunds **under $200** resolve automatically if the agent's draft decision passes verification.
 - Refunds **$200–$1,000** pass through an [adaptive Governance Gate (#8)](/docs/reference/primitives) that *may relax* based on the agent's track record.
 - Refunds **above $1,000** pass through a mandatory human gate that *never relaxes*.
-- Customers with **3+ refunds in 60 days** force the adaptive gate to its strict setting regardless of agent trust.
+- Customers with **2+ prior refunds in 60 days** force the adaptive gate to its strict setting regardless of agent trust.
 
-The customer in this walkthrough has had two prior refunds in the last forty days. Not a hard flag — but the gate will notice.
+The customer in this walkthrough has had two prior refunds in the last forty days, which meets the strict-posture override rule.
 
 ## Starting State
 
@@ -43,7 +43,7 @@ Bounded Agency (#7) constrains the agent to the action shapes its policy allows 
 
 `refund-verifier-v1` receives the proposal and runs its checks: does the order exist, does the damage claim match the complaint thread, is the amount within the item's original purchase price, is there evidence the customer has already been compensated through another channel. It [loops (#2)](/docs/reference/primitives) with the producer agent if ambiguous — in this case, it asks the producer for a confidence score on the damage claim extracted from the thread.
 
-The verifier returns `APPROVE` with a confidence score of 0.84 and flags *"customer has 2 prior refunds in 40 days — below adaptive gate hard threshold but worth noting."*
+The verifier returns `APPROVE` with a confidence score of 0.84 and flags *"customer has 2 prior refunds in 40 days — meets adaptive gate repeat-refund override threshold."*
 
 **Ring Control Signal emitted:** Ring 1 returns `GATE` to Ring 0 — the Composability Interface's way of saying *don't execute, hand to Ring 2*. See [Gate Vocabulary](/docs/reference/primitives#gate-vocabulary--governance-decision-records) for the full signal set.
 
@@ -60,24 +60,44 @@ Ring 2's [Governance Gates (#8)](/docs/reference/primitives) receive the verifie
 The adaptive gate fires in its strict configuration. A pending [Governance Decision Record (GDR)](/docs/reference/governance-decision-record) is created with `status: pending`, and a `gate_triggered` event emits to the event stream.
 
 ```yaml
-# GDR at gate_triggered
+# GDR at gate_triggered (validates against docs/schemas/gdr.yaml)
 metadata:
-  schema_version: "1.0"
-  decision_id: "gdr_2026-04-24_84712-refund-review"
-  created_at: "2026-04-24T14:07:22Z"
-  source: "refund-authorization-gate-v3"
-status: pending
-gate_resolution: null   # MUST be null while pending
-default_action: ESCALATE
-decision: "authorize refund draft R-84712-a ($450) above adaptive threshold"
+  decision_id: "GDR-2026-0424-001"
+  timestamp: "2026-04-24T14:07:22Z"
+  gdr_schema_version: "1.0"
+  status: pending
+  supersedes: null
+decision:
+  gate_resolution: null   # MUST be null while pending
+  domain_outcome: null
+  label: "Authorize refund draft R-84712-a ($450) above adaptive threshold"
 subject:
+  type: "refund_authorization"
   action_proposal_ref: "proposal_84712-a"
   initiator: "user:customer_31902 → agent:support-agent-v2"
 inputs:
-  amount: 450.00
+  amount_usd: 450.00
   trust_band: 3
-  policy_decision: "strict-adaptive-override: customer_refund_frequency"
   verifier_confidence: 0.84
+  evidence_refs:
+    - "order:84712#sha256:9f86d081..."
+rationale:
+  composite_risk_score: "medium"
+  triggering_policies:
+    - name: "refund-adaptive-frequency-override"
+      matched: true
+      reason: "Customer has 2 prior refunds in 40 days; strict adaptive posture applied"
+  evaluator:
+    type: "hybrid"
+conditions: []
+authorization:
+  granted_by: null
+  timeout_at: "2026-04-24T15:07:22Z"
+  default_action: "ESCALATE"
+audit:
+  policy_version: "refund-policy-v3.2"
+  context_version: "ctx-84712-a"
+  # resolved_at MUST be omitted while status is pending (see GDR Lifecycle Invariants)
 ```
 
 **Observability event emitted:**
@@ -85,7 +105,7 @@ inputs:
 ```text
 gate_triggered {
   gate_type: "adaptive",
-  decision_id: "gdr_2026-04-24_84712-refund-review",
+  decision_id: "GDR-2026-0424-001",
   ring_control_signal: "GATE"
 }
 ```
@@ -98,34 +118,59 @@ Three things can happen:
 
 - **APPROVE** — the refund executes; the GDR transitions to `status: resolved` with `gate_resolution: APPROVE`.
 - **REJECT** — the refund is refused; GDR transitions to `status: resolved` with `gate_resolution: REJECT`.
-- **Timeout without action** — GDR transitions to `status: aborted` via the `default_action` (here, `ESCALATE` to the supervisor's manager; had `default_action` been `HALT`, the pending GDR would transition directly to `aborted` and emit `gate_aborted`). See [Default Action on Timeout](/docs/reference/governance-decision-record#default-action-on-timeout).
+- **Timeout without action** — the `default_action` fires: `ESCALATE` or `REJECT` transitions the GDR to `status: resolved` with that `gate_resolution` (here, escalating to the supervisor's manager); had `default_action` been `HALT`, the pending GDR would transition to `status: aborted` with `gate_resolution: null` and emit a ring-layer `HALT` observability event. See [Default Action on Timeout](/docs/reference/governance-decision-record#default-action-on-timeout).
 
 In this walkthrough the supervisor approves with a condition: *refund approved, customer flagged for refund-frequency review if a fourth refund is requested in the next 30 days.*
 
 The GDR now looks like:
 
 ```yaml
-# GDR at gate_resolved
+# GDR at gate_resolved (validates against docs/schemas/gdr.yaml)
 metadata:
-  schema_version: "1.0"
-  decision_id: "gdr_2026-04-24_84712-refund-review"
-  created_at: "2026-04-24T14:07:22Z"
-  resolved_at: "2026-04-24T14:11:08Z"
-  source: "refund-authorization-gate-v3"
-status: resolved
-gate_resolution: APPROVE
-decision: "authorize refund R-84712-a ($450) with refund-frequency condition"
+  decision_id: "GDR-2026-0424-001"
+  timestamp: "2026-04-24T14:07:22Z"
+  gdr_schema_version: "1.0"
+  status: resolved
+  supersedes: null
+decision:
+  gate_resolution: "APPROVE"
+  domain_outcome: "refund_authorized_with_condition"
+  label: "Authorize refund R-84712-a ($450) with refund-frequency condition"
 subject:
+  type: "refund_authorization"
   action_proposal_ref: "proposal_84712-a"
   initiator: "user:customer_31902 → agent:support-agent-v2"
+inputs:
+  amount_usd: 450.00
+  trust_band: 3
+  verifier_confidence: 0.84
+  evidence_refs:
+    - "order:84712#sha256:9f86d081..."
+rationale:
+  composite_risk_score: "medium"
+  triggering_policies:
+    - name: "refund-adaptive-frequency-override"
+      matched: true
+      reason: "Supervisor verified damage evidence and approved with repeat-refund monitor"
+  evaluator:
+    type: "human"
 conditions:
   - "flag customer_31902 for refund-frequency review on fourth refund within 30d"
 authorization:
-  authorizer: "role:support-supervisor / id:supervisor_221"
-  method: "interactive-review"
+  granted_by: "role:support-supervisor / id:supervisor_221"
+  valid_from: "2026-04-24"
+  valid_until: "2026-04-25"
+  reassessment_required: false
+  timeout_at: "2026-04-24T15:07:22Z"
+  default_action: "ESCALATE"
 audit:
-  integrity_hash: "sha256:..."
-  retained_until: "2031-04-24"   # 5y per EU AI Act Art. 12
+  policy_version: "refund-policy-v3.2"
+  context_version: "ctx-84712-a"
+  resolved_at: "2026-04-24T14:11:08Z"
+  signatures:
+    - signer: "supervisor_221"
+      sig_hash: "sha256:..."
+  # Retain per applicable law/policy (e.g., EU AI Act Art. 19 for providers and Art. 26(6) for deployers require at least 6 months for automatically generated high-risk logs under their control, unless other law requires longer)
 ```
 
 **Observability event emitted:**
@@ -133,7 +178,7 @@ audit:
 ```text
 gate_resolved {
   resolution: "approve",
-  decision_id: "gdr_2026-04-24_84712-refund-review",
+  decision_id: "GDR-2026-0424-001",
   authorizer: "supervisor_221"
 }
 ```
@@ -144,7 +189,7 @@ Once the gate resolves `APPROVE`, the action executes: the payment processor iss
 
 *money moved → which action → which authorized GDR → which verification record → which agent proposal → which user message.*
 
-The [Transaction Control (#16)](/docs/reference/primitives) primitive ensures that if the payment processor errors, the gate's resolution is rolled back in the ledger — the system doesn't persist a "decided but never executed" state.
+The [Transaction Control (#16)](/docs/reference/primitives) primitive handles execution failures without erasing audit history: if the payment processor errors or times out, the supervisor's resolved GDR stays intact as immutable proof that approval was granted, while a linked execution-failure or compensation event records that the refund did not settle (or was reversed). Approval evidence and execution state remain cleanly separated.
 
 ## Step 6 — Ring 3 · Trust Adjustment
 

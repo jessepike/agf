@@ -540,7 +540,7 @@ Organizations adopt the framework progressively. Trying to implement everything 
 
 **Realistic timeline:** Most organizations will take 12-24 months to move from L1 Non-existent to L3 Governed. L4-L5 requires operational data, organizational maturity, and likely 2-3 years from L3.
 
-**Relationship to other maturity scales.** AGF's L1–L5 describes an organization's governance program across the full framework (Rings, primitives, observability, decision intelligence). CSA ATF's four-tier per-deployment autonomy scale (Intern → Junior → Senior → Principal) describes the maturity posture of a specific agent deployment. These are complementary scales: an organization can sit at AGF L3 (Governed) at program level while running agents at varying ATF tiers — some at Intern, some at Principal, based on the risk and track record of each deployment. A crosswalk will live in `docs/profiles/grc-profile.md`.
+**Relationship to other maturity scales.** AGF's L1–L5 describes an organization's governance program across the full framework (Rings, primitives, observability, decision intelligence). CSA ATF's four-tier per-deployment autonomy scale (Intern → Junior → Senior → Principal) describes the maturity posture of a specific agent deployment. These are complementary scales: an organization can sit at AGF L3 (Governed) at program level while running agents at varying ATF tiers — some at Intern, some at Principal, based on the risk and track record of each deployment. A crosswalk will live in `agf-docs/content/docs/profiles/grc.mdx` (or `docs/crosswalks/`).
 
 ---
 
@@ -614,9 +614,8 @@ ISO 42001 establishes organizational requirements for responsible AI. This frame
 - **Enterprise adoption path:** What's the minimum viable implementation? Which governance function do you start with? (Likely: DISCOVER + ASSESS for inventory and risk classification, then GOVERN with Ring 0 + Ring 1 for highest-risk agents.)
 - **Tooling landscape:** Which parts of this framework need new tooling vs. can be served by existing tools with agentic extensions? Ring infrastructure and agentic observability likely need new tooling. Risk assessment and lifecycle management could extend existing GRC platforms.
 - **Personal vs. enterprise:** The framework is written for organizations. What's the "personal governance" version? Likely: DISCOVER (know what agents you run), ASSESS (understand what they can do), GOVERN (Ring 0 + basic Ring 1), MONITOR (basic trust visibility). Simplified but structurally the same.
-- **Framework positioning:** Is this framework IP, or is it thought leadership? If IP: how do you protect it? If thought leadership: how do you monetize it? The framework itself is likely thought leadership and community contribution. The implementations — products built on the framework — are the commercial layer.
 - **NIST engagement:** The comment periods for the CAISI request for information (deadline 9 March 2026) and the NCCoE concept paper (deadline 2 April 2026) have closed. This framework addresses many of their questions. NIST published a summary of the responses on 2026-05-18, and the NCCoE identity project now takes feedback on a rolling basis.
 
 ---
 
-*This is the AGF top-level operating model. For the reference architecture overview, see [AGF: A Reference Architecture for Governed Agentic Systems](agf-reference-architecture.md). For the foundational primitives, see [Agentic Primitives](agentic-primitives.md). For domain-specific views, see the [profiles](../profiles/).*
+*This is the AGF top-level operating model. For the reference architecture overview, see [AGF: A Reference Architecture for Governed Agentic Systems](agf-reference-architecture.md). For the foundational primitives, see [Agentic Primitives](agentic-primitives.md). For domain-specific views, see the [role profiles](../agf-docs/content/docs/profiles/).*
