@@ -3,9 +3,9 @@ title: "First 30 Days — Minimum Viable Control"
 description: "A concrete four-week workplan for deploying the Minimum Viable Control composition pattern. Week-by-week goals, primitives activated, artifacts produced, and exit criteria to move toward a Validation Pipeline."
 ---
 
-Most organizations with agents in production today have **no formal governance** — see the [Non-existent maturity level](/docs/reference/governance-framework) in the Governance Framework. This page is the thirty-day path from that floor to [Minimum Viable Control (MVC)](/docs/overview/composition-patterns#minimum-viable-control), the AGF composition pattern where agents cannot exceed their scope, every action is attributable, and an audit trail exists.
+Most organizations with agents in production today have **no formal governance** <Confidence level="informed" /> — see the [Non-existent maturity level](/docs/reference/governance-framework) in the Governance Framework. This page is the thirty-day path from that floor to [Minimum Viable Control (MVC)](/docs/overview/composition-patterns#minimum-viable-control), the AGF composition pattern where agents cannot exceed their scope, every action is attributable, and an audit trail exists.
 
-MVC is Ring 0 only. No independent verification, no gate resolutions, no trust calibration yet. But it is a defensible posture — and it is the foundation every other AGF pattern builds on.
+MVC is Ring 0 + Fabric (minimal). No independent verification, no gate resolutions, no trust calibration yet. But it is a defensible posture — and it is the foundation every other AGF pattern builds on.
 
 *This is a workplan, not a reference doc. Each step links to the canonical primitive or concept. If a week's outputs are already in place in your system, skip it — the goal is the end state, not the ritual.*
 
@@ -27,10 +27,10 @@ Before Week 1, confirm the following. None require new tooling; all require nami
 **Concrete outputs:**
 
 - **Agent Inventory** — a single document or system-of-record entry per agent with: name, owner, current environment, model/provider, tools it can call, data it can read, data it can write, and the human systems it can affect.
-- **Scope Boundary Statement** per agent — one paragraph in plain language that says *what the agent may do* and *what it must not do*, expressed as actions on named resources. The statement is what a Bounded Agency policy will eventually encode — but the paragraph comes first.
+- **Scope Boundary Statement & enforcement baseline** per agent — one paragraph in plain language that says *what the agent may do* and *what it must not do*, expressed as actions on named resources, paired with technical enforcement (tool allowlists, scoped IAM roles, or gateway/hook rules) so the agent cannot execute actions the statement forbids.
 - **Environment classification** — which agents run in prod, which in staging, which on individual laptops. Agents running in environments no one controls are the first candidates for consolidation or decommission.
 
-**Exit signal for Week 1:** The executive sponsor can read any row of the Agent Inventory and say "yes, that matches what I expected" — or "no, it does not" and flag it for remediation in Week 2.
+**Exit signal for Week 1:** The executive sponsor can read any row of the Agent Inventory and say "yes, that matches what I expected" — or "no, it does not" and flag it for remediation in Week 2 — and each production agent has a recorded test showing at least one out-of-scope action was denied by enforcement, not just by prompt text.
 
 ## Week 2 — Identity and Attribution
 
@@ -54,9 +54,9 @@ Before Week 1, confirm the following. None require new tooling; all require nami
 
 **Concrete outputs:**
 
-- **Provenance record on every write action** — any action that changes state in a system of record emits a record carrying: initiator (from Week 2's principal chain), timestamp, input digest, output digest, tool version. Most platforms have this structure already; the Week 3 job is turning it on for agent traffic, not inventing it.
+- **Provenance record on every write action** — any action that changes state in a system of record emits a record carrying: initiator (from Week 2's principal chain), timestamp, input digest, output digest, tool version. To make records genuinely tamper-evident, write them to an append-only or access-protected destination (not a table the agent can overwrite) or attach independently verifiable record signatures — digests stored in a mutable row can be replaced along with the row.
 - **Minimum observability event set emitted** — at a floor, every agent run emits `agent_started`, `agent_completed`, `tool_called`, `tool_returned`. For naming conventions and the fuller event catalog, see the [Observability profile](/docs/profiles/observability). MVC only requires the floor.
-- **One log sink** where those events land. Splunk, Datadog, a self-hosted OTel collector, a Postgres table — the target doesn't matter for MVC. Discoverable, queryable, and retained for at least 30 days is the bar.
+- **One retained, queryable log sink** where those events land — Splunk, Datadog, an OpenTelemetry Collector exporting to a retained queryable backend, or an append-only database table. Discoverable, queryable, write-protected from the agent, and retained for at least 30 days is the bar.
 
 **Exit signal for Week 3:** An operator can reconstruct any completed agent run from the event stream alone, without reading the agent's source code.
 
@@ -87,8 +87,8 @@ The [end-to-end reference walkthrough](/docs/overview/reference-walkthrough) sho
 
 ## What MVC is Not
 
-<Confidence level="established">
-  MVC is not product-ready governance for high-stakes agentic systems. It is the defensible floor. A consumer-facing agent making irreversible decisions needs Governed Decision Flow at minimum; a regulated enterprise deployment needs the full hardening posture described in [Composition Patterns](/docs/overview/composition-patterns#hardening-posture--a-modifier-not-a-pattern).
+<Confidence level="informed">
+  MVC is not product-ready governance for high-stakes agentic systems. It is AGF's recommended floor. A consumer-facing agent making irreversible decisions needs Governed Decision Flow at minimum; a regulated enterprise deployment needs the full hardening posture described in [Composition Patterns](/docs/overview/composition-patterns#hardening-posture--a-modifier-not-a-pattern).
 </Confidence>
 
 MVC does not give you:

@@ -27,13 +27,13 @@ Primitives: Bounded Agency (#7) + Identity (#14) + Provenance (#6) + Observabili
 
 What it gives you: agents that can't exceed their scope, actions that are attributable, an audit trail, and scoped operating environments.
 
-This is Ring 0 only — no verification layer yet. But it's more governance than most organizations have today. <Confidence level="informed" /> ("most organizations" reflects practitioner observation across consulting engagements 2024–2026; we have no industry survey to cite.) If you're starting from zero, start here.
+This is Ring 0 + Fabric (minimal) — no verification layer yet. But it's more governance than most organizations have today. <Confidence level="informed" /> ("most organizations" reflects practitioner observation across consulting engagements 2024–2026; we have no industry survey to cite.) If you're starting from zero, start here.
 
 ### Validation Pipeline
 
 **Ring 0 + Ring 1**
 
-Primitives: Minimum Viable Control + Separation of Producer/Verifier (#1) + Validation Loops (#2) + Structured Output (#5)
+Primitives: Minimum Viable Control + Separation of Producer/Verifier (#1) + Validation Loops (#2) + Structured Output (#5) + Error Handling & Recovery (#13)
 
 What it gives you: verified outputs before release. The fundamental principle — the agent that creates output must not be the sole agent that validates it — becomes structural rather than manual.
 
@@ -43,7 +43,7 @@ The key addition is the [Rings Model's](/docs/overview/rings-model) core insight
 
 **Ring 0 + Ring 1 + Ring 2**
 
-Primitives: Validation Pipeline + Governance Gates (#8) + Policy as Code (#9) + Transaction Control (#16)
+Primitives: Validation Pipeline + Governance Gates (#8) + Policy as Code (#9) + Transaction Control (#16) + Data Governance (#17)
 
 What it gives you: policy-evaluated, human-gateable decisions with side-effect management.
 
@@ -67,7 +67,7 @@ This includes:
 - Ring 3 (Learning) observing execution patterns and proposing improvements
 - Security Intelligence monitoring trust trajectories and behavioral baselines
 - Evaluation & Assurance (#18) running continuous regression
-- The self-improving loop: Ring 3 proposes, Ring 2 validates, Ring 2 decides
+- The self-improving loop: Ring 3 proposes, Ring 2 evaluates, #18 tests, governance authorizes
 
 **The invariant across all levels:** The system can suggest policy changes. It cannot enact them autonomously.
 
@@ -85,7 +85,7 @@ Most regulated enterprise deployments live in this posture on top of GDF, whethe
 
 ## Cost of Governance
 
-Every ring adds overhead. AGF is designed for proportional activation:
+Every ring adds overhead. AGF is designed for proportional activation (planning estimates, not measured benchmarks) <Confidence level="informed" />:
 
 | Stakes | Ring Activation | Overhead Multiplier |
 |--------|----------------|-------------------|
@@ -97,7 +97,11 @@ Every ring adds overhead. AGF is designed for proportional activation:
 [Trust Ladders](/docs/overview/trust-ladders) are the primary cost optimization mechanism. As trust builds through demonstrated performance, verification intensity decreases and adaptive Governance Gates relax. Mandatory Governance Gates always fire regardless of trust level. The system starts expensive and gets cheaper.
 
 <Confidence level="established">
-Empirical reference points: policy evaluation overhead at 0.43s total across 7,000+ decisions (~0.06ms per decision, Microsoft AGT — published benchmark, Microsoft 2025); AI gateway routing at 11μs per request at 5K RPS (Bifrost — open-source benchmark, Maxim Labs 2024). Governance overhead is measurable and manageable at production scale. (Numbers verified at original sources 2026-04-24; check vendor docs for current figures.)
+Published reference points: policy evaluation overhead reported at 0.43s total across 7,000+ decisions (~0.06ms per decision, Microsoft AGT author's March 2026 production observations); AI gateway routing benchmarked at 11μs per request at 5K RPS on `t3.xlarge`, excluding JSON marshalling and upstream LLM calls (Bifrost, Maxim Labs, June 2025). Check current vendor docs for updated figures.
+</Confidence>
+
+<Confidence level="informed">
+Extrapolating from those deterministic-layer measurements, AGF's working hypothesis is that wire-speed policy overhead is manageable at production scale, while LLM-based verification and human review dominate total latency and cost.
 </Confidence>
 
 ## The Self-Improving Loop
@@ -116,7 +120,7 @@ This loop applies to both pipeline performance (Ring 3 improves how agents produ
 
 AGF names seven tensions between primitives with architectural resolutions. Three are central to composition:
 
-**Governance vs. Latency.** More governance means more safety but more latency. Resolution: deployment mode selection. Wrapper mode accepts latency for governance clarity; graph-embedded mode minimizes latency at the cost of audit complexity. The Mode Selection Matrix in the [Governance Framework](/docs/reference/governance-framework) is the decision tool.
+**Governance vs. Latency.** More governance means more safety but more latency. Resolution: deployment mode selection. Wrapper mode accepts latency for governance clarity; graph-embedded mode minimizes latency at the cost of audit complexity. The Mode Selection Matrix in the [Platform Profile](/docs/profiles/platform#mode-selection-matrix) is the decision tool.
 
 **Self-Improvement vs. Reproducibility.** Ring 3 makes the system better, but changes make it harder to reproduce past behavior. Resolution: Ring 3 changes go through versioned configuration management. Every configuration state is traceable and reproducible. The system improves forward; it doesn't drift.
 
@@ -138,4 +142,4 @@ If you are at the first bullet above, the [30-day Minimum Viable Control path](/
 
 ---
 
-*For the complete primitive catalog including all 19 patterns, see the [AI Engineering Profile](/docs/profiles/ai-engineering). For how composition patterns map to regulatory requirements (EU AI Act, NIST AI RMF), see the [GRC Profile](/docs/profiles/grc).*
+*For the complete primitive catalog including all 19 patterns, see [The 19 Primitives](/docs/reference/primitives). For how composition patterns map to regulatory requirements (EU AI Act, NIST AI RMF), see the [GRC Profile](/docs/profiles/grc).*

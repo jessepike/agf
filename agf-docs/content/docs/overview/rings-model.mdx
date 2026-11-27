@@ -85,7 +85,7 @@ Rings literally wrap execution. Sequential: Ring 0 produces → Ring 1 verifies 
 
 ### Middleware / Interrupt Mode
 
-Ring logic fires at specific decision points — tool calls, data access, state mutations. The agent executes continuously; rings intercept at defined boundaries. MCP is the canonical implementation.
+Ring logic fires at specific decision points — tool calls, data access, state mutations. The agent executes continuously; a host, hook, or gateway layer intercepts at defined boundaries. Tool-call protocols like MCP expose a common boundary for this check.
 
 **Best for:** Coding agents (Claude Code, Cursor), ops automation, multi-step task agents.
 
@@ -101,7 +101,7 @@ Systems commonly combine modes. A coding agent operates in middleware mode overa
 
 ## The Signal Protocol
 
-Rings communicate through a standard composability interface — seven signals:
+Rings communicate through a standard composability interface — six canonical signals (with `REVISE` carrying either a `quality` or `context` reason; see Decision #8):
 
 - **PASS** — output accepted, move forward
 - **REVISE(quality)** — Ring 1 says "not good enough, try again"

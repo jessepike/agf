@@ -11,40 +11,44 @@ Site-level infrastructure changes (build config, MDX-only edits) are excluded un
 
 ### Added
 
-- **First 30 Days workplan** — a week-by-week starter at [`/docs/overview/first-30-days`](/docs/overview/first-30-days) for teams adopting the Minimum Viable Control composition pattern. Prerequisites, four week sections (Inventory & Scope → Identity & Attribution → Provenance & Observability → Scoped Environment), and exit criteria into Validation Pipeline and Governed Decision Flow.
-- **Reference Walkthrough** — a single threaded scenario at [`/docs/overview/reference-walkthrough`](/docs/overview/reference-walkthrough) tracing a customer refund through all four Rings, with two complete GDR YAML examples and a primitive/artifact/event mapping table.
-- **Transparency section** — public surfaces for [Changelog](/docs/transparency/changelog), [Decisions](/docs/transparency/decisions), [Roadmap](/docs/transparency/roadmap), and [Contribute](/docs/transparency/contribute).
-- **Confidence markers across flagship pages** — empirical claims now carry `<Confidence level="established|informed|open" />` proportional to the evidence base. Time-sensitive references (Agent 365 GA target, CSA AICM v1.0.3, Trust Ladders research citations) carry verification dates so readers can confirm currency.
-- **AI Engineering profile rewrite** — restructured around the four canonical Composition Patterns instead of the retired "Phase 1–5" sequence. Pairs with the new First 30 Days and Reference Walkthrough pages for an AI engineer's reading path.
+- **Practitioner's map front door (Nov 2026, Decision D12)** — added [Start Here](/docs/overview/start-here), the dated [Source Guide](/docs/reference/source-guide), and [Changes and Corrections](/docs/transparency/corrections); rebuilt the home page around early-stage security and risk leaders.
+- **October 2026 landscape research** — landed `research/2026-10/` on GitHub with source-checked corrections across external frameworks.
+- **First 30 Days workplan** — a week-by-week starter at [`/docs/overview/first-30-days`](/docs/overview/first-30-days) for teams adopting the Minimum Viable Control composition pattern.
+- **Reference Walkthrough** — a single threaded scenario at [`/docs/overview/reference-walkthrough`](/docs/overview/reference-walkthrough) tracing a customer refund through all four Rings, with schema-valid GDR YAML examples and a primitive/artifact/event mapping table.
+- **Transparency section** — public surfaces for [Changes and Corrections](/docs/transparency/corrections), [Changelog](/docs/transparency/changelog), [Decisions](/docs/transparency/decisions), [Roadmap](/docs/transparency/roadmap), [Governance](/docs/transparency/governance), and [Contribute](/docs/transparency/contribute).
+- **Confidence markers across flagship pages** — empirical and synthesis claims carry `<Confidence level="established|informed|open" />` proportional to the evidence base, with dated checks consolidated in the [Source Guide](/docs/reference/source-guide).
+- **AI Engineering profile rewrite** — restructured around the four canonical Composition Patterns instead of the retired "Phase 1–5" sequence.
 
 ### Changed
 
+- **Positioning returned to practitioner's map (Nov 2026, Decision D12)** — retired "Layer 0 architectural substrate" wording (D4) and "Prescribes" (D3); AGF recommends and proposes, prescribing nothing a reader must conform to.
+- **Split single-source-of-truth ownership (Nov 2026, Decision D13)** — living site pages and role profiles now live canonically in `agf-docs/content/docs/**.mdx`; deep reference specs and `docs/schemas/gdr.yaml` stay canonical in `docs/`; `sync-content.sh` retired and earlier long-form profile/white-paper drafts archived under `docs/archive/pre-split-canonical/`.
 - **Composition Patterns canonicalized at four** (Minimum Viable Control / Validation Pipeline / Governed Decision Flow / Full Governed Agentic System). The "Phase 1–5" growth language is retired; the #11/#15/#18 hardening stack is expressed as a hardening posture modifier, not a fifth named pattern. See [Decision D10(a)](/docs/transparency/decisions).
-- **"Governance" qualifier conventions** — five-sense disambiguation table added to [`/docs/resources/vocabulary`](/docs/resources/vocabulary). Bare "governance" is reserved for the framework sense; structural senses use qualified forms ("AGF" for the framework, "the Governance ring" or "Ring 2", "AGF program maturity", "Governance Gates", "NIST CSF Govern"). See [Decision D10(b)](/docs/transparency/decisions).
+- **"Governance" qualifier conventions** — five-sense disambiguation table added to [`/docs/resources/vocabulary`](/docs/resources/vocabulary). See [Decision D10(b)](/docs/transparency/decisions).
 - **Observability three-layer disambiguation** — Primitive #10 emits, [Agentic Observability](/docs/reference/agentic-observability) correlates, the [Observability Profile](/docs/profiles/observability) implements. See [Decision D10(c)](/docs/transparency/decisions).
-- **Per-signal dual-form table** — the Composability Interface specification now includes a per-signal emission table (which Ring Control Signals emit observability events vs Governance Decision Records). Trust Ladder promotions/demotions now have an explicit GDR emission spec. See [Decisions D5 / D9](/docs/transparency/decisions) and [Governance Decision Record](/docs/reference/governance-decision-record).
+- **Per-signal dual-form table** — the Composability Interface specification now includes a per-signal emission table (which Ring Control Signals emit observability events vs Governance Decision Records). Trust Ladder promotions/demotions have an explicit GDR emission spec. See [Decisions D5 / D9](/docs/transparency/decisions) and [Governance Decision Record](/docs/reference/governance-decision-record).
 
 ## 0.2.0 — 2026-04-22
 
 ### Added
 
-- **Governance Decision Record (GDR)** as canonical audit artifact at gate boundaries — new doc, JSON Schema (`docs/schemas/gdr.yaml`), five-state lifecycle. Decisions: D16 + D17.
-- **Relationship to Frameworks** — new canonical doc positioning AGF in the seven-layer landscape (OWASP / MAESTRO / AICM / ATF / AGT / FAIR), with Trust Ladders ↔ ATF mapping.
-- **Macro positioning diagrams** — seven-layer landscape, four-verb invariants, reference architecture macro.
-- **Gate Vocabulary disambiguation** — four-part vocabulary (Ring Control Signals / Gate Resolutions / Domain Outcomes / GDR). Decision: D16.
+- **Governance Decision Record (GDR)** as canonical audit artifact at gate boundaries — new doc, JSON Schema (`docs/schemas/gdr.yaml`), five-state lifecycle. Decisions: D8 + D9.
+- **Relationship to Frameworks** — new canonical doc mapping AGF across the agentic governance landscape (OWASP / MAESTRO / AICM / ATF / AGT / FAIR), with Trust Ladders ↔ ATF mapping.
+- **Macro positioning diagrams** — landscape map, positioning invariants, and reference architecture diagrams.
+- **Gate Vocabulary disambiguation** — four-part vocabulary (Ring Control Signals / Gate Resolutions / Domain Outcomes / GDR). Decision: D8.
 - **Five new vocabulary sections** — positioning pillars, harness, maturity, identity & credentialing, governance program.
-- **DECISIONS.md entries D12–D17** — positioning pillars, seven-layer stack, gate-boundary dual-form, maturity model, harness definition, gate vocabulary, GDR.
+- **DECISIONS.md entries D3–D9** — positioning pillars, landscape stack, gate-boundary dual-form, maturity model, harness definition, gate vocabulary, GDR.
 - **16-diagram refresh** — full architecture diagram set regenerated.
 
 ### Changed
 
-- **L1 Maturity renamed** from "Awareness" → "Non-existent". Inventory content absorbed into L2 Foundation. Decision: D14.
+- **L1 Maturity renamed** from "Awareness" → "Non-existent". Inventory content absorbed into L2 Foundation. Decision: D6.
 - **Primitive #8 (Governance Gates)** now requires GDR emission at every gate resolution.
 - Cross-doc references updated for new relationship-to-frameworks doc and GDR primitive.
 
 ### Fixed
 
-- Gate-boundary dual-form language reconciled across `relationship-to-frameworks.md` per D16.
+- Gate-boundary dual-form language reconciled across `relationship-to-frameworks.md` per D8.
 
 ## 0.1.0 — 2026-03-19
 

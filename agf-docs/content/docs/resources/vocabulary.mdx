@@ -3,7 +3,7 @@ title: "Shared Vocabulary"
 description: "Canonical terminology used across all AGF documents."
 ---
 
-AGF uses precise terminology throughout. When a term is used in a concept document, profile, or white paper, it carries the meaning defined here.
+AGF uses precise terminology throughout. When a term is used in a concept document, profile, or overview proposal, it carries the meaning defined here.
 
 ## System Properties
 
@@ -28,6 +28,8 @@ AGF uses precise terminology throughout. When a term is used in a concept docume
 | **Mandatory gate** | A gate that never relaxes (irreversible actions, regulatory requirements) |
 
 ## Signal Protocol
+
+Six canonical Ring Control Signals (Decision #8); `REVISE` carries either a `quality` or `context` reason:
 
 | Signal | Meaning |
 |--------|---------|
@@ -137,7 +139,7 @@ AGF L1–L5 is a program-level scale. Complementary to CSA ATF's per-deployment 
 
 | Level | Label | State |
 |-------|-------|-------|
-| L1 | Non-existent | Agents deployed, no formal governance. Most orgs today. |
+| L1 | Non-existent | Agents deployed, no formal governance (common starting state — <Confidence level="informed" />) |
 | L2 | Foundation | Inventory + classification; Ring 0 + Ring 1 operational. |
 | L3 | Governed | Full R0+R1+R2; observability at correlation; Trust Ladders calibrating. |
 | L4 | Adaptive | Ring 3 operational; self-improving cycles. |

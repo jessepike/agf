@@ -3,7 +3,9 @@ title: "Standards Alignment"
 description: "How AGF maps to NIST, OWASP, CSA, EU AI Act, ISO, OpenTelemetry, Singapore IMDA, and MITRE ATLAS."
 ---
 
-AGF is a synthesis framework — it integrates, not replaces, established standards. This page summarizes how AGF maps to each.
+AGF does not replace established standards — it maps how they fit together and proposes bridges for the gaps.
+
+*The tables below are AGF's synthesis reading of how AGF constructs relate to outside frameworks, last reviewed against current versions on 2026-11-10. For exact source versions, dates, and what each source leaves out, see the [Source Guide](/docs/reference/source-guide).* <Confidence level="informed" />
 
 ## Regulatory Frameworks
 
@@ -38,29 +40,29 @@ AGF primitives are "agentic specializations of" NIST functions — runtime mecha
 | Technical Controls | Evaluation & Assurance (#18) |
 | End-User Responsibility | Identity & Attribution (#14) |
 
-IMDA explicitly includes operational environments as a governance dimension, validating Agent Environment Governance (#19).
+IMDA's technical controls guidance emphasizes sandboxing and system-level safeguards over prompt-only rules, aligning with Agent Environment Governance (#19).
 
 ## Security Frameworks
 
-### OWASP Top 10 for Agentic Applications
+### OWASP Top 10 for Agentic Applications (2026)
 
-All 10 ASI threats are mapped to the three-level security model with single-owner responsibility per threat. See the [Security Profile](/docs/profiles/security) for the complete threat-by-threat analysis.
+All 10 ASI threats (ASI01–ASI10) are mapped to AGF's three-level security model with a primary owner per threat. See the [Security Profile](/docs/profiles/security) for the threat-by-threat analysis.
 
-### OWASP MCP Top 10
+### OWASP MCP Top 10 (Beta)
 
-All 10 MCP threats are mapped to specific primitives and security architecture components.
+MCP integration boundaries and server trust tiers are covered in the [Platform Profile](/docs/profiles/platform#mcp-integration-patterns). The OWASP MCP Top 10 remained in beta as of 2026-11-10; see the [Source Guide](/docs/reference/source-guide) for the upstream link.
 
 ### CSA MAESTRO
 
-7-layer threat model mapped to AGF primitives layer by layer.
+MAESTRO v1's 7-layer threat model is mapped to AGF primitives in the [GRC Profile](/docs/profiles/grc). Note: CSA MAESTRO v2.0 (10 layers) was still a peer review draft when checked on 2026-11-10.
 
-### CSA Agentic Trust Framework
+### CSA Agentic Trust Framework (v0.9.1 draft)
 
-Trust Ladders (#11) aligns with ATF's earned autonomy maturity model.
+Trust Ladders (#11) complement ATF's earned autonomy maturity model by proposing task-scoped runtime demotion alongside ATF's deployment-level tiers and critical-incident demotion.
 
 ### MITRE ATLAS
 
-Security architecture aligned to the adversarial technique taxonomy.
+Security architecture aligns to ATLAS's adversarial technique taxonomy (see [Source Guide](/docs/reference/source-guide) for current release counts).
 
 ### NIST SP 800-207 (Zero Trust)
 
@@ -74,9 +76,9 @@ Security architecture aligned to the adversarial technique taxonomy.
 
 | Standard | AGF Mapping |
 |----------|-------------|
-| **ISO/IEC 42001** | Policy as Code (#9) maps to operational planning; AGF provides runtime mechanisms |
-| **IEEE P2863** | Organizational governance that AGF's runtime architecture implements |
-| **OpenTelemetry GenAI** | Event architecture builds on OTel conventions with governance extensions |
-| **NIST 800-53 / ISO 27001** | Control crosswalks available in the [GRC Profile](/docs/profiles/grc) |
+| **ISO/IEC 42001** | AI management-system standard with Annex A reference controls; AGF's Policy as Code (#9), Observability (#10), and GDRs provide runtime technical mechanisms that support operational controls (Clauses 7.5, 8.1) |
+| **IEEE 2863-2026** | Organizational AI governance standard (published October 2026) that AGF's runtime proposals complement |
+| **OpenTelemetry GenAI** | Event architecture builds on OTel GenAI semantic conventions (still Development maturity) with governance extensions |
+| **NIST 800-53 / ISO 27001** | Architectural control crosswalk available in the [GRC Profile](/docs/profiles/grc#control-crosswalks) |
 
-For detailed article-level regulatory mappings and control crosswalks, see the [GRC Profile](/docs/profiles/grc).
+For detailed article-level regulatory mappings and control crosswalks, see the [GRC Profile](/docs/profiles/grc). For exact versions and check dates across all tracked sources, see the [Source Guide](/docs/reference/source-guide).

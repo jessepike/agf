@@ -5,7 +5,7 @@ description: "Visual reference models for the AGF framework — rings, security,
 
 import Image from "next/image";
 
-AGF includes 24+ architecture diagrams across rings, security, deployment, observability, decision intelligence, and positioning. Key diagrams are shown below. All diagrams are available in the [diagrams/ directory](https://github.com/jessepike/agf/tree/main/diagrams).
+Key AGF architecture diagrams are shown below. All source diagrams and generation specs live in the [diagrams/ directory](https://github.com/jessepike/agf/tree/main/diagrams).
 
 ## AGF in the Governance Landscape
 
@@ -19,29 +19,7 @@ AGF includes 24+ architecture diagrams across rings, security, deployment, obser
 
 A map of who covers what among OWASP, MAESTRO, AICM/ISO/NIST catalogs, CSA ATF, Microsoft AGT, and FAIR. [Learn more](/docs/reference/relationship-to-frameworks)
 
-## How AGF Works — Four Verbs
-
-<Image
-  src="/diagrams/four-verbs-invariants.png"
-  alt="How AGF Works — Synthesize, Unify, Prescribe, Operationalize — with universal BE and PRODUCE requirements"
-  width={1200}
-  height={675}
-  className="rounded-lg border border-stone-200 my-8"
-/>
-
-Four-verb causal flow (Synthesize → Unify → Prescribe → Operationalize) plus the two universal requirements every AGF primitive must satisfy: the OTAA invariant (Observable, Traceable, Auditable, Agent-operable) and the dual-form principle.
-
-## Reference Architecture — Macro View
-
-<Image
-  src="/diagrams/reference-architecture-macro.png"
-  alt="AGF Reference Architecture — 4 concentric rings, 19 primitives, 2 radial capability layers, 3-level security model"
-  width={1200}
-  height={675}
-  className="rounded-lg border border-stone-200 my-8"
-/>
-
-19 primitives across 4 concentric rings, cut through by two cross-cutting capability dimensions (Agentic Observability, Decision Intelligence), anchored by the three-level security model. NIST CSF parallel: rings are to agentic governance what CSF Functions are to cybersecurity.
+*(Note: Two earlier macro graphics — `four-verbs-invariants.png` and `reference-architecture-macro.png` — were temporarily removed from this page on 2026-11-27 while they are regenerated to reflect Decision #12's updated verbs (`Synthesizes / Organizes / Recommends / Operationalizes`) and canonical Ring-to-Primitive placement.)*
 
 ## The Rings Model
 

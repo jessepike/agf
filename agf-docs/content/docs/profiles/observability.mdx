@@ -179,18 +179,18 @@ Events classified by ring, mapping to the three detection domains:
 
 **Learning events (Ring 3):**
 
-- `trust_level_changed` (direction: increased | decreased | reset)
+- `trust_level_changed` (direction: increased | decreased | reset; `decision_id`: references the [GDR](/docs/reference/governance-decision-record) recording the trust transition)
 - `sentinel_triggered` (fast path anomaly detection)
 - `improvement_recommended`, `improvement_applied`, `improvement_rolled_back`
 - `memory_written`, `memory_queried`, `memory_pruned`
 
 ### OpenTelemetry Alignment
 
-AGF event architecture aligns with the OpenTelemetry GenAI semantic conventions. Key mappings:
+AGF event architecture aligns with the OpenTelemetry GenAI semantic conventions (currently Development maturity; check [Source Guide](/docs/reference/source-guide) for current status). Key mappings:
 
 | OTel GenAI Attribute | AGF Event Field | Notes |
 |---------------------|----------------|-------|
-| `gen_ai.system` | `model_id.provider` | Model provider |
+| `gen_ai.provider.name` | `model_id.provider` | Model provider (replaces deprecated `gen_ai.system`) |
 | `gen_ai.request.model` | `model_id.model` | Specific model |
 | `gen_ai.usage.input_tokens` | Ring 0 execution event | Per-call token accounting |
 | `gen_ai.operation.name` | `action_type` | What the agent did |
@@ -324,7 +324,7 @@ Observability itself must operate under zero trust assumptions. The monitoring i
 | **4 — Intelligent** | Correlated intelligence | Dual-speed correlation engine, cross-pipeline detection, Trust Ladder auto-calibration from observability data |
 | **5 — Autonomous** | Self-improving observability | Ring 3 drives threshold recalibration, correlation rules evolve from observed patterns, playbooks update from post-incident analysis |
 
-**For EU AI Act high-risk systems:** Level 3 is the minimum for Art. 12 compliance. Level 4 is recommended for high-throughput or high-stakes systems where manual correlation is insufficient.
+**For EU AI Act high-risk systems:** AGF recommends Level 3 as a practical starting point for Art. 12 logging evidence (and Level 4 for high-throughput or high-stakes systems). This is an AGF design recommendation, not a legal compliance determination. <Confidence level="informed" />
 
 ## What This Is NOT
 

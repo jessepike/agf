@@ -3,10 +3,10 @@ title: Governance Decision Record (GDR)
 description: AGF's canonical audit artifact at gate boundaries — a single record format that serializes any Gate Resolution or Domain Outcome into an auditable artifact.
 ---
 
-**Status:** Active
+**Status:** Active proposal (<Confidence level="informed" /> — normative schema for teams adopting AGF's GDR format)
 **Related decisions:** [DECISIONS.md](https://github.com/jessepike/agf/blob/main/DECISIONS.md) #5 (Dual-Form at Gate Boundaries), #8 (Gate Vocabulary Disambiguation), #9 (GDR as Canonical Audit Artifact)
 
-The Governance Decision Record (GDR) is AGF's canonical audit artifact at gate boundaries. It is a single record format with polymorphic content that serializes any governed runtime decision — across primitives, across domain applications, across automation modes — into a reusable, auditable form. GDR is the format that fulfills the evidence-artifact promises already made in the [GRC Profile](/docs/profiles/grc) for Primitive #8 (Governance Gates) and Primitive #11 (Trust Ladders).
+The Governance Decision Record (GDR) is AGF's proposed audit artifact at gate boundaries. It is a single record format with polymorphic content that serializes any governed runtime decision — across primitives, across domain applications, across automation modes — into a reusable, auditable form. GDR fulfills the decision-record artifacts referenced in the [GRC Profile](/docs/profiles/grc) (*Governance Evidence: What Each Primitive Produces*) for Primitive #8 (Governance Gates) and Primitive #11 (Trust Ladders).
 
 ## What a GDR is
 
@@ -43,7 +43,7 @@ A canonical YAML schema lives at [`docs/schemas/gdr.yaml`](https://github.com/je
 
 ### Sensitive Content Handling
 
-Per the [Observability Profile](/docs/profiles/observability) § Known Limitations and Operational Realities, governance records MUST minimize sensitive content. GDRs follow the same principle and extend it as a normative requirement:
+Consistent with Primitive #17 (Data Governance & Confidentiality), governance records MUST minimize sensitive content:
 
 - **Inputs containing PII/PHI/financial/regulated data**: store data classifications and content hashes in the GDR; store the raw evidence in a separate access-controlled location with an opaque URI reference in the GDR.
 - **Scanner findings with embedded payloads** (e.g., a finding that includes the leaked credential value): store the finding code, severity, and a hash of the payload; do NOT embed the raw payload.
@@ -92,8 +92,8 @@ ESCALATE and REJECT are valid Gate Resolutions and resolve the GDR cleanly. HALT
 
 ```yaml
 metadata:
-  decision_id: GDR-2026-0402-001
-  timestamp: 2026-04-02T14:30:00Z
+  decision_id: "GDR-2026-0402-001"
+  timestamp: "2026-04-02T14:30:00Z"
   gdr_schema_version: "1.0"
   status: resolved
 
@@ -113,21 +113,21 @@ subject:
 inputs:
   scanner_findings:
     scanner: snyk-agent-scan
-    scan_version: 0.4.13
-    scan_hash: sha256:abc123...
+    scan_version: "0.4.13"
+    scan_hash: "sha256:abc123..."
     finding_summary:
       - code: W007
         severity: warning
-        payload_hash: sha256:def456...
+        payload_hash: "sha256:def456..."
         description: "Credential handling — long-lived API key in config"
   workflow_context:
     name: insurance-claims-processing
     environment: production
     data_classifications: [pii, phi, financial]
     compliance_regimes: [co-sb21-169, hipaa]
-    context_uri: secure-store://ctx/claims-workflow-v3.1
+    context_uri: "secure-store://ctx/claims-workflow-v3.1"
   policy_references:
-    - flag-credential-weakness-regulated@v1.2
+    - "flag-credential-weakness-regulated@v1.2"
 
 rationale:
   composite_risk_score: high
@@ -149,55 +149,57 @@ conditions:
 
 authorization:
   granted_by: security-review-team
-  valid_from: 2026-04-02
-  valid_until: 2026-05-02
+  valid_from: "2026-04-02"
+  valid_until: "2026-05-02"
   reassessment_required: true
-  reassessment_date: 2026-05-02
+  reassessment_date: "2026-05-02"
 
 audit:
   policy_version: agf-policy-default-enterprise-v1.2
   context_version: claims-workflow-v3.1
-  resolved_at: 2026-04-02T14:30:00Z
+  resolved_at: "2026-04-02T14:30:00Z"
   signatures:
     - signer: security-review-team
-      sig_hash: sha256:789abc...
+      sig_hash: "sha256:789abc..."
 ```
 
-**Example 2: Trust Ladder promotion (Domain Outcome → Gate Resolution APPROVE; automated)**
+**Example 2: Trust Ladder promotion (organization-specific tiers; automated policy gate)**
+
+*(Note: This illustrates an automated promotion between organization-defined adaptive trust bands. Promotions across CSA ATF deployment tiers require explicit multi-owner human sign-off per ATF's five promotion gates.)*
 
 ```yaml
 metadata:
-  decision_id: GDR-2026-0415-014
-  timestamp: 2026-04-15T09:12:00Z
+  decision_id: "GDR-2026-0415-014"
+  timestamp: "2026-04-15T09:12:00Z"
   gdr_schema_version: "1.0"
   status: resolved
 
 decision:
   gate_resolution: APPROVE
   domain_outcome: trust_promotion
-  label: "Promote agent claims-triage-bot from ATF Junior to ATF Senior"
+  label: "Promote agent claims-triage-bot from org-tier-2 (supervised) to org-tier-3 (relaxed adaptive)"
 
 subject:
   type: trust_promotion
   agent:
     name: claims-triage-bot
-    current_tier: ATF-Junior
-    target_tier: ATF-Senior
+    current_tier: org-tier-2-supervised
+    target_tier: org-tier-3-relaxed-adaptive
 
 inputs:
   observability_signals:
     window: last-90-days
-    signal_uri: secure-store://obs/claims-triage-bot/2026-Q1
+    signal_uri: "secure-store://obs/claims-triage-bot/2026-Q1"
     summary:
       deployments: 14237
       gate_overrides: 0
       revision_rate: 0.012
   policy_references:
-    - junior-to-senior-promotion@v2.0
+    - "tier-2-to-tier-3-adaptive-promotion@v2.0"
 
 rationale:
   triggering_policies:
-    - name: junior-to-senior-promotion
+    - name: tier-2-to-tier-3-adaptive-promotion
       matched: true
       reason: "90-day clean record, override rate 0%, revision rate <2%"
   evaluator:
@@ -210,23 +212,23 @@ conditions:
 
 authorization:
   granted_by: trust-ladders-rule-engine
-  valid_from: 2026-04-15
-  valid_until: 2026-10-15
+  valid_from: "2026-04-15"
+  valid_until: "2026-10-15"
   reassessment_required: true
-  reassessment_date: 2026-10-15
+  reassessment_date: "2026-10-15"
 
 audit:
   policy_version: trust-ladders-policy-v1.4
-  resolved_at: 2026-04-15T09:12:00Z
-  rule_engine_signature: sha256:111aaa...
+  resolved_at: "2026-04-15T09:12:00Z"
+  rule_engine_signature: "sha256:111aaa..."
 ```
 
 **Example 3: Pending gate awaiting human authorizer (status: pending)**
 
 ```yaml
 metadata:
-  decision_id: GDR-2026-0420-007
-  timestamp: 2026-04-20T11:00:00Z
+  decision_id: "GDR-2026-0420-007"
+  timestamp: "2026-04-20T11:00:00Z"
   gdr_schema_version: "1.0"
   status: pending
 
@@ -237,13 +239,13 @@ decision:
 
 subject:
   type: policy_override
-  policy_reference: block-cross-border-data-transfer@v3.1
+  policy_reference: "block-cross-border-data-transfer@v3.1"
   override_request:
     requestor: incident-response-team
-    justification_uri: secure-store://incidents/IR-2026-0420-003
+    justification_uri: "secure-store://incidents/IR-2026-0420-003"
 
 inputs:
-  context_uri: secure-store://incidents/IR-2026-0420-003/context
+  context_uri: "secure-store://incidents/IR-2026-0420-003/context"
 
 rationale:
   evaluator:
@@ -256,27 +258,27 @@ authorization:
   granted_by: null
   valid_from: null
   valid_until: null
-  timeout_at: 2026-04-20T15:00:00Z
+  timeout_at: "2026-04-20T15:00:00Z"
   default_action: ESCALATE
 
 audit:
   policy_version: agf-policy-default-enterprise-v1.2
-  resolved_at: null
+  # resolved_at MUST be omitted while status is pending (see Lifecycle Invariants above)
 ```
 
 ## Relationship to existing AGF artifacts
 
-GDR formalizes the format for evidence artifacts AGF has already promised in other docs. It does NOT introduce competing artifact types.
+GDR formalizes the format for evidence artifacts AGF has already referenced in other docs. It does NOT introduce competing artifact types.
 
 | Existing artifact / promise | Source | GDR's relationship |
 |---|---|---|
-| Gate resolution records, evidence packages, human decision records, override logs (Primitive #8) | [GRC Profile](/docs/profiles/grc) Evidence Artifacts table | GDR IS the format for the resolution / human-decision / override records. **Gate trigger records** (the event that a gate was fired) are observability events per Primitive #10 (`gate_triggered`), NOT GDRs. The `gate_triggered` event creates the corresponding `pending` GDR; on resolution, the `gate_resolved` event references the GDR by `decision_id`. |
-| Trust level history, promotion/demotion records, calibration justifications (Primitive #11) | [GRC Profile](/docs/profiles/grc) Evidence Artifacts table | GDR IS the format for promotion/demotion records. |
+| Gate resolution records, evidence packages, human decision records, override logs (Primitive #8) | [GRC Profile](/docs/profiles/grc) *Governance Evidence* table | GDR IS the format for the resolution / human-decision / override records. **Gate trigger records** (the event that a gate was fired) are observability events per Primitive #10 (`gate_triggered`), NOT GDRs. The `gate_triggered` event creates the corresponding `pending` GDR; on resolution, the `gate_resolved` event references the GDR by `decision_id`. |
+| Trust level history, promotion/demotion records, calibration justifications (Primitive #11) | [GRC Profile](/docs/profiles/grc) *Governance Evidence* table | GDR IS the format for promotion/demotion records. |
 | `gate_triggered`, `gate_resolved` observability events (Primitive #10) | [Observability Profile](/docs/profiles/observability) Governance events | Observability events log THAT a decision occurred (and its enum value). GDRs RECORD the decision with full reasoning. Both emitted at gate resolution; not redundant. The event references the GDR by `decision_id`. |
 | `Final Decision` and `Approval` nodes in the Risk Decision Graph (RDG) | [Decision Intelligence](/docs/reference/decision-intelligence) Risk Decision Graph | The RDG is AGF's rich internal reasoning substrate (claims, beliefs, evidence relationships, scenarios). The GDR is the externally shareable serialization of the Final Decision + Approval nodes plus their supporting context. RDG holds the full graph; GDR is the export format for governance handoffs. |
-| Verification decision records (pass/revise/fail per output) for Primitive #1 | [GRC Profile](/docs/profiles/grc) Evidence Artifacts table | NOT a GDR. Verification records are produced inside Ring 1 by the Verifier as part of normal output verification — they are observability event records, not gate-boundary decisions. Distinct artifact class. |
+| Verification decision records (pass/revise/fail per output) for Primitive #1 | [GRC Profile](/docs/profiles/grc) *Governance Evidence* table | NOT a GDR. Verification records are produced inside Ring 1 by the Verifier as part of normal output verification — they are observability event records, not gate-boundary decisions. Distinct artifact class. |
 
-The current promotion ships GDR + the canonical schema. Cross-doc integration passes (updating grc-profile evidence table to reference GDR, adding GDR id references to observability event payloads, RDG export format spec) are tracked as backlog items.
+GDR integration into the GRC Profile evidence table and Observability Profile event payloads is live. The RDG-to-GDR export format specification remains a backlog item.
 
 ## Standards alignment
 
@@ -284,11 +286,11 @@ The current promotion ships GDR + the canonical schema. Cross-doc integration pa
 
 GDRs provide evidence in support of regulatory record-keeping and decision-documentation requirements. They do not by themselves satisfy these requirements; the host organization's overall governance program does. The mappings below are AGF's reading of how GDR content aligns with each regime's requirement language; they have not been independently audited or certified.
 
-- **EU AI Act Art. 12 (Record-keeping)** — GDRs are durable records of governance decisions affecting high-risk AI systems; they support the Art. 12 logging requirement when retention and integrity controls meet the regulatory standard. (See [Relationship to Frameworks](/docs/reference/relationship-to-frameworks) for AGF's broader Art. 12 evidence story across primitives.)
+- **EU AI Act Art. 12 (Record-keeping)** — Art. 12 mandates automatic event recording throughout the high-risk system's lifecycle, so the primary AGF mapping is Primitive #10 observability events. GDRs complement that event log by serializing the governance-decision context at gate boundaries.
 - **EU AI Act Art. 14 (Human Oversight)** — GDRs capture the authorizer identity, evidence presented, and decision rationale for gates that satisfy Art. 14 oversight requirements; they support the auditable demonstration of human oversight.
 - **NIST AI RMF MANAGE 4.1** — GDRs document override decisions, appeal outcomes, incident-response gates, and change-management approvals that fall under MANAGE 4.1's scope.
-- **ISO 42001** — GDRs support the documented information requirements (Clause 7.5) and the management review requirements (Clause 9.3) where governance decisions need to be evidenced. ISO clause references are based on the published Annex SL structure; the underlying ISO 42001 text is paywalled and clause numbers should be verified against the official text before contractual use.
-- **AICM** — where AICM controls require documented governance decisions, GDRs provide a consistent format. Specific control crosswalks live in the [GRC Profile](/docs/profiles/grc).
+- **ISO/IEC 42001** — GDRs support documented information requirements (Clause 7.5) and operational planning and control evidence (Clause 8.1) where individual governance decisions need to be recorded. ISO clause references are based on the published Annex SL structure; the underlying ISO/IEC 42001 text (including Annex A controls) is paywalled and clause numbers should be verified against the official text before contractual use.
+- **CSA AICM** — where AICM controls require documented governance decisions, GDRs provide a consistent record format. A control-level AICM crosswalk is not yet written; see [Source Guide](/docs/reference/source-guide) for current AICM v1.1 coverage notes.
 
 </Confidence>
 

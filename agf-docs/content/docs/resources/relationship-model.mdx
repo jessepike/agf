@@ -3,34 +3,41 @@ title: "How the Documents Relate"
 description: "The hub-and-spoke architecture of AGF documents and how the concept areas connect."
 ---
 
-AGF is structured as a hub-and-spoke document architecture. One entry point (the hub) routes to domain-specific profiles (the spokes) and deep-dive reference material.
+AGF is organized around a practitioner's front door ([Start Here](/docs/overview/start-here) and [Source Guide](/docs/reference/source-guide)) that routes readers to role profiles, starter playbooks, and optional architectural proposals for gaps outside sources leave open (Decision #12).
 
 ## Document Architecture
 
 ```text
-AGF Reference Architecture (entry point)
+Start Here + Source Guide (front door — Decision #12)
 │
-├── Domain Profiles (the spokes)
+├── Starter Playbooks & Overview Proposals (agf-docs/content/docs/overview/)
+│   ├── First 30 Days ────────── Four-week Minimum Viable Control workplan
+│   ├── Reference Walkthrough ── Single refund decision threaded through Rings 0–3
+│   ├── Rings Model ──────────── Concentric governance architecture proposal
+│   ├── Trust Ladders ────────── Graduated, task-scoped runtime autonomy proposal
+│   └── Composition Patterns ─── Four progressive governance architectures
+│
+├── Domain Profiles (agf-docs/content/docs/profiles/)
 │   ├── Security Profile ─────── For CISOs, security architects
 │   ├── Platform Profile ─────── For platform engineers
 │   ├── GRC Profile ──────────── For compliance officers, auditors
 │   ├── AI Engineering Profile ── For AI engineers, agent developers
 │   └── Observability Profile ── For SREs, detection engineers
 │
-├── Deep Reference (the foundations)
-│   ├── 19 Primitives ─────────── The shared vocabulary
-│   ├── Agentic Observability ── SIEM for agents
-│   ├── Decision Intelligence ── Governed decision flows
-│   └── Governance Framework ─── Top-level operating model
+├── Deep Reference Specs & Schemas (docs/ on GitHub, summarized under /docs/reference/)
+│   ├── 19 Primitives ────────── The shared vocabulary (docs/agentic-primitives.md)
+│   ├── Governance Decision Record ── Audit artifact & YAML schema (docs/schemas/gdr.yaml)
+│   ├── Governance Framework ─── Top-level operating model (docs/agentic-governance-framework.md)
+│   ├── Agentic Observability ── Event correlation layer (docs/agentic-observability.md)
+│   └── Decision Intelligence ── Governed decision flows (docs/decision-intelligence.md)
 │
-├── White Papers (focused deep-dives)
-│   ├── Trust Ladders ────────── How agents earn autonomy
-│   └── The Rings Model ─────── Concentric governance architecture
+├── Resources (/docs/resources/)
+│   ├── Shared Vocabulary ────── Canonical terminology
+│   ├── Standards Alignment ──── Summary mappings (versions live in Source Guide)
+│   └── Architecture Diagrams ── Visual reference models
 │
-└── Resources
-    ├── Shared Vocabulary ────── Canonical terminology
-    ├── Standards Alignment ──── Regulatory and standards mappings
-    └── Architecture Diagrams ── 21 visual reference models
+└── Transparency (/docs/transparency/)
+    └── Changes & Corrections · Decisions · Changelog · Roadmap · Governance · Contribute
 ```
 
 ## How Concept Areas Connect
@@ -51,14 +58,13 @@ Primitives (#1-#19) ← shared foundation
     └── Observability monitors → #10 (events), #14 (identity), #6 (provenance)
 ```
 
-## Precedence
+## Precedence & Ownership (Decision #13)
 
 When documents conflict, this is the priority:
 
-1. `intent.md` — the North Star
-2. `agentic-primitives.md` — the shared vocabulary
-3. `agentic-governance-framework.md` — the operating model
-4. Capability layer docs (observability, decision intelligence)
-5. Domain profiles
+1. `intent.md` — the North Star and four review tests
+2. `DECISIONS.md` — settled structural and positioning decisions
+3. **Living site content** (`agf-docs/content/docs/**.mdx`) — sole canonical home for Start Here, Source Guide, playbooks, overview proposals, role profiles, and transparency pages
+4. **Deep reference specs & schemas** (`docs/*.md`, `docs/schemas/gdr.yaml`) — canonical for full primitive specs, GDR schema, operating model, and capability layers
 
-For the complete relationship model, see the [canonical source](https://github.com/jessepike/agf/blob/main/docs/cross-concept-relationship.md).
+For the concept-area relationship background, see [cross-concept-relationship.md](https://github.com/jessepike/agf/blob/main/docs/cross-concept-relationship.md).

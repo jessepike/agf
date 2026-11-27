@@ -17,7 +17,7 @@ Building infrastructure for governed agentic systems is fundamentally different 
 
 The platform challenge has three dimensions:
 
-1. **Governance must be structural, not bolted on.** You can't add governance to an agentic system after the fact — it must be built into the infrastructure from the start. The rings, the verification layers, the gates, the containment mechanisms — these are infrastructure, not application features.
+1. **Governance must be structural, not cosmetic.** Governance is easier to build in than to add later, and even when retrofitted onto an existing agent (see [First 30 Days](/docs/overview/first-30-days)), it must be enforced at infrastructure boundaries — wrappers, middleware, gates, and containment — rather than relying solely on application prompts.
 
 2. **The topology must match the system type.** A document processing pipeline and a conversational agent have completely different latency requirements, governance patterns, and failure modes. The infrastructure must adapt — the same logical governance deployed in different physical topologies.
 
@@ -57,7 +57,7 @@ Ring 3: Learn (async)
 | **Latency** | Seconds to hours — the full sequential pass adds wall-clock time proportional to verification complexity |
 | **Audit clarity** | Highest — each stage boundary is a clean cut in the provenance chain |
 | **Human oversight** | Easiest — gates pause cleanly, reviewers see complete context |
-| **Reproducibility** | Highest — same inputs + configuration = same trace |
+| **Reproducibility** | Highest — sequential stage boundaries keep execution order deterministic, though underlying model outputs remain stochastic |
 | **Tradeoff** | Latency. For user-facing agents, the sequential pass may be unacceptable. |
 
 ### Middleware / Interrupt Mode
@@ -82,14 +82,14 @@ Security fabric: active at every interrupt boundary
 | Property | Assessment |
 |----------|-----------|
 | **Best for** | Coding agents, ops automation, multi-step task agents, infrastructure management |
-| **Real-world examples** | Claude Code, Cursor, Devin, GitHub Copilot Workspace, CI/CD agents |
+| **Real-world examples** | Claude Code, Cursor, Devin, Codex CLI, CI/CD agents |
 | **Latency** | Sub-second to seconds per action |
 | **Audit clarity** | Good — provenance shows which control points triggered and what was decided |
 | **Human oversight** | Good with constraints — richer context, more domain expertise required |
 | **Checkpointing** | Checkpoint at each interrupt boundary. Agent must be resumable — pausing mid-execution for a gate requires frozen, persisted, resumable state. |
 | **Tradeoff** | Interrupt policy design is hard. Too many = constant pausing. Too few = missed consequential actions. |
 
-**MCP as canonical implementation:** The Model Context Protocol materializes middleware/interrupt mode directly — the protocol defines the boundary between agent reasoning and tool execution, making each tool call a natural interrupt point.
+**MCP as an interrupt boundary:** The Model Context Protocol exposes a clear boundary between agent reasoning and tool execution — a common place for a host, hook, or gateway layer to intercept and enforce policy before a tool runs. MCP itself is a connectivity protocol, not a governance mechanism.
 
 ### Graph-Embedded Mode
 
@@ -167,11 +167,11 @@ Every agent operates within a 5-layer environment. Each layer has its own compos
 
 **Trust boundary:** Below L3 (L1–L2) is human-authored, version-controlled, and trusted. Above the boundary (L3–L5) is dynamic, runtime-composed, and treated as untrusted input by the Security Fabric.
 
-**Percentages** are context budget allocation starting points. The Environment Optimization Loop adjusts based on measured effectiveness.
+**Percentages** are AGF planning estimates (not measured benchmarks) for initial context budget allocation. <Confidence level="informed" /> The Environment Optimization Loop adjusts based on measured effectiveness.
 
 ## The Composability Interface
 
-AGF defines a standard contract for how agents expose themselves to the ring stack. Every governed agent implements this interface:
+AGF proposes a standard contract for how agents expose themselves to the ring stack:
 
 <Image
   src="/diagrams/ring-interface-composability.png"
@@ -181,19 +181,18 @@ AGF defines a standard contract for how agents expose themselves to the ring sta
   className="rounded-lg border border-stone-200 my-8"
 />
 
-**Signal set — what rings return to each other:**
+**Signal set — six canonical signals rings return to each other (Decision #8):**
 
 | Signal | Meaning | Who Receives |
 |--------|---------|-------------|
 | `PASS` | Output meets criteria | Ring 2 / Release |
-| `REVISE` | Output needs change — structured finding attached | Ring 0 (retry) |
+| `REVISE` | Output needs change (`quality` from Ring 1 or `context` from Ring 2) — structured finding attached | Ring 0 (retry) |
 | `HALT` | Output cannot be fixed — stop execution | Governance |
-| `GATE` | Output meets quality criteria but requires human authorization | Human reviewer |
-| `ERROR` | Verification process itself failed | Orchestrator |
+| `GATE` | Output meets quality criteria but requires authorization (returns a Gate Resolution) | Authorizer / Gate |
+| `DELEGATE` | Hand off authority to a sub-agent with bounded scope and depth tracking (authority can only narrow) | Target agent / Governance |
+| `ERROR` | Verification or runtime process failed | Orchestrator |
 
 **Execution budgets:** Every ring boundary carries a budget — maximum iterations, time, compute, API calls. Budget exhaustion triggers graceful halt. Without budgets, validation loops can spin indefinitely.
-
-**Delegation signals:** The `DELEGATE` signal passes authority to a sub-agent with a bounded scope — the delegating agent's authority cannot be exceeded, only narrowed. Delegation chains are cryptographically bound and auditable.
 
 ## MCP Integration Patterns
 
@@ -215,7 +214,7 @@ The Model Context Protocol (MCP) is the current dominant protocol for tool integ
 | **Tier 3 — Community** | Public registry, unverified | Low | Sandboxed, mandatory gate on first use |
 | **Tier 4 — Dynamic** | Runtime discovery | Untrusted | Blocked by default, explicit allowlisting required |
 
-**Supply chain posture:** 53% of community MCP servers use insecure static API keys (Astrix Security, 2025). Default stance: Tier 3 and Tier 4 servers require explicit organizational approval before use.
+**Supply chain posture:** 53% of studied MCP servers used static API keys or access tokens in the sampled corpus (Astrix Security, 2025). Default stance: Tier 3 and Tier 4 servers require explicit organizational approval before use.
 
 ## Cost of Governance
 
@@ -229,7 +228,7 @@ Governance is not free. Every ring boundary adds latency, compute, and complexit
   className="rounded-lg border border-stone-200 my-8"
 />
 
-**Latency overhead by deployment mode:**
+**Estimated latency overhead by deployment mode** (AGF planning estimates, not measured benchmarks) <Confidence level="informed" />:
 
 | Mode | Ring 1 overhead | Ring 2 overhead | Gate overhead |
 |------|----------------|----------------|--------------|
@@ -242,7 +241,7 @@ Governance is not free. Every ring boundary adds latency, compute, and complexit
 - **Trust Ladders (#11):** Higher-trust agents pass verification faster (fewer iterations, lighter checks).
 - **Risk-based ring activation:** Not every execution triggers all rings. Risk classification determines which rings activate at what intensity.
 - **Async Ring 3:** Learning and analysis run asynchronously — no latency impact on the critical path.
-- **Adaptive gates:** Mandatory only for classified irreversible actions. Routine operations auto-pass.
+- **Adaptive gates:** Mandatory gates always fire for classified irreversible, regulatory, or policy-mandated actions. Routine operations with no applicable mandatory gate can auto-pass.
 
 **The governance dividend:** Governance costs are offset by reduced failure costs — avoided regulatory penalties, reduced remediation, lower breach costs, and trust that enables higher-stakes automation.
 
@@ -269,7 +268,7 @@ Governance is not free. Every ring boundary adds latency, compute, and complexit
 
 **Composability interface:**
 
-- [ ] Signal set implemented (PASS/REVISE/HALT/GATE/ERROR)
+- [ ] Signal set implemented (PASS/REVISE/HALT/GATE/DELEGATE/ERROR)
 - [ ] Execution budgets defined per ring boundary
 - [ ] Delegation chain bounds enforced
 

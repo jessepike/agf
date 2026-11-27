@@ -5,7 +5,7 @@ description: "The Agentic Governance Framework — a synthesis of NIST, OWASP, C
 
 import Image from "next/image";
 
-**AGF is a reference architecture and operating model for governing agentic systems** — synthesizing NIST, OWASP, CSA, ISO, EU AI Act, OpenTelemetry, and academic research into a coherent, composable playbook. It makes agent behavior observable, traceable, auditable, and agent-operable so that the systems shipping today can be governed without rebuilding them tomorrow.
+**AGF is a practitioner's map across the agentic governance landscape, with architectural proposals for the gaps outside sources leave open** (Decision #12). If you are starting a program, begin at [Start Here](/docs/overview/start-here) and the [Source Guide](/docs/reference/source-guide). This page introduces the proposed architecture behind AGF's gap-fills — Rings, Primitives, and Governance Decision Records. <Confidence level="informed" />
 
 ## The Problem
 
@@ -90,15 +90,17 @@ The same logical rings, different physical manifestation:
 
 ## Standards Alignment
 
+*Summary of AGF's synthesis mappings (last checked against upstream sources on 2026-11-10; see the [Source Guide](/docs/reference/source-guide) for exact versions, dates, and limitations).* <Confidence level="informed" />
+
 | Standard | AGF Coverage |
 |----------|-------------|
-| **EU AI Act** | Article-level mapping (Art. 6, 9-15, 50) with phased applicability |
+| **EU AI Act** | Article-level mapping (Art. 6, 9–15, 50) with post-Omnibus applicability dates |
 | **NIST AI RMF** | AGF as an agentic AI RMF-style profile |
-| **OWASP ASI Top 10** | All 10 threats mapped to three-level security model |
-| **OWASP MCP Top 10** | All 10 MCP threats mapped to primitives |
-| **CSA MAESTRO** | 7-layer threat model mapped to primitives |
+| **OWASP Agentic Top 10 (2026)** | All 10 ASI threats mapped to three-level security model in [Security Profile](/docs/profiles/security) |
+| **OWASP MCP Top 10 (beta)** | MCP integration boundaries and server trust tiers in [Platform Profile](/docs/profiles/platform#mcp-integration-patterns) |
+| **CSA MAESTRO** | MAESTRO v1 (7-layer) mapped in [GRC Profile](/docs/profiles/grc); v2.0 (10-layer) was still a draft as of 2026-11-10 |
 | **MITRE ATLAS** | Security architecture aligned to adversarial technique taxonomy |
-| **NIST 800-53 / ISO 27001** | Control crosswalks in [GRC Profile](/docs/profiles/grc) |
+| **NIST 800-53 / ISO 27001** | Architectural control crosswalk in [GRC Profile](/docs/profiles/grc#control-crosswalks) |
 
 ## Philosophy
 
