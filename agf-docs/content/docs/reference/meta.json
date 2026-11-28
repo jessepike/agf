@@ -1,13 +1,15 @@
 {
+  "title": "Deep Reference",
   "root": true,
   "pages": [
+    "source-guide",
+    "relationship-to-frameworks",
+    "---Architecture Specs---",
+    "governance-decision-record",
     "primitives",
     "confidence-levels",
-    "governance-decision-record",
     "governance-framework",
     "decision-intelligence",
-    "agentic-observability",
-    "relationship-to-frameworks",
-    "source-guide"
+    "agentic-observability"
   ]
 }

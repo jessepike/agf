@@ -1,0 +1,104 @@
+---
+title: "Worked Example: Security Market Pulse"
+description: "One running system scored honestly against the 19 AGF primitives — what matched, six gaps it surfaced, and seven places AGF missed."
+---
+
+This page scores one live, operating system against the [19 AGF primitives](/docs/reference/primitives): **Security Market Pulse** (`securitymarketpulse.com`). Each day, the system collects public business facts about security companies, uses a language model to extract and review candidate facts, runs deterministic verification and release gates, and publishes only what passes.
+
+The system was built without referencing AGF. Nothing in its repository cited the framework, making it a useful test of two questions: whether a system engineered independently for accuracy converges on AGF's structure, and where AGF's own abstractions break down against real software.
+
+## Scope and honest limits
+
+<Confidence level="informed">
+
+Read this example with four explicit limits in mind:
+
+1. **Same author.** The author of AGF also built Security Market Pulse. Even though the system did not cite AGF, the same engineering habits shaped both.
+2. **Low-autonomy, solo-built batch pipeline.** The system operates sequentially on public web data in Wrapper mode. It is not a multi-team enterprise agent handling private customer data, financial transactions, or open-ended tool use.
+3. **Static code and contract read.** Scoring was a single-pass review of the architecture docs, policy contract, and core pipeline modules (November 2026). No live red-team exercise or runtime audit was executed.
+4. **Judgment-based ratings.** Another reviewer could reasonably shift individual rows (such as #1, #8, or #19) by one rating level.
+
+</Confidence>
+
+## Summary result
+
+| Rating | Count | Primitives |
+|---|---|---|
+| **Met** (implemented and enforced in code or workflow) | 8 | #1, #5, #6, #7, #9, #13, #16, #19 |
+| **Partial** (present in part or in a different form) | 10 | #2, #3, #4, #8, #10, #12, #14, #15, #17, #18 |
+| **Absent** | 1 | #11 |
+
+- **Deployment mode:** **Wrapper** — sequential stages (`collect → extract → review → gate → release`).
+- **Composition pattern:** Implements all three rings of a [Governed Decision Flow](/docs/overview/composition-patterns) (execution, verification, governance) plus a separate preview-only weekly improvement loop (Ring 3). Because four of that pattern's eleven primitives are only partial (`#2`, `#8`, `#10`, `#14`), it matches the pattern in shape rather than full specification.
+
+## Pattern-by-pattern scorecard
+
+### Rings 0 and 1: Execution and verification
+
+| # | Primitive | Rating | Pattern implemented in the system |
+|---|---|---|---|
+| **#1** | Separation of producer and verifier | **Met** | Extraction and review run as separate model calls. A deterministic code verifier then re-checks every candidate against the stored source: the quote must appear verbatim in the captured bytes, the claim must appear in the quote, and amounts, currencies, dates, and qualifiers must match. For SEC filers, an independent code path sharing no extraction logic re-derives all 80 baseline claims. *Limit:* both model calls use the same provider (AGF's weakest model-separation tier). |
+| **#2** | Validation loops with convergence gates | **Partial** | Enforces explicit pass/fail criteria and a hard call budget per run (`maxCallsPerRun: 80`), but does not retry. Failed candidates are quarantined as held claims with a reason rather than looped back to the producer. |
+| **#4** | Adversarial critique | **Partial** | The review prompt instructs the verifier to reject or flag ambiguity rather than trust the extractor, but it still accepts passing claims rather than acting as a dedicated challenger. One concrete challenge rule exists: an empty extraction on a page containing clear business signals triggers a second confirmation check and fails if unconfirmed. |
+| **#5** | Structured output persistence | **Met** | Every model call must conform to a strict JSON schema with additional properties rejected. Candidates, reviews, and published facts persist as typed objects. |
+
+### Ring 2: Governance
+
+| # | Primitive | Rating | Pattern implemented in the system |
+|---|---|---|---|
+| **#7** | Bounded agency | **Met** | Model invocations run inside a read-only sandbox with shell, browser, hooks, and multi-agent capabilities disabled; any attempted tool call aborts execution. Network fetches restrict requests to approved hosts, and per-run budgets cap fetches, model calls, and documents. |
+| **#8** | Governance gates | **Partial** | Two automated release gates always execute: all 80 baseline SEC claims must verify, and the release bundle must rebuild from hashed evidence on reviewed code. Major changes require human approval. The gate writes a hash-verified receipt checked against the CI workflow run, but does not emit AGF's [Governance Decision Record](/docs/reference/governance-decision-record) schema or five-value resolution enum. |
+| **#9** | Policy as code | **Met** | Pipeline rules live in a single declarative contract file whose cryptographic hash is pinned into every plan, review, and fact. Historical replays evaluate against the contract hash active when the data was processed. |
+| **#16** | Transaction and side-effect control | **Met** | Publishing follows a staged sequence: build, stage without a public domain, byte-compare, promote, and verify the live host. Evidence stores are write-once, a lease prevents concurrent run collisions, corrections are append-only, and automated drills verify rollback capability. |
+| **#17** | Data governance and confidentiality | **Partial** | Scope is restricted to public information as a hard constraint, and public text is treated strictly as untrusted data rather than instructions. No formal data-classification schema or personal-data handling policy exists yet. |
+
+### Ring 3: Learning
+
+| # | Primitive | Rating | Pattern implemented in the system |
+|---|---|---|---|
+| **#3** | Self-improving cycles | **Partial** | A weekly scheduled workflow scores coverage gaps, ranks at most five improvements, and opens small data fixes against a preview branch; reader-visible changes wait for owner approval, and production moves only via approved promotion. However, the loop targets product coverage and does not yet ingest extraction failures, held claims, or evaluation misses. |
+| **#11** | Trust ladders | **Absent** | No gate relaxes based on track record; every gate is fixed and mandatory. New data sources go through a one-time onboarding hold, which qualifies a source rather than granting earned autonomy to an agent. |
+| **#12** | Memory-augmented reasoning | **Partial** | Runtime model calls are intentionally stateless and ephemeral (ignoring user configuration) to keep runs reproducible and resistant to cross-run manipulation. Development-time continuity lives in versioned documentation rather than runtime agent memory. |
+
+### Fabric, security, and lifecycle
+
+| # | Primitive | Rating | Pattern implemented in the system |
+|---|---|---|---|
+| **#6** | Provenance chains | **Met** | Every published fact links to content-addressed, write-once source bytes, candidate hashes, review records, and the active policy hash; rejected candidates are preserved with reasons. *Gap:* literal prompts are not stored (reconstructible from source and versioned code), and exact model versions are not logged. |
+| **#10** | Event-driven observability | **Partial** | Runs emit receipts and a public coverage summary; an external watchdog, freshness probe, and failure alerts open issues for the maintainer. No unified event envelope or correlated event stream exists. |
+| **#13** | Error handling and recovery | **Met** | Failures are classified explicitly (expired credentials, rate limits, timeouts, budget exhaustion). Unfinished items persist as pending and resume safely, cached results are reused, rate limits pause and notify without silent paid fallbacks, and partial coverage is surfaced publicly. |
+| **#14** | Identity and attribution | **Partial** | Every action carries a run ID and attempt ID, and the publisher verifies the CI workflow path, branch, and commit of the certifying gate run. No distinct agent identifier or exact model name/version is recorded per call. |
+| **#15** | Adversarial robustness | **Partial** | Source text is framed as untrusted data, model tool use aborts calls, fetches block private network ranges and unapproved hosts, no stage trusts another stage's self-reported pass flag, and third-party workflow actions are pinned. *Gaps:* no adversarial prompt-injection test suite and no detection of silent upstream model changes. |
+| **#18** | Evaluation and assurance | **Partial** | Every publish replays all 80 baseline SEC claims and the automated test suite. A 30-case golden set measures extraction quality (initial baseline: 95.8% recall, 45.1% precision), but it is run manually rather than gated on prompt, schema, or model changes, and the review step is not yet scored. |
+| **#19** | Agent environment governance | **Met** | Runtime prompts, schemas, sandbox flags, disabled features, and environment variable allowlists are fixed in code. Development-time instruction files are protected paths requiring owner approval to modify. |
+
+## Six concrete gaps AGF surfaced in the system
+
+Used strictly as a diagnostic checklist, AGF surfaced six prioritized engineering improvements in the app (ordered by value for effort):
+
+1. **Log exact model name and version on every call (#14, #6, #15).** Today a silent model update from the provider passes unrecorded; fixing this is small and closes gaps across three primitives at once.
+2. **Bind the golden evaluation set to code changes and score the review step (#18).** Run evaluations automatically whenever prompts, schemas, or models change, and measure verifier accuracy alongside extractor accuracy.
+3. **Feed held claims and evaluation misses into the weekly learning loop (#3).** Today the weekly loop inspects coverage gaps but is blind to extraction failures.
+4. **Use a distinct model provider for the review step (#1).** Removes correlated single-provider blind spots between extraction and verification.
+5. **Add a small adversarial prompt-injection test set (#15, #18).** Run documents containing embedded instructions through both extract and review on every change.
+6. **Add explicit data-classification rules before collecting any user-submitted personal data (#17).**
+
+## What applying AGF taught us AGF got wrong
+
+<Confidence level="informed">
+
+These seven observations come from one system and carry `informed` confidence — they are concrete challenges back to AGF itself:
+
+1. **Primitive #1 fails to name deterministic verification.** AGF's catalog listed three verifier forms — all model-based (self-audit, cross-model, panel). Yet the strongest, cheapest, and most reliable verifier in this system is plain deterministic code checking quotes, numbers, dates, and currencies against stored source bytes. AGF should name deterministic verification explicitly and rank it above model-only checks wherever invariants are checkable in code.
+2. **Primitive #11 (Trust Ladders) does not state when it does not apply.** When every gate is automated, fast, and cheap, there is no human oversight bottleneck to trade off against autonomy. AGF treats Trust Ladders as a general mechanism without stating its applicability boundary.
+3. **Primitive #2 assumes a retry loop.** Holding a failed candidate in quarantine and moving on (**"gate and hold"**) is often cleaner, cheaper, and safer for daily batch pipelines than feeding failures back into an iterative retry loop. AGF should document gate-and-hold as a first-class variant alongside convergence loops.
+4. **Primitive #8 needs a real receipt-to-GDR test.** The system already produces hash-verified gate receipts tied to CI authority for the same audit purpose as a [Governance Decision Record](/docs/reference/governance-decision-record). Mapping a real operational receipt onto `gdr.yaml` is the most concrete test of whether the schema helps or adds friction.
+5. **Primitive #12 frames memory as something to add, not something you may deliberately withhold.** Keeping runtime model calls strictly ephemeral and stateless is itself a strong governance control against memory poisoning and cross-run drift. AGF should explicitly treat a stateless runtime as a valid governance posture.
+6. **No primitive cleanly covers model-provider concentration and portability.** The system's single largest operational risk is dependence on one model provider and login. AGF covers cost budgets under #7 and #9, but has no clear home for provider resilience or portability.
+7. **The macro Rings shape held — with a caveat.** A system designed for accuracy without referencing AGF independently landed on separated execution, verification, release gating, and a weekly improvement loop that cannot alter production alone. That supports the [Rings Model](/docs/overview/rings-model) as a descriptive shape, though one system built by the same author is weak evidence until external implementations confirm or break it.
+
+</Confidence>
+
+## Next step
+
+The real test of AGF is not a solo-built public-data pipeline — it is an enterprise system with private data, multi-team ownership, and real external reviewers. If you have scored an agent system against AGF (especially where a primitive failed to fit), see [Contribute](/docs/transparency/contribute) to share anonymized patterns and counter-evidence.

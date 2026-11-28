@@ -1,13 +1,18 @@
 {
+  "title": "Start & Overview",
   "root": true,
   "pages": [
+    "---Practitioner's Map---",
     "start-here",
+    "[Source Guide](/docs/reference/source-guide)",
+    "first-30-days",
+    "worked-example-smp",
+    "reference-walkthrough",
+    "---Architecture Proposals---",
     "what-is-agf",
     "core-concepts",
     "rings-model",
     "trust-ladders",
-    "composition-patterns",
-    "first-30-days",
-    "reference-walkthrough"
+    "composition-patterns"
   ]
 }

@@ -23,16 +23,17 @@ On 2026-11-10 the future-state conversation was held. Jesse restated the purpose
 - A "Start Here" page was added on 2026-11-10 and is the site's front door. Its versions, dates and counts were checked against the linked sources that day, then checked again by a separate reviewer, and the findings were fixed.
 - Layer 0 wording was removed on 2026-11-10 from the site and from `docs/relationship-to-frameworks.md` and `docs/agf-primer.md`. A new diagram, `governance-landscape-map.png`, replaces the seven-layer image on the site. Other long documents under `docs/` may still say "substrate" in passing.
 - Decision #13 was accepted on 2026-11-27 and is in `DECISIONS.md`. Living site content (`Start Here`, `Source Guide`, playbooks, overview proposals, role profiles, transparency) lives canonically in `agf-docs/content/docs/**.mdx`; deep reference specs and schemas live in `docs/`. `agf-docs/scripts/sync-content.sh` was retired, and longer earlier markdown drafts from `docs/profiles/` and `docs/white-papers/` were archived untouched under `docs/archive/pre-split-canonical/`.
-- Phase 0 factual, schema, audit-integrity, and public/private cleanup landed on 2026-11-27 (verified by a cross-family council review using `claude-opus-5-5[1m]` and `gpt-6.2-astra`) and is being pushed to `main` alongside the 2026-11-10 D12 restart and the `v0.2.0` tag.
+- Phase 0 factual, schema, audit-integrity, public/private cleanup, and a full 3-family blind baseline council audit across all 32 live site pages shipped to `main` (`58b86bb`, `f327c34`) and verified live at https://agf.jessepike.dev on 2026-11-27.
+- Two-layer sidebar navigation (`Practitioner's Map` leading ahead of optional `Architecture Proposals`) and Worked Example #1 (`worked-example-smp.mdx`, Security Market Pulse patterns-only scorecard with candid limits and AGF misses) added on 2026-11-27.
 - The October 2026 landscape research is in `research/2026-10/`, with dated correction notes from 2026-11-10. A landscape and revival review dated 2026-11-10 is in `.private/reviews/`.
 - Three older proposals are still undecided: the runtime integration contract (ten forks), the seven-layer stack clarification, and the intent and voice position, all in `.private/drafts/`. Decision #12 overtakes most of the second.
 
 ## Next
 
-1. Run a Week-1 field trial of `Start Here` and `Source Guide` against the four tests in `intent.md` with 3–5 working security or risk leaders (using one concrete real-world decision task) before building new guides or crosswalks.
-2. Publish a worked example: Security Market Pulse scored against the primitives, patterns only, limits and AGF misses stated. A draft scorecard is in the private `agf-applied` catalog.
-3. Close the three older drafts (adopting the four aligned GDR/contract items and deferring the rest; retiring the RFC-2119 rewrite) once validated against field-trial or worked-example needs.
-4. Refresh `docs/agf-primer.md` in full and add a clear dated posture banner to Layer 2 deep specs.
+1. Run a Week-1 cold field trial of https://agf.jessepike.dev (`Start Here`, `Source Guide`, `First 30 Days`, and `Worked Example: Security Market Pulse`) against the four tests in `intent.md` with 3–5 working security or risk leaders before building new guides or crosswalks.
+2. Close the three older May drafts (adopting the four aligned GDR/contract items and deferring the rest; marking seven-layer clarification superseded by D12; retiring the 5-doc RFC-2119 rewrite).
+3. Ship Crosswalk #1 (`AGF Gate/GDR ↔ OWASP ACS v0.1.0 ↔ CSA AARM v1.0 ↔ Agent Hooks`) and CISO Day-1 blind-spot guides (Bought vs. Built / Shadow Agent Discovery, Incident Response & Kill Switches, de-jargoned `First 30 Days`), prioritized by field-trial feedback.
+4. Refresh `docs/agf-primer.md` in full and update `.private/agf-strategic-intent.md`.
 
 ## Known housekeeping
 
