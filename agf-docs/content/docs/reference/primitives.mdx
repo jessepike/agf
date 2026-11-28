@@ -116,6 +116,15 @@ The attributions below are AGF's synthesis reading of the source landscape. They
 
 **How to read the table:** "Primary lineage" names the source communities or specific works that AGF draws from. "AGF contribution" names what we think is genuinely additive — usually placement, naming, or invariant specification, not new theory. Where AGF's contribution is framing or synthesis, the underlying ideas remain the intellectual property of the cited communities.
 
+## Refinements from Worked Example #1 (Security Market Pulse)
+
+Scoring a live operating pipeline against all 19 primitives ([Worked Example: Security Market Pulse](/docs/overview/worked-example-smp)) surfaced four practical refinements to the catalog descriptions above <Confidence level="informed" />:
+
+- **#1 Separation of Producer & Verifier — name deterministic verification first:** Wherever output invariants (quotes, amounts, dates, schemas) can be verified in plain deterministic code against stored source data, prefer deterministic verification above model-only verifiers (self-audit, cross-model, panel).
+- **#2 Validation Loops with Convergence Gates — "gate and hold" variant:** Daily batch pipelines do not always need iterative retry loops; quarantining failed candidates with a logged reason ("gate and hold") is a valid lower-cost variant with explicit trade-offs.
+- **#11 Trust Ladders — explicit applicability boundary:** Trust Ladders solve human oversight bottlenecks. When all gates are automated, fast, and cheap, there is no oversight cost to trade off and #11 need not be activated.
+- **#12 Memory-Augmented Reasoning — stateless runtime as a valid control:** Deliberately keeping runtime model calls ephemeral and stateless is an effective defense against memory poisoning (`ASI06`) and cross-run drift when cross-session memory is unnecessary.
+
 ## Implementation Priority
 
 For a practical implementation roadmap organized by Composition Pattern, see the [AI Engineering Profile](/docs/profiles/ai-engineering).

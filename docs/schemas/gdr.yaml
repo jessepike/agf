@@ -1,17 +1,17 @@
-# AGF Governance Decision Record schema v1.0
-# See docs/governance-decision-record.md for narrative spec
+# AGF Governance Decision Record schema v1.1 (backward-compatible with v1.0)
+# See docs/governance-decision-record.md for narrative spec and DECISIONS.md #9, #14
 # JSON Schema dialect: draft-2020-12
 #
 # This schema enforces structural validation only.
 # Lifecycle invariants (which fields are required for which status values,
-# valid default_action values, timeout transition rules) are specified
-# normatively in docs/governance-decision-record.md § Lifecycle Invariants
-# and MUST be enforced by implementations alongside this schema.
+# valid default_action values, timeout transition rules, fail-closed posture)
+# are specified normatively in docs/governance-decision-record.md § Lifecycle
+# Invariants and MUST be enforced by implementations alongside this schema.
 
 $schema: "https://json-schema.org/draft/2020-12/schema"
 $id: "https://github.com/jessepike/agf/blob/main/docs/schemas/gdr.yaml"
 title: "AGF Governance Decision Record"
-description: "Canonical audit artifact at gate boundaries. See DECISIONS.md #9."
+description: "Canonical audit artifact at gate boundaries. See DECISIONS.md #9 and #14."
 type: object
 
 required: [metadata, decision, subject, inputs, rationale, conditions, authorization, audit]
@@ -24,15 +24,20 @@ properties:
       decision_id:
         type: string
         pattern: "^GDR-\\d{4}-\\d{4}-\\d{3,}$"
+        description: "Recommended pre-allocated deterministically from (case_id, gate_definition_id, attempt_number) before gate_triggered."
       timestamp:
         type: string
         format: date-time
       gdr_schema_version:
         type: string
-        const: "1.0"
+        enum: ["1.0", "1.1"]
       status:
         type: string
-        enum: [pending, resolved, expired, superseded, aborted]
+        enum: [pending, deferred_pending, escalated_pending, resolved, expired, superseded, aborted]
+      expired_reason:
+        type: [string, "null"]
+        enum: [ttl_elapsed, context_changed, null]
+        description: "Populated when status is 'expired': 'ttl_elapsed' for validity-window expiry or 'context_changed' for REVISE(context) invalidation."
       supersedes:
         type: [string, "null"]
         description: "decision_id of a prior GDR this record supersedes"
@@ -125,11 +130,28 @@ properties:
         enum: [HALT, ESCALATE, REJECT, null]
         description: |
           Action taken if pending GDR's timeout_at elapses without authorizer
-          response. ESCALATE/REJECT transition to status='resolved' with
-          gate_resolution set to that value. HALT transitions to status='aborted'
-          with gate_resolution null and a ring-layer HALT signal emitted as
-          observability event referencing this GDR. See § Default Action on
-          Timeout.
+          response. ESCALATE transitions to status='escalated_pending'; REJECT
+          transitions to status='resolved' with gate_resolution='REJECT'; HALT
+          transitions to status='aborted' with gate_resolution null and a
+          ring-layer HALT signal emitted as observability event referencing
+          this GDR. See § Default Action on Timeout.
+      owner:
+        type: [string, "null"]
+        description: "Principal who deferred the decision (required when status is 'deferred_pending')."
+      routing_target:
+        type: [string, "null"]
+        description: "Principal or role to which the gate was escalated (required when status is 'escalated_pending')."
+      due_at:
+        type: [string, "null"]
+        format: date-time
+        description: "Deadline by which a deferred_pending or escalated_pending GDR must receive a successor decision."
+      fallback_default_action:
+        type: [string, "null"]
+        enum: [HALT, ESCALATE, REJECT, null]
+        description: "Action executed automatically if due_at elapses without a successor GDR."
+      successor_required:
+        type: boolean
+        description: "True for non-terminal deferred_pending and escalated_pending states."
 
   audit:
     type: object

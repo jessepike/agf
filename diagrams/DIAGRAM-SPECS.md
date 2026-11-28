@@ -12,7 +12,9 @@ Specs for diagrams generated via Diagram Forge. Use these prompts to reproduce o
 
 ---
 
-## Macro Positioning Diagrams (2026-04-21)
+## Macro Positioning Diagrams (2026-04-21; updated 2026-11-27)
+
+*2026-11-27 update:* `four-verbs-invariants.png` was regenerated to reflect Decision #12's updated verbs (`SYNTHESIZES / ORGANIZES / RECOMMENDS / OPERATIONALIZES`) and `reference-architecture-macro.png` was regenerated to show canonical Ring-to-Primitive placement, Ring 3's non-enacting proposal arrow (`Proposes only → Ring 2 decides`), all 6 Ring Control Signals, and all 5 Gate Resolutions. Earlier April prompts are retained below for history.
 
 Three high-altitude visuals supporting AGF's v1.0 positioning (DECISIONS #3–#7). Campaign-03-ready. Generated via diagram-forge MCP, provider OpenAI, model `gpt-image-2-2026-04-21`, quality `medium`.
 

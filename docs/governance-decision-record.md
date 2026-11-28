@@ -1,7 +1,7 @@
 # Governance Decision Record (GDR)
 
-**Status:** Active
-**Related decisions:** DECISIONS.md #5 (Dual-Form at Gate Boundaries), #8 (Gate Vocabulary Disambiguation), #9 (GDR as Canonical Audit Artifact)
+**Status:** Active (schema v1.1, backward-compatible with v1.0)
+**Related decisions:** DECISIONS.md #5 (Dual-Form at Gate Boundaries), #8 (Gate Vocabulary Disambiguation), #9 (GDR as Canonical Audit Artifact), #14 (May 2026 Draft Closeout — Non-Terminal DEFER/ESCALATE & Fail-Closed Defaults)
 
 The Governance Decision Record (GDR) is AGF's canonical audit artifact at gate boundaries. It is a single record format with polymorphic content that serializes any governed runtime decision — across primitives, across domain applications, across automation modes — into a reusable, auditable form. GDR is the format that fulfills the evidence-artifact promises already made in `agf-docs/content/docs/profiles/grc.mdx` for Primitive #8 (Governance Gates) and Primitive #11 (Trust Ladders).
 
@@ -51,11 +51,13 @@ This separation enables GDRs to serve as durable audit records while keeping reg
 
 ### Lifecycle
 
-GDR `status` evolves through five states:
+GDR `status` evolves through seven states (expanded from five in schema v1.1 per DECISIONS.md #14 so `resolved` means operationally closed):
 
-- **`pending`** — created when an authorizer is required but has not yet responded. This is the initial state for asynchronous gates and gates routed for human review. `timeout_at` and `default_action` MUST be set. `gate_resolution` MUST be null. The pending GDR transitions on either authorizer response (→ `resolved`) or timeout (→ per `default_action` table below).
-- **`resolved`** — the decision has been made by an authorizer (human or automated) and is final. `resolved_at` and `gate_resolution` MUST be set. **DEFER is a `resolved` state**, not pending — when an authorizer returns DEFER, they are deliberately deferring (the decision was made: defer this). A successor GDR (with `supersedes` referencing this id) captures the eventual non-DEFER resolution.
-- **`expired`** — a previously `resolved` decision's `valid_until` window has elapsed. The decision is no longer operative; reassessment (a new GDR) is required to resume. Distinct from `aborted`: `expired` applies to authorized decisions whose authorization window ended.
+- **`pending`** — created when an authorizer is required but has not yet responded. This is the initial state for asynchronous gates and gates routed for human review. `timeout_at` and `default_action` MUST be set. `gate_resolution` MUST be null. The pending GDR transitions on either authorizer response (→ `resolved`, `deferred_pending`, or `escalated_pending`) or timeout (→ per `default_action` table below).
+- **`deferred_pending`** — non-terminal state entered when the authorizer returns `DEFER`. `decision.gate_resolution: DEFER`, `authorization.owner`, `authorization.due_at`, `authorization.fallback_default_action`, and `authorization.successor_required: true` MUST be set. A successor GDR (with `supersedes` referencing this id) closes the chain once an operationally final outcome is reached.
+- **`escalated_pending`** — non-terminal state entered when a gate is routed to another reviewer (via `ESCALATE` Gate Resolution or `default_action: ESCALATE` on timeout). `decision.gate_resolution: ESCALATE`, `authorization.routing_target`, `authorization.due_at`, `authorization.fallback_default_action`, and `authorization.successor_required: true` MUST be set.
+- **`resolved`** — an authorizer (human or automated) has made an operationally final decision (`APPROVE`, `REJECT`, or `MODIFY`). `resolved_at` and `gate_resolution` MUST be set.
+- **`expired`** — a previously `resolved` decision is no longer operative because either its `valid_until` window elapsed (`metadata.expired_reason: ttl_elapsed`) or underlying workflow context changed via `REVISE(context)` (`metadata.expired_reason: context_changed`). Reassessment (a new GDR) is required to resume.
 - **`superseded`** — a newer GDR (`supersedes` referencing this id) has replaced this decision. The original GDR is preserved for audit.
 - **`aborted`** — a `pending` GDR whose `default_action` was HALT and whose `timeout_at` elapsed without an authorizer response. `gate_resolution` stays null (HALT is a Ring Control Signal, not a Gate Resolution). The ring-layer HALT signal is emitted as an observability event referencing this GDR's `decision_id`. `resolved_at` is set to the timeout instant for audit.
 
@@ -66,9 +68,11 @@ Normative constraints (enforced by implementations, not by the JSON Schema skele
 | `status` | Required fields | Forbidden fields |
 |---|---|---|
 | `pending` | `metadata`, `subject`, `inputs`, `rationale.evaluator`, `authorization.timeout_at`, `authorization.default_action` | `decision.gate_resolution` (must be null), `audit.resolved_at` |
-| `resolved` | `metadata`, `decision.gate_resolution`, `subject`, `inputs`, `rationale`, `authorization.granted_by`, `audit.resolved_at` | — |
-| `expired` | `metadata`, `decision.gate_resolution` (preserved from prior `resolved` state), `authorization.valid_until` | — |
-| `superseded` | `metadata.supersedes` (on the SUCCESSOR GDR; this GDR's `metadata.status` becomes `superseded`), `audit.resolved_at` (preserved) | — |
+| `deferred_pending` | `metadata`, `decision.gate_resolution: DEFER`, `authorization.owner`, `authorization.due_at`, `authorization.fallback_default_action`, `authorization.successor_required: true` | `audit.resolved_at` |
+| `escalated_pending` | `metadata`, `decision.gate_resolution: ESCALATE`, `authorization.routing_target`, `authorization.due_at`, `authorization.fallback_default_action`, `authorization.successor_required: true` | `audit.resolved_at` |
+| `resolved` | `metadata`, `decision.gate_resolution` (`APPROVE \| REJECT \| MODIFY`), `subject`, `inputs`, `rationale`, `authorization.granted_by`, `audit.resolved_at` | — |
+| `expired` | `metadata`, `metadata.expired_reason` (`ttl_elapsed \| context_changed`), `decision.gate_resolution` (preserved from prior `resolved` state), `authorization.valid_until` (when `ttl_elapsed`) | — |
+| `superseded` | `metadata.supersedes` (on the SUCCESSOR GDR; this GDR's `metadata.status` becomes `superseded`), `audit.resolved_at` (preserved when previously resolved) | — |
 | `aborted` | `metadata.status: aborted`, `authorization.default_action: HALT`, `authorization.timeout_at`, `audit.resolved_at` (set to timeout instant) | `decision.gate_resolution` (must be null) |
 
 ### Default Action on Timeout
@@ -77,11 +81,14 @@ When a `pending` GDR's `timeout_at` elapses without an authorizer response, the 
 
 | `default_action` | Transition | `decision.gate_resolution` | Side effect |
 |---|---|---|---|
-| `ESCALATE` | `pending` → `resolved` | Set to `ESCALATE` | Escalation routing per Primitive #8; successor GDR may be created by the escalation target |
+| `ESCALATE` | `pending` → `escalated_pending` | Set to `ESCALATE` | Escalation routing per Primitive #8 with `routing_target`, `due_at`, and `fallback_default_action`; successor GDR closes the chain |
 | `REJECT` | `pending` → `resolved` | Set to `REJECT` | Standard fail-closed path; the requested action does not proceed |
 | `HALT` | `pending` → `aborted` | Stays `null` | Ring-layer HALT signal emitted as observability event referencing this GDR's `decision_id`; the requested action does not proceed |
 
-ESCALATE and REJECT are valid Gate Resolutions and resolve the GDR cleanly. HALT is a Ring Control Signal at the Composability Interface layer; it is not a Gate Resolution. Modeling HALT-on-timeout as `aborted` rather than `resolved` preserves the four-part vocabulary boundaries.
+### Runtime Atomicity & Fail-Closed Posture (DECISIONS.md #14)
+
+- **Pre-allocated `decision_id`:** Implementations SHOULD deterministically derive `decision_id` from `(case_id, gate_definition_id, attempt_number)` *before* emitting `gate_triggered` so retries are idempotent and duplicate-trigger races cannot create divergent GDRs.
+- **Fail-closed on GDR store unavailability:** When the GDR store cannot durably persist a decision for a gate marked high-risk or irreversible, the runtime MUST fail closed (`HALT`). Lower-risk gates MAY buffer per explicit policy.
 
 ### Examples
 
