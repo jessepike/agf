@@ -56,15 +56,18 @@ AGF describes an agent system as four rings. Ring 0 does the work. Ring 1 checks
 - It covers agent governance. It does not cover AI governance as a whole, such as model risk, fairness or privacy programs.
 - It names the sources AGF tracks. It is not a complete list, and naming a source or a product is not an endorsement.
 
-The table does not yet answer these questions:
+The external-source table above does not cover every Day-1 operational question on its own. AGF addresses three of those operational gaps directly:
 
-- How do I find agents nobody told me about?
-- How do I govern agents that a vendor runs for me?
-- How do I respond to an agent incident, and how do I stop an agent quickly?
-- How do I test an agent before release?
-- Who is accountable when an agent causes harm?
+- **Finding shadow agents and governing vendor-hosted SaaS agents:** see [Bought Agents & Shadow Discovery](/docs/overview/bought-vs-built-and-shadow-agents).
+- **Translating OWASP ACS, CSA AARM, and coding-agent hooks:** see the [Runtime Control Crosswalk](/docs/reference/runtime-crosswalk).
+- **Stopping an agent quickly and handling agent incidents:** see [Incident Response and Kill Switches](/docs/profiles/security#incident-response-and-kill-switches).
 
-It also does not yet cover the Agent2Agent (A2A) protocol or the AIUC-1 standard in their own rows.
+Questions this guide still leaves largely open:
+
+- How do I build a comprehensive pre-release red-team and evaluation benchmark suite for an agent?
+- Who bears legal liability when an agent causes harm across vendor, deployer, and user boundaries?
+
+It also does not yet include dedicated rows in the main table for the Agent2Agent (A2A) protocol or the AIUC-1 certification standard (both are summarized in the [Runtime Control Crosswalk](/docs/reference/runtime-crosswalk)).
 
 ## How this guide is kept
 

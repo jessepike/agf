@@ -96,3 +96,14 @@ AIUC
 CAISSI
 CAISI
 COSIS
+
+# Industry, regulatory, and governance terms added 2026-11-27
+automations
+CSAI
+FINRA
+Forrester
+Intune
+lifecycles
+NYCRR
+NYDFS
+RACI

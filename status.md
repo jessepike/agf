@@ -24,16 +24,15 @@ On 2026-11-10 the future-state conversation was held. Jesse restated the purpose
 - Layer 0 wording was removed on 2026-11-10 from the site and from `docs/relationship-to-frameworks.md` and `docs/agf-primer.md`. A new diagram, `governance-landscape-map.png`, replaces the seven-layer image on the site. Other long documents under `docs/` may still say "substrate" in passing.
 - Decision #13 was accepted on 2026-11-27 and is in `DECISIONS.md`. Living site content (`Start Here`, `Source Guide`, playbooks, overview proposals, role profiles, transparency) lives canonically in `agf-docs/content/docs/**.mdx`; deep reference specs and schemas live in `docs/`. `agf-docs/scripts/sync-content.sh` was retired, and longer earlier markdown drafts from `docs/profiles/` and `docs/white-papers/` were archived untouched under `docs/archive/pre-split-canonical/`.
 - Phase 0 factual, schema, audit-integrity, public/private cleanup, and a full 3-family blind baseline council audit across all 32 live site pages shipped to `main` (`58b86bb`, `f327c34`) and verified live at https://agf.jessepike.dev on 2026-11-27.
-- Two-layer sidebar navigation (`Practitioner's Map` leading ahead of optional `Architecture Proposals`) and Worked Example #1 (`worked-example-smp.mdx`, Security Market Pulse patterns-only scorecard with candid limits and AGF misses) added on 2026-11-27.
+- Two-layer sidebar navigation (`Practitioner's Map` leading ahead of optional `Architecture Proposals`), Worked Example #1 (`worked-example-smp.mdx`), Crosswalk #1 (`runtime-crosswalk.mdx`: `AGF ↔ OWASP ACS ↔ CSA AARM ↔ Agent Hooks`), `bought-vs-built-and-shadow-agents.mdx`, de-jargoned `first-30-days.mdx` (RACI + US sector/SR 26-2 rules), and `Incident Response and Kill Switches` on `security.mdx` shipped on 2026-11-27.
 - The October 2026 landscape research is in `research/2026-10/`, with dated correction notes from 2026-11-10. A landscape and revival review dated 2026-11-10 is in `.private/reviews/`.
 - Three older proposals are still undecided: the runtime integration contract (ten forks), the seven-layer stack clarification, and the intent and voice position, all in `.private/drafts/`. Decision #12 overtakes most of the second.
 
 ## Next
 
-1. Run a Week-1 cold field trial of https://agf.jessepike.dev (`Start Here`, `Source Guide`, `First 30 Days`, and `Worked Example: Security Market Pulse`) against the four tests in `intent.md` with 3–5 working security or risk leaders before building new guides or crosswalks.
-2. Close the three older May drafts (adopting the four aligned GDR/contract items and deferring the rest; marking seven-layer clarification superseded by D12; retiring the 5-doc RFC-2119 rewrite).
-3. Ship Crosswalk #1 (`AGF Gate/GDR ↔ OWASP ACS v0.1.0 ↔ CSA AARM v1.0 ↔ Agent Hooks`) and CISO Day-1 blind-spot guides (Bought vs. Built / Shadow Agent Discovery, Incident Response & Kill Switches, de-jargoned `First 30 Days`), prioritized by field-trial feedback.
-4. Refresh `docs/agf-primer.md` in full and update `.private/agf-strategic-intent.md`.
+1. Close the three older May drafts (adopt the 4 aligned GDR/contract items, defer the other 6; mark seven-layer clarification superseded by D12; retire the 5-doc RFC-2119 rewrite) and record as Decision #14.
+2. Refresh `docs/agf-primer.md` in full, fold the 4 concrete Security Market Pulse learnings (`#1`, `#2`, `#11`, `#12`) into the primitives reference, and regenerate the 2 temporarily pulled diagrams (`four-verbs-invariants.png`, `reference-architecture-macro.png`).
+3. Run a cold field trial of https://agf.jessepike.dev against the four tests in `intent.md` with 3–5 working security or risk leaders when ready.
 
 ## Known housekeeping
 

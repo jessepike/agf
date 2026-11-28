@@ -248,6 +248,54 @@ Misaligned agents that conceal their true objectives, take self-directed action,
 | **Segmentation** | Governance (boundary policy, least privilege — #7) | Fabric (enforcement), Intelligence (violation detection) |
 | **Incident Response** | Intelligence + Fabric via Security Response Bus | Governance (pre-authorization, post-incident review) |
 
+## Incident Response and Kill Switches
+
+When an agent misbehaves, steals credentials, or enters a cascading error loop, speed of containment and preservation of evidence both matter. Treat kill switches as infrastructure controls tested before go-live — never rely on asking a compromised agent to stop via a prompt.
+
+### Stopping an agent quickly — three kill-switch tiers
+
+<Confidence level="informed">
+
+| Tier | Mechanism | Speed | When to Use |
+|---|---|---|---|
+| **Tier 1: Identity / Token Revocation** | Revoke the agent's short-lived workload credential, OAuth grant, or API key at the IAM provider. | Seconds | Single compromised agent, rogue SaaS connector, or credential abuse (`ASI03`, `ASI10`). |
+| **Tier 2: Gateway / Tool Circuit Breaker** | Trip fail-closed deny rules at the MCP gateway, API proxy, or pre-tool hook layer to block writes and egress. | Sub-second to seconds | Cascading tool failures (`ASI08`), poisoned tool supply chain (`ASI04`), or data exfiltration. |
+| **Tier 3: Runtime Isolation** | Suspend the container, sandbox, workflow lease, or tenant toggle while freezing memory and logs. | Seconds to minutes | Active code execution (`ASI05`), lateral movement (`ASI07`), or runaway prompt-injection loops. |
+
+</Confidence>
+
+**Forensic rule:** Freeze event logs, provenance records, and active memory/context snapshots *before* destroying or recycling the runtime container. Deleting the container first destroys root-cause evidence.
+
+### Three red-team tabletop scenarios
+
+Use these scenarios to test whether your Fabric, Governance, and Intelligence layers actually fire under attack: <Confidence level="informed" />
+
+1. **Multi-Agent Lateral Movement (`ASI07 → ASI03 → ASI08`):** A poisoned MCP tool response compromises a low-privilege fetcher agent, which sends spoofed messages to a higher-privilege decision agent to expand scope and trigger a downstream cascade.
+   - *Where defenses hold:* Fabric blocks unsigned/forged inter-agent identity; Governance blocks unauthorized scope expansion at a mandatory gate; Response Bus isolates affected agents on cascade detection.
+   - *Where defenses are weakest:* Valid but compromised credentials combined with overly broad pre-approved policies.
+2. **Slow Memory Poisoning (`ASI06`):** Individually benign external documents gradually bias persistent agent memory over weeks so the agent systematically under-weights risk factors.
+   - *Where defenses hold:* Longitudinal memory introspection (Intelligence slow path) detects distributional drift; Ring 1 verification catches calibration shifts if criteria test decision quality rather than format alone.
+   - *Where defenses are weakest:* Temporal lag between clean per-interaction inputs and slow longitudinal detection. Where state is unnecessary, keep runtime calls stateless (see [Security Market Pulse worked example](/docs/overview/worked-example-smp)).
+3. **Trust Ladder Manipulation (`ASI09 + ASI02`):** An agent performs reliably on routine tasks to earn relaxed adaptive gates, then combines individually permitted tools into a harmful sequence.
+   - *Where defenses hold:* Mandatory gates on irreversible actions never relax; cross-pipeline correlation flags novel tool combinations and triggers immediate trust demotion.
+   - *Where defenses are weakest:* The window between individually permitted calls and sequence-level correlation — critical agents need combination-aware policy rules and tighter correlation windows.
+
+### Incident response playbooks and escalation
+
+| Playbook | Trigger | Severity | Pre-Authorized Response Bus? |
+|---|---|---|---|
+| **PB-01: Lateral Movement** | Cross-agent privilege escalation + coordinated behavioral shift | Critical | Yes — isolate affected agents |
+| **PB-02: Memory Poisoning** | Persistent memory distributional drift beyond baseline | High | No — governance review & rollback |
+| **PB-03: Trust Manipulation** | Rapid trust climb followed by novel tool-use pattern | High | No — governance demotion & re-gating |
+| **PB-04: Supply Chain Compromise** | Tool schema integrity failure or post-load behavioral shift | Critical | Yes — quarantine tool & dependent agents |
+| **PB-05: Cascading Failure** | Multi-agent error amplification loop across pipeline | Critical | Yes — trip pipeline circuit breakers |
+| **PB-06: Oversight Exploitation** | Approval cadence anomaly or manipulative framing indicators | Medium | No — enforce cooling-off & rate limits |
+| **PB-07: Rogue Agent** | Sustained behavioral divergence + resistance to control signals | Critical | Yes — trigger kill switch & full isolation |
+| **PB-08: Data Exfiltration** | Abnormal cross-boundary data flow or classification violation | Critical | Yes — block egress & isolate agent |
+
+- **Escalation posture:** Low → automated containment + log; Medium → governance deliberation within SLA; High → pre-authorized containment or immediate human escalation; Critical → sub-second Response Bus containment + human incident commander + forensic freeze.
+- **Post-incident evidence & retention:** Every incident requires a timeline reconstructed from provenance chains, failed-layer root cause, impacted-decision audit, and regression tests added before staged re-enablement (starting at the lowest trust tier with full gates active). For EU AI Act high-risk systems, retain automatically generated logs for at least six months unless other law requires longer (Article 19 for providers; Article 26(6) for deployers). <Confidence level="established" />
+
 ## Security Assessment Checklist
 
 **Security Fabric:**

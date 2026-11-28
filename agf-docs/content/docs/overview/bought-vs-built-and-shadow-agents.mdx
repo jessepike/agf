@@ -1,0 +1,55 @@
+---
+title: "Bought Agents & Shadow Discovery"
+description: "How to find unmanaged shadow agents and govern vendor-hosted SaaS agents when you do not own the agent runtime."
+---
+
+Most security and risk leaders do not begin their agent governance program by building a custom multi-agent graph from scratch. They begin with two immediate realities: **vendor-hosted SaaS agents** being turned on inside existing enterprise platforms (M365 Copilot, Salesforce, ServiceNow, customer-support suites) and **shadow agents** running quietly on developer laptops, browser extensions, MCP servers, and no-code workflow tools.
+
+This guide covers what you can actually discover and enforce when you do not control the underlying agent code. <Confidence level="informed" />
+
+## 1. Finding shadow agents — five practical discovery signals
+
+Wait for teams to self-report agents and you will miss half your footprint. Start Week 1 discovery using telemetry you already own:
+
+| Discovery Source | What It Catches | First Action |
+|---|---|---|
+| **SSO / OAuth app consent logs** | Third-party AI apps, SaaS copilots, and no-code tools granted read/write scopes to mail, Slack, Jira, Drive, or GitHub. | Flag every OAuth grant with write scopes or broad read scopes; require security review before user self-consent. |
+| **Endpoint & developer tooling telemetry** | Local coding agents (Claude Code, Cursor, Copilot CLI, Codex), local MCP server configs, and IDE extensions (e.g., via EDR, MDM, Intune/Defender). | Inventory active developer agent runtimes and move hook/policy config out of user-writable repos. |
+| **API gateway, DNS, & egress proxy logs** | Outbound traffic to model provider APIs, hosted MCP gateways, and unmanaged webhook relays. | Separate approved enterprise provider endpoints from personal API keys and unapproved relays. |
+| **Cloud IAM & non-human credentials** | Static API tokens or shared service accounts calling internal APIs at machine cadence or outside normal CI windows. | Require a named human owner per non-human credential; rotate and split shared keys. |
+| **Procurement & expense feeds** | Teams purchasing per-seat AI workflow platforms (Zapier, n8n, Make, agentic SaaS add-ons) on corporate cards. | Route recurring AI tool spend into the [Agent Inventory](/docs/overview/first-30-days#week-1--inventory-and-enforced-scope). |
+
+## 2. What you can control: Bought vs. Shadow vs. Built
+
+You cannot wire custom Ring 0–3 middleware into a third-party SaaS agent. Shift your enforcement point to the boundaries you *do* control — identity, data classification, API/MCP gateways, tenant settings, and contracts:
+
+| Control Area | Bought (Vendor SaaS Agent) | Shadow / Local (IDE, MCP, No-Code) | Built (In-House Agent) |
+|---|---|---|---|
+| **Identity & scope** | Enforce tenant RBAC, Conditional Access, and separate agent/service principals (avoid inheriting full admin privileges). | Replace personal API keys with enterprise SSO/gateway credentials; enforce tool allowlists via managed hooks or MCP proxy. | Issue distinct per-agent workload identity (`user → agent → tool` principal chain). |
+| **Data boundaries** | Fix overshared SharePoint/Drive/CRM permissions *before* enabling retrieval; apply sensitivity labels and DLP rules. | Block restricted data classes at the proxy/DLP or prompt-submit hook; restrict local MCP servers to approved directories/hosts. | Enforce schema validation, data classification, and scoped retrieval inside the runtime. |
+| **Action gates & approvals** | Disable autonomous write/external-send actions by default; enable vendor human-approval workflows for irreversible changes. | Enforce pre-tool hooks (fail-closed) or gateway rules blocking destructive shell/git/API writes without confirmation. | Enforce [Governance Gates](/docs/reference/governance-decision-record) + [OWASP ACS / CSA AARM](/docs/reference/runtime-crosswalk) policies. |
+| **Telemetry & audit trail** | Require vendor audit-log export to your SIEM (who prompted, which tools/records were touched, what changed). | Route model and MCP calls through an enterprise gateway; log `PreToolUse`/`PostToolUse` events centrally. | Emit full telemetry and write-protected provenance chains ([First 30 Days, Week 3](/docs/overview/first-30-days#week-3--write-protected-provenance-and-telemetry)). |
+| **Kill switch** | Verify tenant-level toggle, OAuth token revocation, and connector disablement in minutes. | Revoke enterprise API key / gateway token or disable IDE extension via MDM. | Revoke agent workload credential, trip gateway circuit breaker, or isolate runtime ([Kill Switches](/docs/profiles/security#incident-response-and-kill-switches)). |
+| **Assurance & verification** | Request third-party evidence (SOC 2, ISO/IEC 42001, CSA STAR for AI, or AIUC-1) plus contractual data-use & sub-processor terms. | Require team registration into the inventory and approved MCP server registry before production use. | Run automated golden evaluation sets, regression tests, and adversarial suites before release. |
+
+## 3. Five questions to ask every SaaS agent vendor before turning it on
+
+Add these five binary questions to your vendor security review. A vendor that cannot answer them clearly is asking you to accept blind operational risk:
+
+1. **Identity isolation:** Does the agent operate under its own distinct identity and strictly honor the invoking user's least-privilege permissions — or does it run under a broad tenant admin connector?
+2. **Read vs. write separation:** Can we enable read-only / draft-only mode first and require explicit human confirmation for every state-changing or external action?
+3. **Exportable action logs:** Can we stream tool calls, accessed records, approval decisions, and errors into our own SIEM with at least 6 months of retention?
+4. **Instant kill switch:** How quickly can our security team pause or revoke this specific agent's actions without taking down the broader SaaS platform?
+5. **Model & tool changes:** Will you notify us before changing the underlying model, system prompts, or connected sub-processors — and confirm our data is excluded from model training by contract?
+
+## 4. Triage rule for shadow agents
+
+Do not respond to shadow-agent discovery with a blanket ban alone — bans push developer and business usage onto personal devices and personal accounts. Use a simple three-lane triage:
+
+- **Adopt onto the paved road:** High-value tools (such as approved coding agents or enterprise SaaS copilots) move behind enterprise SSO, managed hook/gateway policies, and central logging.
+- **Contain with time-boxed remediation:** Useful team automations get a named owner, scoped non-human credentials, and a 30-day window to meet [Minimum Viable Control](/docs/overview/first-30-days).
+- **Decommission immediately:** Unowned agents, shared admin-token automations, or unapproved connectors touching regulated data get revoked on discovery.
+
+---
+
+*Next: [First 30 Days](/docs/overview/first-30-days) for the four-week MVC floor, or [Runtime Control Crosswalk](/docs/reference/runtime-crosswalk) to wire hooks and gateways consistently across tools.*
