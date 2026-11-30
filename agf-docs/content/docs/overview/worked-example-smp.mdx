@@ -1,6 +1,6 @@
 ---
 title: "Worked Example: Security Market Pulse"
-description: "One running system scored honestly against the 19 AGF primitives — what matched, six gaps it surfaced, and seven places AGF missed."
+description: "One running system scored honestly against the 19 AGF primitives — what matched, six gaps it surfaced, and seven observations back to AGF."
 ---
 
 This page scores one live, operating system against the [19 AGF primitives](/docs/reference/primitives): **Security Market Pulse** (`securitymarketpulse.com`). Each day, the system collects public business facts about security companies, uses a language model to extract and review candidate facts, runs deterministic verification and release gates, and publishes only what passes.
@@ -29,7 +29,7 @@ Read this example with four explicit limits in mind:
 | **Absent** | 1 | #11 |
 
 - **Deployment mode:** **Wrapper** — sequential stages (`collect → extract → review → gate → release`).
-- **Composition pattern:** Implements all three rings of a [Governed Decision Flow](/docs/overview/composition-patterns) (execution, verification, governance) plus a separate preview-only weekly improvement loop (Ring 3). Because four of that pattern's eleven primitives are only partial (`#2`, `#8`, `#10`, `#14`), it matches the pattern in shape rather than full specification.
+- **Composition pattern:** Implements all three rings of a [Governed Decision Flow](/docs/overview/composition-patterns) (execution, verification, governance) plus a separate preview-only weekly improvement loop (Ring 3). Because five of that pattern's thirteen primitives are only partial (`#2`, `#8`, `#10`, `#14`, `#17`), it matches the pattern in shape rather than full specification.
 
 ## Pattern-by-pattern scorecard
 
@@ -37,7 +37,7 @@ Read this example with four explicit limits in mind:
 
 | # | Primitive | Rating | Pattern implemented in the system |
 |---|---|---|---|
-| **#1** | Separation of producer and verifier | **Met** | Extraction and review run as separate model calls. A deterministic code verifier then re-checks every candidate against the stored source: the quote must appear verbatim in the captured bytes, the claim must appear in the quote, and amounts, currencies, dates, and qualifiers must match. For SEC filers, an independent code path sharing no extraction logic re-derives all 80 baseline claims. *Limit:* both model calls use the same provider (AGF's weakest model-separation tier). |
+| **#1** | Separation of producer and verifier | **Met** | Extraction and review run as separate model calls. A deterministic code verifier then re-checks every candidate against the stored source: the quote must appear verbatim in the captured bytes, the claim must appear in the quote, and amounts, currencies, dates, and qualifiers must match. For SEC filers, an independent code path sharing no extraction logic re-derives all 80 baseline claims. *Limit:* both model calls use the same provider (close to AGF's weakest single-model tier). |
 | **#2** | Validation loops with convergence gates | **Partial** | Enforces explicit pass/fail criteria and a hard call budget per run (`maxCallsPerRun: 80`), but does not retry. Failed candidates are quarantined as held claims with a reason rather than looped back to the producer. |
 | **#4** | Adversarial critique | **Partial** | The review prompt instructs the verifier to reject or flag ambiguity rather than trust the extractor, but it still accepts passing claims rather than acting as a dedicated challenger. One concrete challenge rule exists: an empty extraction on a page containing clear business signals triggers a second confirmation check and fails if unconfirmed. |
 | **#5** | Structured output persistence | **Met** | Every model call must conform to a strict JSON schema with additional properties rejected. Candidates, reviews, and published facts persist as typed objects. |
@@ -83,18 +83,18 @@ Used strictly as a diagnostic checklist, AGF surfaced six prioritized engineerin
 5. **Add a small adversarial prompt-injection test set (#15, #18).** Run documents containing embedded instructions through both extract and review on every change.
 6. **Add explicit data-classification rules before collecting any user-submitted personal data (#17).**
 
-## What applying AGF taught us AGF got wrong
+## Seven observations back to AGF
 
 <Confidence level="informed">
 
-These seven observations come from one system and carry `informed` confidence — they are concrete challenges back to AGF itself:
+These seven observations come from one system and carry `informed` confidence — they are concrete challenges and refinements back to AGF itself (items 1, 2, 3, and 5 have since been folded into [The 19 Primitives](/docs/reference/primitives) and `docs/agentic-primitives.md` per Decision #14):
 
-1. **Primitive #1 fails to name deterministic verification.** AGF's catalog listed three verifier forms — all model-based (self-audit, cross-model, panel). Yet the strongest, cheapest, and most reliable verifier in this system is plain deterministic code checking quotes, numbers, dates, and currencies against stored source bytes. AGF should name deterministic verification explicitly and rank it above model-only checks wherever invariants are checkable in code.
-2. **Primitive #11 (Trust Ladders) does not state when it does not apply.** When every gate is automated, fast, and cheap, there is no human oversight bottleneck to trade off against autonomy. AGF treats Trust Ladders as a general mechanism without stating its applicability boundary.
-3. **Primitive #2 assumes a retry loop.** Holding a failed candidate in quarantine and moving on (**"gate and hold"**) is often cleaner, cheaper, and safer for daily batch pipelines than feeding failures back into an iterative retry loop. AGF should document gate-and-hold as a first-class variant alongside convergence loops.
+1. **Primitive #1's variants list omitted deterministic verification.** While AGF's Ring 1 narrative mentioned deterministic checks in passing, Primitive #1's variants list named only three model-based forms (self-audit, cross-model, panel). Yet the strongest, cheapest, and most reliable verifier in this system is plain deterministic code checking quotes, numbers, dates, and currencies against stored source bytes. AGF now names deterministic verification first wherever invariants are checkable in code.
+2. **Primitive #11 (Trust Ladders) did not state when it does not apply.** When every gate is automated, fast, and cheap, there is no human oversight bottleneck to trade off against autonomy. AGF now states that applicability boundary explicitly.
+3. **Primitive #2 assumed a retry loop.** Holding a failed candidate in quarantine and moving on (**"gate and hold"**) is often cleaner, cheaper, and safer for daily batch pipelines than feeding failures back into an iterative retry loop. AGF now documents gate-and-hold as a first-class batch variant.
 4. **Primitive #8 needs a real receipt-to-GDR test.** The system already produces hash-verified gate receipts tied to CI authority for the same audit purpose as a [Governance Decision Record](/docs/reference/governance-decision-record). Mapping a real operational receipt onto `gdr.yaml` is the most concrete test of whether the schema helps or adds friction.
-5. **Primitive #12 frames memory as something to add, not something you may deliberately withhold.** Keeping runtime model calls strictly ephemeral and stateless is itself a strong governance control against memory poisoning and cross-run drift. AGF should explicitly treat a stateless runtime as a valid governance posture.
-6. **No primitive cleanly covers model-provider concentration and portability.** The system's single largest operational risk is dependence on one model provider and login. AGF covers cost budgets under #7 and #9, but has no clear home for provider resilience or portability.
+5. **Primitive #12 framed memory as something to add, not something you may deliberately withhold.** Keeping runtime model calls strictly ephemeral and stateless is itself a strong governance control against memory poisoning and cross-run drift. AGF now explicitly treats a stateless runtime as a valid governance posture.
+6. **No primitive cleanly covers model-provider concentration and portability.** A key operational risk in this system is dependence on one model provider. AGF covers cost budgets under #7 and #9, but has no clear home for provider resilience or portability.
 7. **The macro Rings shape held — with a caveat.** A system designed for accuracy without referencing AGF independently landed on separated execution, verification, release gating, and a weekly improvement loop that cannot alter production alone. That supports the [Rings Model](/docs/overview/rings-model) as a descriptive shape, though one system built by the same author is weak evidence until external implementations confirm or break it.
 
 </Confidence>

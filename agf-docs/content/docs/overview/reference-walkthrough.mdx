@@ -43,9 +43,9 @@ Bounded Agency (#7) constrains the agent to the action shapes its policy allows 
 
 `refund-verifier-v1` receives the proposal and runs its checks: does the order exist, does the damage claim match the complaint thread, is the amount within the item's original purchase price, is there evidence the customer has already been compensated through another channel. It [loops (#2)](/docs/reference/primitives) with the producer agent if ambiguous — in this case, it asks the producer for a confidence score on the damage claim extracted from the thread.
 
-The verifier returns `APPROVE` with a confidence score of 0.84 and flags *"customer has 2 prior refunds in 40 days — meets adaptive gate repeat-refund override threshold."*
+The verifier returns `PASS` with a confidence score of 0.84 and attaches a finding: *"customer has 2 prior refunds in 40 days — meets adaptive gate repeat-refund override threshold."*
 
-**Ring Control Signal emitted:** Ring 1 returns `GATE` to Ring 0 — the Composability Interface's way of saying *don't execute, hand to Ring 2*. See [Gate Vocabulary](/docs/reference/primitives#gate-vocabulary--governance-decision-records) for the full signal set.
+**Ring Control Signal emitted:** Ring 1 returns `PASS` (with structured finding attached) to hand the verified proposal to Ring 2. Ring 2 evaluates policy against the finding and emits `GATE` — the Composability Interface's signal to pause execution and request authorization. See [Gate Vocabulary](/docs/reference/primitives#gate-vocabulary--governance-decision-records) for the full signal set.
 
 **Artifact produced at this step:** a verification record, linked to the action proposal.
 
@@ -60,11 +60,11 @@ Ring 2's [Governance Gates (#8)](/docs/reference/primitives) receive the verifie
 The adaptive gate fires in its strict configuration. A pending [Governance Decision Record (GDR)](/docs/reference/governance-decision-record) is created with `status: pending`, and a `gate_triggered` event emits to the event stream.
 
 ```yaml
-# GDR at gate_triggered (validates against docs/schemas/gdr.yaml)
+# GDR at gate_triggered (validates against docs/schemas/gdr.yaml v1.1)
 metadata:
   decision_id: "GDR-2026-0424-001"
   timestamp: "2026-04-24T14:07:22Z"
-  gdr_schema_version: "1.0"
+  gdr_schema_version: "1.1"
   status: pending
   supersedes: null
 decision:
@@ -94,6 +94,10 @@ authorization:
   granted_by: null
   timeout_at: "2026-04-24T15:07:22Z"
   default_action: "ESCALATE"
+  routing_target: "role:support-operations-manager"
+  due_at: "2026-04-24T19:07:22Z"
+  fallback_default_action: "REJECT"
+  successor_required: true
 audit:
   policy_version: "refund-policy-v3.2"
   context_version: "ctx-84712-a"
@@ -118,18 +122,18 @@ Three things can happen:
 
 - **APPROVE** — the refund executes; the GDR transitions to `status: resolved` with `gate_resolution: APPROVE`.
 - **REJECT** — the refund is refused; GDR transitions to `status: resolved` with `gate_resolution: REJECT`.
-- **Timeout without action** — the `default_action` fires: `ESCALATE` or `REJECT` transitions the GDR to `status: resolved` with that `gate_resolution` (here, escalating to the supervisor's manager); had `default_action` been `HALT`, the pending GDR would transition to `status: aborted` with `gate_resolution: null` and emit a ring-layer `HALT` observability event. See [Default Action on Timeout](/docs/reference/governance-decision-record#default-action-on-timeout).
+- **Timeout without action** — the `default_action` fires: under GDR v1.1, `ESCALATE` transitions the GDR to the non-terminal `status: escalated_pending` (routed to `routing_target` with `due_at` and `fallback_default_action: REJECT`, omitting `resolved_at` until a successor GDR closes the chain); `REJECT` transitions to `status: resolved` (`granted_by: "system:policy-engine"`); and `HALT` transitions to `status: aborted` with `gate_resolution: null` plus a ring-layer `HALT` observability event. See [Default Action on Timeout](/docs/reference/governance-decision-record#default-action-on-timeout).
 
 In this walkthrough the supervisor approves with a condition: *refund approved, customer flagged for refund-frequency review if a fourth refund is requested in the next 30 days.*
 
 The GDR now looks like:
 
 ```yaml
-# GDR at gate_resolved (validates against docs/schemas/gdr.yaml)
+# GDR at gate_resolved (validates against docs/schemas/gdr.yaml v1.1)
 metadata:
   decision_id: "GDR-2026-0424-001"
   timestamp: "2026-04-24T14:07:22Z"
-  gdr_schema_version: "1.0"
+  gdr_schema_version: "1.1"
   status: resolved
   supersedes: null
 decision:
@@ -170,7 +174,7 @@ audit:
   signatures:
     - signer: "supervisor_221"
       sig_hash: "sha256:..."
-  # Retain per applicable law/policy (e.g., EU AI Act Art. 19 for providers and Art. 26(6) for deployers require at least 6 months for automatically generated high-risk logs under their control, unless other law requires longer)
+  # Retain per applicable law/policy (e.g., EU AI Act Art. 19(1) for providers and Art. 26(6) for deployers require keeping automatically generated high-risk logs under their control for a period appropriate to the intended purpose, ordinarily at least six months, subject to applicable Union or national law)
 ```
 
 **Observability event emitted:**
@@ -205,8 +209,8 @@ If the supervisor had rejected, or if the agent had been involved in a subsequen
 | Step | Ring | Primitive(s) engaged | Artifact produced | Observability emission |
 |---|---|---|---|---|
 | 1 | Ring 0 | #5, #7, #14, #19 | action proposal | `agent_started`, `tool_called` |
-| 2 | Ring 1 | #1, #2 | verification record, Ring Control Signal `GATE` | `verification_completed` |
-| 3 | Ring 2 | #8, #9 | pending GDR | `gate_triggered` (with `decision_id`) |
+| 2 | Ring 1 | #1, #2 | verification record, Ring Control Signal `PASS` (with finding) | `verification_completed` |
+| 3 | Ring 2 | #8, #9 | Ring Control Signal `GATE`, pending GDR | `gate_triggered` (with `decision_id`) |
 | 4 | Ring 2 | #8 | resolved GDR (`APPROVE` + conditions) | `gate_resolved` (with `decision_id`) |
 | 5 | Ring 0 | #6, #16 | provenance record linked by `decision_id` | `provenance_recorded` |
 | 6 | Ring 3 | #11 | trust trajectory update | `trust_level_changed` (or unchanged) |

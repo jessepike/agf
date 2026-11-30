@@ -1,54 +1,46 @@
 ---
 title: "Runtime Control Crosswalk"
-description: "How AGF Gate Resolutions and GDRs translate to OWASP ACS v0.1.0, CSA AARM v1.0, and coding-agent lifecycle hooks — plus the operational cracks between them."
+description: "How AGF Gate Resolutions and GDRs map onto OWASP ACS v0.1.0, CSA AARM v1.0, and coding-agent lifecycle hooks — plus the operational cracks between them."
 ---
 
-Runtime enforcement for AI agents converged in 2026 around a shared five-way interception pattern: **OWASP Agent Control Standard (ACS v0.1.0)**, **CSA Autonomous Action Runtime Management (AARM v1.0)**, and lifecycle hooks built into major coding agents. AGF does not replace those specifications. This page translates their vocabularies and highlights four operational cracks practitioners miss when wiring them together.
+Runtime enforcement for AI agents moved in 2026 toward a similar action-boundary pattern across **OWASP Agent Control Standard (ACS v0.1.0)**, **CSA Autonomous Action Runtime Management (AARM v1.0)**, and lifecycle hooks built into major coding agents. AGF does not replace those specifications. This page maps their vocabularies and highlights four operational cracks practitioners miss when wiring them together.
 
-*External specification versions and properties below were checked against primary sources on 2026-11-10 (see the [Source Guide](/docs/reference/source-guide) and dated research in [`research/2026-10/`](https://github.com/jessepike/agf/tree/main/research/2026-10)).* <Confidence level="established" />
+*Specification names, versions, and requirement details for OWASP ACS and CSA AARM were checked against their primary sources on 2026-11-10 (see [Source Guide](/docs/reference/source-guide) and [`research/2026-10/`](https://github.com/jessepike/agf/tree/main/research/2026-10)). The cross-spec translations and coding-agent hook mappings below are AGF's own synthesis.* <Confidence level="informed" />
 
 ## 1. Decision vocabulary translation
 
-All four surfaces converge on the same five-way decision shape at the action boundary:
+OWASP ACS (`allow`, `deny`, `modify`, `ask`, `defer`) and CSA AARM (`ALLOW`, `DENY`, `MODIFY`, `STEP_UP`, `DEFER`) define near-isomorphic five-way action dispositions <Confidence level="established" />. The table below maps those specifications onto AGF's four-part gate vocabulary (Decision #8) and typical coding-agent hook capabilities <Confidence level="informed" />:
 
-<Confidence level="established">
-
-| Meaning at the action boundary | AGF Gate Resolution | OWASP ACS v0.1.0 | CSA AARM v1.0 | Typical Agent Hook (`PreToolUse`) |
+| Action-Boundary Outcome | OWASP ACS v0.1.0 | CSA AARM v1.0 | Closest AGF Construct | Coding-Agent Hook Reality (Host-Dependent) |
 |---|---|---|---|---|
-| **Permit execution** | `APPROVE` | `allow` | `ALLOW` | Return allow / exit success |
-| **Block execution** | `REJECT` | `deny` | `DENY` | Return deny with reason |
-| **Alter arguments or scope, then run** | `MODIFY` | `modify` | `MODIFY` | Rewrite tool input / sanitize payload |
-| **Require human confirmation now** | `ESCALATE` | `ask` | `STEP_UP` | Pause and prompt human approver |
-| **Hold pending async decision or condition** | `DEFER` | `defer` | `DEFER` | Suspend / queue for later resolution |
+| **Explicit permit** | `allow` | `ALLOW` | `APPROVE` (Gate Resolution) or `PASS` (no gate fired) | Explicit JSON allow decision (note: in Claude Code, a bare exit `0` leaves normal permission handling in place rather than issuing an explicit allow). |
+| **Block execution** | `deny` | `DENY` | `REJECT` (Gate Resolution) or `HALT` (Ring Control Signal) | Explicit deny decision / non-zero blocking exit with reason. |
+| **Alter arguments or scope, then run** | `modify` | `MODIFY` | `MODIFY` (Gate Resolution) | Supported only on hosts whose hook protocol accepts rewritten tool input; verify host capability before relying on it. |
+| **Pause and require human confirmation** | `ask` | `STEP_UP` | `GATE` (Ring Control Signal) creating a `pending` GDR | Host interactive confirmation prompt where supported; AGF's `ESCALATE` (an authorizer routing to a higher authority) has no direct ACS/AARM peer. |
+| **Hold pending async decision or condition** | `defer` | `DEFER` | `DEFER` (Gate Resolution → `deferred_pending` GDR) | Rarely native in local coding-agent hooks (async hooks generally do not block execution for later approval); requires a blocking gateway or adapter that holds until resolved. |
 
-</Confidence>
+**Practical takeaway for policy engines:** Do not invent bespoke internal disposition names, but do not assume your policy engine returns all five outcomes natively either. For example, **Cedar** returns `Allow` or `Deny` only — a surrounding adapter or workflow layer must translate policy metadata/obligations into `MODIFY`, human confirmation (`ask`/`STEP_UP`/`GATE`), or blocking `DEFER` holds. <Confidence level="informed" />
 
-**Practical takeaway:** Do not invent a bespoke sixth decision verb in your internal policy engine. Write policies once in Cedar, OPA/Rego, or your gateway's native DSL against this five-way shape, then map cleanly to whichever runtime adapter you run.
+## 2. Lifecycle hooks mapped to AGF capabilities
 
-## 2. Lifecycle hooks mapped to AGF primitives
+Lifecycle hooks became a common runtime enforcement surface across coding agents in 2026 (Claude Code, Cursor, OpenAI Codex, GitHub Copilot, and others). Exact event names, input payloads, and enforcement capabilities vary by host — verify your host's hook reference before placing a security control there. <Confidence level="informed" />
 
-Lifecycle hooks became the de facto middleware enforcement surface across coding agents in 2026 (Claude Code, Cursor, OpenAI Codex, GitHub Copilot, and others). The portable five-hook subset maps onto AGF's [Middleware / Interrupt mode](/docs/profiles/platform) as follows:
-
-<Confidence level="informed">
-
-| Portable Hook Event | Primary AGF Capabilities | What to Enforce or Record Here |
+| Common Hook Surface | Primary AGF Capabilities | What to Enforce or Record (Subject to Host Support) |
 |---|---|---|
 | **Session Start** (`SessionStart`) | [Identity & Attribution (#14)](/docs/reference/primitives), [Environment Governance (#19)](/docs/reference/primitives) | Bind distinct agent identity and user principal chain; verify signed config and instruction integrity before the first turn. |
-| **Prompt Submit** (`UserPromptSubmit`) | [Adversarial Robustness (#15)](/docs/reference/primitives), [Data Governance (#17)](/docs/reference/primitives) | Classify sensitivity of incoming context; block restricted data classes before they enter model context. |
+| **Prompt Submit** (`UserPromptSubmit`) | [Adversarial Robustness (#15)](/docs/reference/primitives), [Data Governance (#17)](/docs/reference/primitives) | Classify sensitivity of incoming context; block restricted data classes **only** on hosts where prompt-hook denials actually stop execution (some host configurations discard prompt-hook output). |
 | **Pre-Tool Use** (`PreToolUse`) | [Bounded Agency (#7)](/docs/reference/primitives), [Governance Gates (#8)](/docs/reference/primitives), [Policy as Code (#9)](/docs/reference/primitives) | Evaluate tool allowlists, parameter bounds, and mandatory gates for irreversible actions; enforce fail-closed on policy-engine outage. |
 | **Post-Tool Use** (`PostToolUse`) | [Provenance (#6)](/docs/reference/primitives), [Observability (#10)](/docs/reference/primitives) | Scan untrusted tool output for prompt injection; emit correlated telemetry and write-protected provenance records. |
-| **Stop / Subagent** (`Stop`, subagent lifecycle) | `HALT` / `DELEGATE` Ring Control Signals, [Error Handling (#13)](/docs/reference/primitives) | Enforce clean stop semantics, recursive hook inheritance on spawned subagents, and session-end completeness checks. |
-
-</Confidence>
+| **Stop** (portable) & **Subagent lifecycle** (host-dependent, e.g., Claude Code & Copilot; absent in Codex as of Oct 2026) | `HALT` / `DELEGATE` Ring Control Signals, [Error Handling (#13)](/docs/reference/primitives) | Enforce clean stop checks, verify whether hooks inherit recursively onto spawned subagents, and record session-end completeness. |
 
 **Two verified hook limitations to plan around** <Confidence level="established" />:
 
-1. **Hook configurations are themselves an attack surface.** Disclosed vulnerabilities (`CVE-2025-59536` and `CVE-2026-21852`) demonstrated code execution via malicious hook definitions embedded in repository settings files on project open. Treat hook definitions as protected control-plane configuration owned outside the repository or workspace the agent can edit.
+1. **Repository-level hook and settings files are an attack surface.** Disclosed Claude Code vulnerabilities reported by Check Point (patched) showed two distinct pre-trust risks in untrusted repositories: `CVE-2025-59536` enabled code execution via malicious project hooks / MCP configuration before user trust confirmation, while `CVE-2026-21852` enabled API-key disclosure by overriding `ANTHROPIC_BASE_URL` in project settings prior to trust approval. Treat hook and environment configuration as protected control-plane config owned outside workspaces the agent or untrusted repos can supply.
 2. **Single-call hooks inspect actions, not trajectories.** A prompt-injected agent can split a forbidden objective into individually permitted tool calls. Pair per-call hooks with session context accumulation (AARM R2/R3), independent Ring 1 verification, and longitudinal behavioral monitoring.
 
 ## 3. Four operational cracks between the specs
 
-Standards bodies document their own specification well; they rarely call out where two adjacent specifications diverge in production.
+Standards bodies document their own specification well; they rarely call out where adjacent specifications diverge in production.
 
 ### Crack 1: Fail-open vs. fail-closed defaults
 
@@ -61,14 +53,16 @@ Standards bodies document their own specification well; they rarely call out whe
 
 **AGF recommendation:** For any tool capable of writing state, moving funds, modifying permissions, or sending external communications, enforce fail-closed explicitly and test policy-outage denial in staging. <Confidence level="informed" />
 
-### Crack 2: Per-action signed receipts vs. cross-session governance decisions
+### Crack 2: Action receipts vs. AGF Governance Decision Records
 
-- **CSA AARM v1.0 (Requirement R5)** defines tamper-evident, offline-verifiable signed receipts (Ed25519, ECDSA P-256, or RSA-2048) binding action, hash-chained context, identity, decision, approver, and outcome — scoped to individual runtime actions inside a session. <Confidence level="established" />
-- **AGF's [Governance Decision Record (GDR)](/docs/reference/governance-decision-record)** covers the governance decisions that sit *above* a single action: release approvals, policy changes, exception grants, trust-tier promotions/demotions, and approval lifecycles (expiry windows, context-change invalidation, and pending deferral/escalation ownership). <Confidence level="informed" />
+- **CSA AARM v1.0 (Requirement R5)** requires tamper-evident, offline-verifiable signed receipts (Ed25519, ECDSA P-256, or RSA-2048) covering action, context, identity, decision, outcome, deferral fields when deferred, and approval fields when an approval occurred. Hash-chaining the R2 session context store is recommended (`SHOULD` in AARM), not mandatory for every receipt. <Confidence level="established" />
+- **AGF's [Governance Decision Record (GDR)](/docs/reference/governance-decision-record)** applies at **every AGF gate boundary** (Decision #5 & #9) — including per-action gates (as in the [Reference Walkthrough](/docs/overview/reference-walkthrough)) **and** cross-session governance decisions that sit above a single run (release approvals, policy changes, exception grants, trust-tier transitions, approval expiry, and cross-session deferral/escalation ownership). <Confidence level="informed" />
 
-**How to combine them:** Use AARM receipts (or equivalent gateway logs) for high-volume per-action proof; emit GDRs for lower-volume, cross-session governance decisions and long-running approval lifecycles, linking action receipts back to the governing `decision_id`. <Confidence level="informed" />
+**How to combine them:** Use AARM receipts (or gateway logs) for every intercepted runtime call — including non-gated calls that resolve `ALLOW` without firing an AGF gate — and emit a GDR whenever an AGF Gate Resolution or Domain Outcome fires, linking action receipts and GDRs by `decision_id` when the same action produces both. <Confidence level="informed" />
 
 ### Crack 3: Action interception vs. the system around the action
+
+<Confidence level="informed">
 
 Both ACS and AARM govern the **action boundary** (*"may this tool call execute?"*). AARM adds session-level context accumulation (R2) and intent alignment (R3). Neither specifies:
 
@@ -76,9 +70,11 @@ Both ACS and AARM govern the **action boundary** (*"may this tool call execute?"
 - **Non-enacting learning loops** that propose prompt/policy improvements without self-applying them ([Rings Model, Ring 3](/docs/overview/rings-model)).
 - **Task-scoped runtime trust demotion** and mandatory gates that never relax ([Trust Ladders](/docs/overview/trust-ladders)).
 
+</Confidence>
+
 ### Crack 4: Unstandardized vendor hook schemas
 
-While Claude Code, Cursor, Codex, and GitHub Copilot share the conceptual five-hook subset, their configuration file paths, event names, input payloads, and decision-response shapes still differ across tools (checked May–Nov 2026). <Confidence level="established" /> Avoid embedding business policy logic directly inside vendor-specific shell scripts; keep policy rules in a portable engine (Cedar or OPA/Rego) or an ACS-aligned control plane behind thin vendor adapters. <Confidence level="informed" />
+While Claude Code, Cursor, Codex, and GitHub Copilot share a conceptual five-hook subset (session start, prompt submit, pre-tool, post-tool, stop), their configuration file paths, event names, input payloads, and decision-response shapes still differ across tools (checked May–Nov 2026). <Confidence level="established" /> Avoid embedding business policy logic directly inside vendor-specific shell scripts; keep authorization rules in a portable engine (Cedar or OPA/Rego) or an ACS-aligned control plane behind thin, capability-aware vendor adapters. <Confidence level="informed" />
 
 ## 4. Late-2026 ecosystem vocabulary translation
 
@@ -92,8 +88,8 @@ Vendor pitches and consortium papers use several terms that overlap AGF concepts
 | **Least Agency** | OWASP Agentic Top 10, Five Eyes guidance, Forrester AEGIS | AGF **[Bounded Agency (#7)](/docs/reference/primitives)** — minimum tools, scope, and autonomy required for the task. |
 | **Intent Alignment / Intent Drift** | CSA AARM (R3), Forrester AEGIS | Spans AGF **Bounded Agency (#7)** and **Security Intelligence** longitudinal monitoring — AGF does not yet define a standalone intent-drift primitive. |
 | **Guardian Agents** | Gartner Market Guide (Feb 2026) | Buyer-side market term for AGF **Ring 1 (Independent Verification)** + **Security Intelligence** supervising Ring 0 agents. |
-| **Signed Receipts / Decision BOM** | CSA AARM (R5), Microsoft AGT | Action-level audit proof; complements AGF's **[Governance Decision Record](/docs/reference/governance-decision-record)** for cross-session governance decisions. |
-| **AIUC-1** | Insurer-linked agentic certification standard (quarterly updates, accredited auditors) | Third-party **assurance & certification** layer; out of scope for AGF, tracked alongside CSA STAR for AI in the [Source Guide](/docs/reference/source-guide). |
+| **Signed Receipts / Decision BOM** | CSA AARM (R5), Microsoft AGT | Action-level audit proof; pairs with AGF's **[Governance Decision Record](/docs/reference/governance-decision-record)** whenever a gate fires or a cross-session governance decision is made. |
+| **AIUC-1** | Insurer-linked agentic certification standard (quarterly updates, accredited auditors) | Third-party **assurance & certification** layer; out of scope for AGF. |
 
 </Confidence>
 

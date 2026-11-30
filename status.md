@@ -1,6 +1,6 @@
 ---
-updated: 2026-11-27
-stage: operate (v0.2.0 published; D12 practitioner's map & D13 split ownership live)
+updated: 2026-11-29
+stage: operate (v0.2.0 published; D12–D14 + Phase 2 practitioner guides council-audited & live)
 ---
 
 # Status — AGF
@@ -31,7 +31,7 @@ On 2026-11-10 the future-state conversation was held. Jesse restated the purpose
 
 1. Run a cold field trial of https://agf.jessepike.dev against the four tests in `intent.md` with 3–5 working security or risk leaders when ready.
 2. Publish a second worked example from an enterprise or multi-team environment (and/or test mapping a real operational gate receipt onto `docs/schemas/gdr.yaml` v1.1).
-3. Update `.private/agf-strategic-intent.md` when ready to align private 12-month goals with the current role and post-recalibration site.
+3. Cut and tag `v0.3.0` when ready to snapshot the November 2026 practitioner's map and GDR v1.1 release.
 
 ## Known housekeeping
 

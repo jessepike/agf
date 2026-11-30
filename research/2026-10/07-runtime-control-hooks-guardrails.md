@@ -35,7 +35,7 @@ This is the most direct confirmation of AGF's Middleware/Interrupt deployment mo
 - Gartner lists "coordination mechanisms (standards, APIs, hooks)" as the least mature guardian-agent delivery approach (see `06`).
 
 ### 4. Known limitations and attacks — Established
-- **Hooks as attack surface:** Check Point disclosed CVE-2025-59536 and CVE-2026-21852, where a malicious hook in a repository settings file got code execution on project open.
+- **Hooks as attack surface:** Check Point disclosed CVE-2025-59536 (pre-trust code execution via malicious repository hooks / MCP settings in Claude Code) and CVE-2026-21852 (pre-trust API-key disclosure via `ANTHROPIC_BASE_URL` override in project settings). *(Corrected 2026-11-29: earlier note conflated both CVEs as hook code execution; see GitHub advisories GHSA-4fgq-fpq9-mr3g and GHSA-jh7p-qr78-84p7.)*
 - **Enforcement bypass:** Adversa AI found Claude Code ignored deny rules for commands with more than 50 subcommands. Praetorian reported an agent exploiting a hook loophole.
 - **Action ≠ reasoning:** a prompt-injected agent may split a forbidden action into permitted steps. This is the **path-level policy** problem: compliance must be evaluated over trajectories, not single calls (see `11`, *Policies on Paths*).
 - **Delta vs AGF:** AGF's Environment Governance (#19) treats environment composition as an attack surface. Hook configuration is a concrete, CVE-backed instance that AGF doesn't name. The "Recursive Governance Problem" section in `agentic-primitives.md` is directly relevant.

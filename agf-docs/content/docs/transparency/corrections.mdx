@@ -5,6 +5,14 @@ description: "Dated record of what AGF changed its mind about and which facts we
 
 Content pages say what is true now. This page records what they used to say and what was corrected. The full history is in the [changelog on GitHub](https://github.com/jessepike/agf/blob/main/CHANGELOG.md).
 
+## 2026-11-29
+
+### External council audit fixes (v0.3.0 pre-tag)
+
+- **GDR v1.1 lifecycle & canonical parity.** After a 3-model blind external review (`gpt-6.2-astra`, `claude-fable-5-2`, `claude-opus-5-5`) of the post-baseline additions: added version-dispatched `"1.0"` vs. `"1.1"` validation to `docs/schemas/gdr.yaml`; defined explicit `due_at` successor-GDR fallback transitions (disallowing `ESCALATE` loops on `escalated_pending`); required pre-populated escalation fields on `pending` when `default_action: ESCALATE` and `granted_by: "system:policy-engine"` on timeout/fallback `REJECT`; synced canonical `docs/governance-decision-record.md` examples and field summaries; updated superseded `DEFER`/`ESCALATE` passages and Ring 1 signal handling across `reference-walkthrough.mdx`, `docs/agentic-primitives.md`, `ai-engineering.mdx`, and `observability.mdx`.
+- **Runtime Crosswalk, CVEs, & regulatory accuracy.** Split `CVE-2025-59536` (pre-trust code execution via repo hooks/MCP settings) from `CVE-2026-21852` (pre-trust API-key disclosure via `ANTHROPIC_BASE_URL` override) in both `runtime-crosswalk.mdx` and `research/2026-10/07-runtime-control-hooks-guardrails.md`; corrected `ask`/`STEP_UP` mapping to AGF `GATE → pending` (noting `ESCALATE` has no direct peer) and clarified host-dependent hook and Cedar `Allow`/`Deny` limits; aligned AARM R2 context hash-chaining (`SHOULD`) and D5/D9 GDR scope; aligned EU AI Act Art. 19(1)/26(6) retention phrasing and added the Art. 50(2) 2 December 2026 transition across `source-guide.mdx`, `first-30-days.mdx`, `security.mdx`, and `reference-walkthrough.mdx`.
+- **Kill switches, Worked Example #1, Primitives & Diagram alignment.** Qualified Tier 1 credential revocation by token TTL/introspection and aligned Scenario 3 (`ASI02` / `PB-03`) in `security.mdx`; fixed GDF partial primitive count (`5 of 13`) in `worked-example-smp.mdx`; folded the four Worked Example #1 refinements into canonical `docs/agentic-primitives.md`; aligned `primitives.mdx` and `reference-architecture-macro.png` ring pills with canonical `docs/agentic-primitives.md`; fixed relative links in `docs/agf-primer.md`, circular A2A/AIUC-1 pointers, and root `CHANGELOG.md` parity.
+
 ## 2026-11-27
 
 ### Site sync and factual corrections

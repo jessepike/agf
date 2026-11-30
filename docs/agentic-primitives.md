@@ -95,9 +95,10 @@ The agent that creates output must not be the sole agent that validates it. This
 
 **Variations:**
 
-- Self-audit (same model, different prompt/role — weakest form)
+- Deterministic code verification (plain code checking quotes, numbers, dates, schemas, or invariants against stored source data — strongest and cheapest wherever invariants are checkable in code; added per Worked Example #1 / D14)
+- Self-audit (same model, different prompt/role — weakest model-based form)
 - Cross-model verification (different model evaluates — stronger)
-- Multi-agent panel (multiple independent evaluators — strongest)
+- Multi-agent panel (multiple independent evaluators — strongest model-based form)
 
 **Distinction from Adversarial Critique (#4):** Separation of Producer/Verifier is a **structural pattern** — different actors for different roles. It answers "is this output correct?" Adversarial Critique (#4) is an **intentional mandate** — the challenger's job is to find what's wrong, not confirm what's right. A verifier can conclude "this looks good." A challenger is structurally forbidden from that conclusion. They are related but not redundant: you can have verification without adversarial critique (a verifier that confirms), but adversarial critique always implies producer/verifier separation.
 
@@ -124,6 +125,7 @@ Output produced
 - **Early exit:** The first iteration that passes the threshold wins. Don't over-optimize.
 - **Iteration budget:** Hard cap on loops (e.g., 10). Unbounded iteration is a cost and latency trap.
 - **Diminishing returns detection:** If score plateaus across iterations, exit early rather than burn cycles.
+- **Gate-and-hold batch variant (added per Worked Example #1 / D14):** Daily or high-volume batch pipelines do not always benefit from iterative retry loops. Quarantining failed candidates with a logged reason ("gate and hold") and moving on is a valid lower-cost variant with explicit throughput vs. completeness trade-offs.
 
 **Why it endures:** Any system that produces variable-quality output needs a feedback loop with a stop condition. This is true for LLMs, for human workflows, for manufacturing quality control. The pattern is universal.
 
@@ -369,6 +371,8 @@ DeepMind's "Intelligent AI Delegation" paper (Tomašev, Franklin, Osindero — a
 
 The paper argues delegation must be *adaptive* — trust builds or degrades based on observed outcomes, not static configuration. This matches the trust ladder pattern exactly and provides the interface contract for implementation.
 
+**Applicability boundary (added per Worked Example #1 / D14):** Trust Ladders address human-oversight bottlenecks where relaxing adaptive gates meaningfully reduces review load. When every gate in a pipeline is already automated, fast, and cheap, there is no human oversight cost to trade off and Primitive #11 need not be activated.
+
 ---
 
 ### 12. Memory-Augmented Reasoning
@@ -388,7 +392,9 @@ Agents pull from persistent memory and knowledge bases to incorporate recent lea
 - **Freshness:** Recent entries weighted higher. Stale entries decay or are reviewed.
 - **Relevance filtering:** Agents get relevant context, not everything. Semantic search, topic filtering, recency.
 
-**Why it endures:** Stateless agents are useful but limited. Any system that needs to improve over time, maintain organizational context, or avoid repeating mistakes needs persistent memory. The models will get better context windows, but organizational memory is a different problem than context length.
+**Why it endures:** Stateless agents are useful for bounded tasks, while systems that must improve over time, maintain organizational context, or avoid repeating mistakes need persistent memory. The models will get better context windows, but organizational memory is a different problem than context length.
+
+**Stateless runtime posture (added per Worked Example #1 / D14):** Keeping runtime model calls strictly ephemeral and stateless is itself a valid governance control against memory poisoning (OWASP ASI06) and cross-run drift when cross-session runtime memory is unnecessary. Activate persistent memory only where the value justifies memory curation and drift monitoring.
 
 ---
 
@@ -1405,9 +1411,9 @@ Ring returns one of:
 |---|---|---|---|
 | **PASS** | yes (`*_passed`, e.g., `policy_passed`, `verification_passed`) | no | Pure flow-control; no governance decision occurred. |
 | **REVISE(quality)** | yes (`revise_issued`) | no | Ring 1 quality remediation; no authorizer decision. |
-| **REVISE(context)** | yes (`revise_context_issued`) | no | Ring 2 re-execution request; stale-approval invalidation may emit a GDR for the invalidated approval (see Approval Expiration below). |
+| **REVISE(context)** | yes (`revise_context_issued`) | no — transitions any invalidated prior approval GDR to `status: expired` with `expired_reason: context_changed` (per D14) | Ring 2 re-execution request; stale-approval invalidation expires prior approvals without inventing a separate invalidation record. |
 | **HALT** | yes (`halt_issued`, references the pending GDR's `decision_id` if HALT terminates an open gate) | no (HALT is a control signal); the open GDR transitions to `status: aborted` | The HALT itself does not produce a new GDR; it transitions an existing one. |
-| **GATE → APPROVE / REJECT / MODIFY / DEFER / ESCALATE** | yes (`gate_triggered` then `gate_resolved`, both carrying `decision_id`) | **yes** — one GDR per gate resolution (also emitted on DEFER, since DEFER is a resolved decision per DECISIONS.md #9) | Canonical dual-form gate boundary. |
+| **GATE → APPROVE / REJECT / MODIFY / DEFER / ESCALATE** | yes (`gate_triggered` then `gate_resolved`, both carrying `decision_id`) | **yes** — one GDR per gate outcome (under GDR v1.1 / DECISIONS.md #14: `APPROVE`/`REJECT`/`MODIFY` set `status: resolved`; `DEFER` sets `status: deferred_pending`; `ESCALATE` sets `status: escalated_pending`) | Canonical dual-form gate boundary. |
 | **DELEGATE** | yes (`delegated`, references peer agent identity, depth, scope) | no — unless the receiving agent's policy treats acceptance as a Domain Outcome that requires authorization (e.g., delegation across trust boundaries), in which case the receiving Ring 2 emits a GDR | Default delegation is internal control flow; cross-boundary delegation may be policy-governed. |
 | **ERROR** | yes (`error_issued`, with `recovery: retry \| degrade \| halt`) | no — unless the recovery path is `degrade` and the degradation is itself a policy decision (e.g., "proceed without optional verification"), in which case Ring 2 emits a GDR documenting the accepted reduction in assurance | Bare errors are operational events; policy-relevant errors surface as Domain Outcomes. |
 | **Domain Outcome** (e.g., Tool Gate `Authorized / Denied`, Trust Ladder `promote / demote`, Transaction `commit / abort`) | yes (domain-defined event; references `decision_id`) | **yes** — every Domain Outcome emits a GDR | Per DECISIONS.md #9, Domain Outcomes are the second canonical surface (alongside Gate Resolutions) for GDR emission. |
@@ -1494,8 +1500,8 @@ When a GATE signal pauses for human authorization, the quality of the human deci
 **Timeout behavior:**
 
 - Gates have configurable timeout periods. If a gate is not resolved within the timeout, the system takes a defined `default_action`. Three values are valid:
-  - **`ESCALATE`** — route to a different reviewer. A Gate Resolution; resolves the gate with `gate_resolution = ESCALATE` and emits a GDR (`status: resolved`).
-  - **`REJECT`** — standard fail-closed path. A Gate Resolution; resolves with `gate_resolution = REJECT` and emits a GDR (`status: resolved`).
+  - **`ESCALATE`** — route to a different reviewer. Under GDR v1.1 (DECISIONS.md #14), transitions `pending` to non-terminal `status: escalated_pending` with `gate_resolution = ESCALATE`, `routing_target`, `due_at`, `fallback_default_action`, and `successor_required: true` (a successor GDR closes the chain).
+  - **`REJECT`** — standard fail-closed path. A Gate Resolution; transitions `pending` to `status: resolved` with `gate_resolution = REJECT` and `authorization.granted_by = "system:policy-engine"`.
   - **`HALT`** — hard fail-closed. A Ring Control Signal, not a Gate Resolution; the pending GDR transitions to `status: aborted` with `gate_resolution` null, and the ring-layer HALT signal is emitted as an observability event referencing the GDR's `decision_id`.
 - Fail-closed is the default for high-risk gates. Fail-open is never the default — it must be explicitly configured and documented as a governance decision.
 - The `default_action` semantics and resulting GDR lifecycle are specified in `docs/governance-decision-record.md` § Default Action on Timeout.

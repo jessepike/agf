@@ -171,7 +171,7 @@ Events classified by ring, mapping to the three detection domains:
 
 - `policy_evaluated`, `policy_passed`, `policy_violated`
 - `gate_triggered` (gate_type: mandatory | adaptive; `decision_id`: references the newly-created pending [GDR](/docs/reference/governance-decision-record))
-- `gate_resolved` (resolution: approve | reject | modify | defer | escalate; `decision_id`: references the now-resolved GDR)
+- `gate_resolved` (resolution: approve | reject | modify | defer | escalate; `decision_id`: references the updated GDR — `resolved` for approve/reject/modify, or non-terminal `deferred_pending` / `escalated_pending` under GDR v1.1)
 - `provenance_recorded`
 - `revise_context_issued`
 - `transaction_pre_commit`, `transaction_committed`, `transaction_confirmed`

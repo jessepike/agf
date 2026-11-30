@@ -22,14 +22,15 @@ Before Week 1, confirm four basics. None require buying new tooling:
 
 Unclear ownership stalls more agent programs than missing technology. Adapt this starter split on Day 1: <Confidence level="informed" />
 
-| 30-Day Deliverable | Security / CISO | Platform / IT | AI / App Engineering | GRC / Legal | Business Owner |
+| 30-Day Deliverable | Security / CISO | Platform / IT | AI / App Engineering | GRC / Legal | Business Owner / Exec Sponsor |
 |---|---|---|---|---|---|
 | **Agent Inventory & shadow discovery** | **A / R** | **C** | **R** | **I** | **C** |
 | **Scope boundaries & technical enforcement** | **A** | **R** | **R** | **C** | **C** |
 | **Per-agent identity & principal chains** | **C** | **A / R** | **R** | **I** | **I** |
 | **Write-protected provenance & log sink** | **C** | **A / R** | **R** | **C** | **I** |
 | **Regulatory applicability & risk tiering** | **C** | **I** | **I** | **A / R** | **C** |
-| **Kill-switch authority & Day-30 sign-off** | **R** | **R** | **C** | **C** | **A** |
+| **Emergency kill-switch authority** | **A / R** | **R** | **C** | **C** | **I** |
+| **Day-30 executive sign-off** | **R** | **C** | **C** | **C** | **A** |
 
 *(**R** = Responsible · **A** = Accountable · **C** = Consulted · **I** = Informed. If you are governing vendor-hosted SaaS agents or uncovering shadow tools first, pair Week 1 with [Bought Agents & Shadow Discovery](/docs/overview/bought-vs-built-and-shadow-agents).)*
 
@@ -91,9 +92,9 @@ Unclear ownership stalls more agent programs than missing technology. Adapt this
 
 This section is practical scoping orientation, not legal advice. Involve legal and GRC in Week 1 to confirm what applies to your footprint.
 
-- **EU AI Act:** Check risk classification and timelines in the [Source Guide](/docs/reference/source-guide) (prohibitions and general-purpose duties are already active; Article 50 transparency applied from August 2026; high-risk timelines extend into December 2027 / August 2028 after Regulation (EU) 2026/1744). High-risk deployers and providers face six-month minimum log retention (Articles 19 and 26(6)). <Confidence level="established" />
-- **Government baseline (Five Eyes & Singapore IMDA):** The joint Five Eyes guide (*Careful Adoption of Agentic AI Services*, May 2026) and Singapore IMDA v1.5 (May–June 2026) align closely with this 30-day floor: per-agent identity, named human owners, reversible actions, and enforced controls over prompt rules. <Confidence level="established" />
-- **US Federal standards (NIST):** NIST SP 800-53 agent overlays (renamed COSIS in October 2026) have no published draft yet (widely expected 2027+). Extend existing NIST SP 800-53 and NIST AI RMF controls rather than waiting. <Confidence level="established" />
+- **EU AI Act:** Check risk classification and timelines in the [Source Guide](/docs/reference/source-guide) (prohibitions and general-purpose duties are already active; Article 50 transparency applied from 2 August 2026, with qualifying synthetic-content systems placed on the market before 2 August 2026 given until 2 December 2026 under Regulation (EU) 2026/1744; high-risk timelines extend into December 2027 / August 2028). For covered high-risk systems, Articles 19(1) (providers) and 26(6) (deployers) require keeping automatically generated logs under the party's control for a period appropriate to the intended purpose, ordinarily at least six months, subject to applicable Union or national law. <Confidence level="established" />
+- **Government baseline (Five Eyes & Singapore IMDA):** The joint Five Eyes guide (*Careful Adoption of Agentic AI Services*, May 2026) and Singapore IMDA v1.5 (May–June 2026) both recommend per-agent identity, named human owners, and technical controls over prompt-only rules <Confidence level="established" /> — which aligns closely with this 30-day floor <Confidence level="informed" />.
+- **US Federal standards (NIST):** NIST SP 800-53 agent overlays (renamed COSIS on 20 October 2026) list single-agent and multi-agent overlays as proposed use cases with no published draft or publication date <Confidence level="established" />. Extend existing NIST SP 800-53 and NIST AI RMF controls rather than waiting <Confidence level="informed" />.
 - **US Banking — watch the SR 26-2 carve-out:** Federal Reserve **SR 26-2** (with OCC Bulletin 2026-13 and FDIC FIL-15-2026, effective April 17, 2026) replaced SR 11-7 and **explicitly excluded generative and agentic AI** from its scope, leaving governance to each bank's own risk-management practices pending future guidance. Do not assume existing model-risk-management (MRM) tiering automatically covers agents. <Confidence level="informed" />
 - **US sector and state rules:** Existing sector mandates — including **HIPAA** (health data access/minimum necessary), **SEC/FINRA** (books, records, supervision of automated communications and advice), **NYDFS 23 NYCRR 500** (privileged access, audit trails, incident notification), and state AI/privacy laws — still apply to actions taken by agents even where no agent-specific statute exists yet. <Confidence level="informed" />
 

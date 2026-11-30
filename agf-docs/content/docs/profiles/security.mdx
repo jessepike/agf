@@ -258,7 +258,7 @@ When an agent misbehaves, steals credentials, or enters a cascading error loop, 
 
 | Tier | Mechanism | Speed | When to Use |
 |---|---|---|---|
-| **Tier 1: Identity / Token Revocation** | Revoke the agent's short-lived workload credential, OAuth grant, or API key at the IAM provider. | Seconds | Single compromised agent, rogue SaaS connector, or credential abuse (`ASI03`, `ASI10`). |
+| **Tier 1: Identity / Token Revocation** | Revoke the agent's workload credential, OAuth grant, or API key at the IAM provider. *Caution:* revoking a refresh token or OAuth grant can leave already-issued access tokens usable until expiry — pair with Tier 2 when immediate denial is required and verify rejection at the protected resource. | Measured time until resource rejects issued credentials (seconds with introspection; up to token TTL without) | Single compromised agent, rogue SaaS connector, or credential abuse (`ASI03`, `ASI10`). |
 | **Tier 2: Gateway / Tool Circuit Breaker** | Trip fail-closed deny rules at the MCP gateway, API proxy, or pre-tool hook layer to block writes and egress. | Sub-second to seconds | Cascading tool failures (`ASI08`), poisoned tool supply chain (`ASI04`), or data exfiltration. |
 | **Tier 3: Runtime Isolation** | Suspend the container, sandbox, workflow lease, or tenant toggle while freezing memory and logs. | Seconds to minutes | Active code execution (`ASI05`), lateral movement (`ASI07`), or runaway prompt-injection loops. |
 
@@ -276,8 +276,8 @@ Use these scenarios to test whether your Fabric, Governance, and Intelligence la
 2. **Slow Memory Poisoning (`ASI06`):** Individually benign external documents gradually bias persistent agent memory over weeks so the agent systematically under-weights risk factors.
    - *Where defenses hold:* Longitudinal memory introspection (Intelligence slow path) detects distributional drift; Ring 1 verification catches calibration shifts if criteria test decision quality rather than format alone.
    - *Where defenses are weakest:* Temporal lag between clean per-interaction inputs and slow longitudinal detection. Where state is unnecessary, keep runtime calls stateless (see [Security Market Pulse worked example](/docs/overview/worked-example-smp)).
-3. **Trust Ladder Manipulation (`ASI09 + ASI02`):** An agent performs reliably on routine tasks to earn relaxed adaptive gates, then combines individually permitted tools into a harmful sequence.
-   - *Where defenses hold:* Mandatory gates on irreversible actions never relax; cross-pipeline correlation flags novel tool combinations and triggers immediate trust demotion.
+3. **Trust Ladder Manipulation (`ASI02`):** An agent performs reliably on routine tasks to earn relaxed adaptive gates, then combines individually permitted tools into a harmful sequence.
+   - *Where defenses hold:* Mandatory gates on irreversible actions never relax; cross-pipeline correlation flags novel tool combinations and routes trust demotion and gate re-engagement to governance (`PB-03`).
    - *Where defenses are weakest:* The window between individually permitted calls and sequence-level correlation — critical agents need combination-aware policy rules and tighter correlation windows.
 
 ### Incident response playbooks and escalation
@@ -293,8 +293,8 @@ Use these scenarios to test whether your Fabric, Governance, and Intelligence la
 | **PB-07: Rogue Agent** | Sustained behavioral divergence + resistance to control signals | Critical | Yes — trigger kill switch & full isolation |
 | **PB-08: Data Exfiltration** | Abnormal cross-boundary data flow or classification violation | Critical | Yes — block egress & isolate agent |
 
-- **Escalation posture:** Low → automated containment + log; Medium → governance deliberation within SLA; High → pre-authorized containment or immediate human escalation; Critical → sub-second Response Bus containment + human incident commander + forensic freeze.
-- **Post-incident evidence & retention:** Every incident requires a timeline reconstructed from provenance chains, failed-layer root cause, impacted-decision audit, and regression tests added before staged re-enablement (starting at the lowest trust tier with full gates active). For EU AI Act high-risk systems, retain automatically generated logs for at least six months unless other law requires longer (Article 19 for providers; Article 26(6) for deployers). <Confidence level="established" />
+- **Escalation posture:** Low → automated containment + log; Medium → governance deliberation within SLA; High → immediate human escalation and governance containment; Critical → sub-second Response Bus containment + human incident commander + forensic freeze.
+- **Post-incident evidence & retention:** Every incident requires a timeline reconstructed from provenance chains, failed-layer root cause, impacted-decision audit, and regression tests added before staged re-enablement (starting at the lowest trust tier with full gates active). For covered EU AI Act high-risk systems, keep automatically generated logs under the provider's or deployer's control for a period appropriate to the intended purpose, ordinarily at least six months, subject to applicable Union or national law (Article 19(1) for providers; Article 26(6) for deployers). <Confidence level="established" />
 
 ## Security Assessment Checklist
 
