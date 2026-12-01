@@ -10,6 +10,12 @@ This changelog documents **canonical AGF framework evolution**. Site-level infra
 
 ## [Unreleased]
 
+_(No unreleased changes yet.)_
+
+---
+
+## [0.3.0] — 2026-11-30
+
 ### Added
 
 - **Worked Example #1, Runtime Control Crosswalk, & CISO Day-1 guides (2026-11-27, audited 2026-11-29)** — published `worked-example-smp.mdx` (Security Market Pulse patterns-only scorecard with honest limits, six surfaced gaps, and seven observations back to AGF), `runtime-crosswalk.mdx` (mapping AGF Gate Resolutions and GDRs onto OWASP ACS v0.1.0, CSA AARM v1.0, and coding-agent hooks with operational cracks and late-2026 vocabulary), `bought-vs-built-and-shadow-agents.mdx` (shadow discovery signals, Bought/Shadow/Built matrix, five vendor questions), RACI + US sector/SR 26-2 orientation in `first-30-days.mdx`, and `Incident Response and Kill Switches` on `profiles/security.mdx`.
@@ -101,6 +107,7 @@ Initial public release of the Agentic Governance Framework.
 
 ---
 
-[Unreleased]: https://github.com/jessepike/AGF/compare/v0.2.0...HEAD
-[0.2.0]: https://github.com/jessepike/AGF/compare/v0.1.0...v0.2.0
-[0.1.0]: https://github.com/jessepike/AGF/releases/tag/v0.1.0
+[Unreleased]: https://github.com/jessepike/agf/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/jessepike/agf/compare/v0.2.0...v0.3.0
+[0.2.0]: https://github.com/jessepike/agf/compare/v0.1.0...v0.2.0
+[0.1.0]: https://github.com/jessepike/agf/releases/tag/v0.1.0

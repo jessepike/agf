@@ -3,7 +3,7 @@
 **A Practitioner's Map for Governing AI Agents — with Architectural Proposals for the Gaps**
 
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
-[![Version: v0.2.0](https://img.shields.io/badge/Version-v0.2.0-teal.svg)](CHANGELOG.md)
+[![Version: v0.3.0](https://img.shields.io/badge/Version-v0.3.0-teal.svg)](CHANGELOG.md)
 
 AGF is a vendor- and consortium-neutral map across the leading agentic governance sources — NIST, OWASP, CSA, ISO, EU AI Act, Singapore IMDA, OpenTelemetry, IETF, and MCP — written for security and risk leaders who are early in building an agent governance program. Where existing sources leave gaps, AGF offers clearly labeled architectural proposals.
 
@@ -74,7 +74,7 @@ We welcome challenges, evidence, proposals, and corrections. See [CONTRIBUTING.m
 
 ## Status
 
-**Version:** v0.2.0 (see [CHANGELOG.md](CHANGELOG.md), [DECISIONS.md](DECISIONS.md), and [status.md](status.md)).
+**Version:** v0.3.0 (see [CHANGELOG.md](CHANGELOG.md), [DECISIONS.md](DECISIONS.md), and [status.md](status.md)).
 
 ## License
 
