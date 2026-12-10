@@ -143,7 +143,7 @@ Expected: Socratic engagement — agent reads the doc, pushes back or confirms, 
 | `bin/lint-mdx.sh` fails with "command not found" | Dev deps not yet installed | It auto-installs on first run; re-run after |
 | `bin/check-links.mjs` flags link as broken but it resolves in browser | Dynamic route vs static | Open a backlog item; tighten resolver in the script |
 | `claude-agf-architect` not found | Shell hasn't re-sourced `.zshrc` | Open a fresh terminal or `source ~/.zshrc` |
-| Slash commands not available in session | Plugin manifest missing or path wrong | Check `~/code/_shared/pike-agents/plugins/agf-architect/.claude-plugin/plugin.json` exists |
+| Slash commands not available in session | Plugin manifest missing or path wrong | Check the external `agf-architect` `.claude-plugin/plugin.json` exists |
 | Drift report empty | Canonical → MDX mapping heuristic missed a pair | Edit the mapping table in `bin/drift-report.mjs` |
 
 ---
@@ -157,7 +157,7 @@ For future orientation, the release of this infrastructure itself is recorded in
 - `status.md` — dated project-state snapshot
 - `lessons.md` — hot-buffer of session insights
 - `CHANGELOG.md` — framework release log (v0.2.0 entry)
-- `~/code/_shared/pike-agents/CHANGELOG.md` — agent/skill build log (2026-04-22–23 entry)
+- External agent/skill build log (2026-04-22–23 entry)
 - Git log: commit `c39f412` (scripts + governance scaffolding) + Forge commits for agent/skill
 - Capabilities registry entries for `agf-architect` and `agf-release`
 
