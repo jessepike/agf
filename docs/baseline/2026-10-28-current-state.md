@@ -36,7 +36,7 @@ Its core constructs:
 
 ## How it is published
 
-The repo at `~/code/clients/risk/AGF` pushes to `github.com/jessepike/agf`, which is public. Vercel project `agf` builds `agf-docs/` on every push to `main` and serves it at https://agf.jessepike.dev. The full map, including related folders outside this repo, is in `docs/operations/estate-map.md`.
+This repository pushes to `github.com/jessepike/agf`, which is public. Vercel project `agf` builds `agf-docs/` on every push to `main` and serves it at https://agf.jessepike.dev. The publishing map is in `docs/operations/estate-map.md`.
 
 The production deployment on this date was built from commit `972eee0` (2026-05-02), which was then the head of `main` on GitHub.
 

@@ -27,24 +27,22 @@ Location: `bin/` and `.githooks/` in this repo.
 One-time setup:
 
 ```sh
-git -C /Users/jessepike/code/clients/risk/AGF config core.hooksPath .githooks
+git config core.hooksPath .githooks
 ```
 
 Bypass with `git push --no-verify` only in emergencies — document the bypass in the commit body.
 
 ### 2. `agf-release` skill (dev system)
 
-Location: `~/code/tools/ai-dev/skills/agf-release/SKILL.md` (outside this repo).
+Location: maintainer's external agent tooling workspace (outside this repo).
 
 Orchestrates the 5-stage pipeline codified in `docs/release-playbook.md` (Preflight → Sync+Lint → Build → Tag+Publish → Smoke). Spawns `agf-architect` as the Stage 2 architect reviewer. Invokes the `bin/` scripts above — does not reimplement their logic.
 
 Invoke: `/agf-release` (full pipeline), `/agf-release --stage N` (single stage), `/agf-release --dry-run` (runs through Stage 4 without deploying).
 
-Registered in `~/code/_shared/capabilities-registry/capabilities/skills/agf-release/`.
-
 ### 3. `agf-architect` agent (dev system)
 
-Location: `~/code/_shared/pike-agents/plugins/agf-architect/` (outside this repo).
+Location: maintainer's external agent plugin workspace (outside this repo).
 
 Dedicated AGF domain expert. Two modes:
 
@@ -66,8 +64,6 @@ Slash commands (available inside a `claude-agf-architect` session):
 | `/agf-surveil` | Upstream framework surveillance (via WebSearch) |
 | `/agf-release` | Runs the release pipeline |
 
-Registered in `~/code/_shared/capabilities-registry/capabilities/agents/agf-architect/`.
-
 ---
 
 ## Verify your setup (sanity tests)
@@ -77,7 +73,6 @@ Run these once after install, and whenever something feels off.
 ### Test 1 — Pre-push hook is wired
 
 ```sh
-cd /Users/jessepike/code/clients/risk/AGF
 git config core.hooksPath
 # expected: .githooks
 ```
@@ -85,7 +80,6 @@ git config core.hooksPath
 ### Test 2 — Preflight script runs clean
 
 ```sh
-cd /Users/jessepike/code/clients/risk/AGF
 bin/preflight.sh
 # expected: exit 0 on clean tree; clear error messages otherwise
 ```

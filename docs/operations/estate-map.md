@@ -7,13 +7,13 @@ This page shows how the AGF source, GitHub, Vercel, the public site, and the loc
 ## The publishing chain
 
 ```
-~/code/clients/risk/AGF  (this repo, local working copy)
+<repo-root>  (local working copy)
         │  git push
         ▼
 github.com/jessepike/agf  (PUBLIC, default branch main)
         │  Vercel Git integration, every push to main
         ▼
-Vercel project "agf"  (team: pikeholdings, framework: Next.js, Node 24)
+Vercel project "agf"  (framework: Next.js, Node 24)
         │  builds agf-docs/ (Next.js + Fumadocs)
         ▼
 https://agf.jessepike.dev  (production custom domain)
@@ -52,17 +52,8 @@ https://agf.jessepike.dev  (production custom domain)
 | `bin/`, `.githooks/`, `.github/` | yes | Release and check tooling |
 | `docs/inbox/` | no (gitignored) | External PDFs and upstream repo clones used as research input (about 110 MB) |
 | `data/` | no (gitignored) | Local knowledge-base and memory caches |
-| `.private/` | no (gitignored) | Private drafts, strategy, internal reviews, imported commercial material, raw research media. **Lives only on this Mac.** |
+| `.private/` | no (gitignored) | Private drafts and raw research notes kept outside the public repository. |
 
 ## Related material outside this repo
 
-| Location | What it is | Status |
-|---|---|---|
-| `github.com/jessepike/agf-applied` (private), local `~/code/clients/risk/agf-applied` | A catalog that classifies real systems against AGF layers | Dormant since 2026-05-22 |
-| `~/code/_shared/pike-agents/plugins/agf-architect` | The `agf-architect` agent definition and commands | Active, owned by Forge |
-| `~/code/_shared/agent-exec/agf-architect/inbox` | Handoffs addressed to agf-architect | Holds 4 unprocessed items from July–August 2026 |
-| `~/code/_shared/context-registry/agf` | Short context bundle (state, goals, stance, glossary) for other agents | Last reviewed 2026-05-03, stale |
-| `~/code/sandbox/agf-harness-test-research` | April 2026 harness and terminology research sandbox | Dormant |
-| `~/code/clients/pike/jessepike.dev` | Jesse's personal site, which links to AGF as a flagship | Separate repo and deployment |
-
-Commercial and client material that relates to AGF is indexed privately in `.private/estate-index.md`. It is not described here because this repository is public.
+Private operational workspaces, internal agent tooling, and commercial or client notes are maintained outside this public repository. The personal site at `jessepike.dev` links to AGF as a public project in a separate repository and deployment.
