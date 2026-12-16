@@ -1,8 +1,8 @@
 # AGF Release Playbook
 
 **Audience:** Jesse Pike (current sole maintainer). Complements the `agf-release` skill.  
-**Last updated:** 2026-04-22  
-**Version:** Applies to v0.2.0+
+**Last updated:** 2026-12-16  
+**Version:** Applies to v0.3.0+ (updated for Decision #13 split canonical ownership)
 
 ---
 

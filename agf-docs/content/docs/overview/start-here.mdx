@@ -32,7 +32,7 @@ No single source covers agent governance. Use this table to find the right one.
 | What can go wrong with agents? | [OWASP Top 10 for Agentic Applications](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/), [MITRE ATLAS](https://atlas.mitre.org/) |
 | What can go wrong where agents connect to tools? | [OWASP MCP Top 10](https://owasp.org/projects/mcp-top-10) |
 | How do I threat-model my own agent system? | [CSA MAESTRO](https://cloudsecurityalliance.org/artifacts/maestro-v2) |
-| Which controls do I need, and how do I show them to an auditor? | [CSA AI Controls Matrix](https://cloudsecurityalliance.org/artifacts/ai-controls-matrix-v1-1), [NIST SP 800-53](https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final) |
+| Which controls do I need, and how do I show them to an auditor? | [CSA AI Controls Matrix](https://cloudsecurityalliance.org/artifacts/ai-controls-matrix-v1-1), [Secure Controls Framework (SCF)](https://securecontrolsframework.com/), [NIST SP 800-53](https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final) |
 | How do I run this as a management program? | [NIST AI RMF](https://www.nist.gov/itl/ai-risk-management-framework), [ISO/IEC 42001](https://www.iso.org/standard/42001) |
 | What does the law require? | [EU AI Act](https://artificialintelligenceact.eu/implementation-timeline/) |
 | Is there government guidance written for agents? | [Five Eyes guide](https://content.govdelivery.com/accounts/USDHSCISA/bulletins/41544ff), [Singapore framework](https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf) |
@@ -42,10 +42,10 @@ No single source covers agent governance. Use this table to find the right one.
 | How do I see what agents did? | [OpenTelemetry GenAI conventions](https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/README.md) |
 | How do agents connect to tools? | [Model Context Protocol](https://modelcontextprotocol.io/specification/2026-07-28/changelog) |
 
-The [Source Guide](/docs/reference/source-guide) says what you get from each source, what it leaves out, and its current version. Last checked 2026-11-10.
+The [Source Guide](/docs/reference/source-guide) says what you get from each source, what it leaves out, its current version, and which AGF constructs are ceded to institutional standards vs. kept as active gap-fills. Last full check 2026-11-10; SCF, MITRE ATLAS, SCITT, and SSF/CAEP checked 2026-12-16.
 
 Practical next reads:
 
 - **Managing SaaS or shadow agents?** Start with [Bought Agents & Shadow Discovery](/docs/overview/bought-vs-built-and-shadow-agents).
 - **Wiring runtime policies across hooks and gateways?** Read the [Runtime Control Crosswalk](/docs/reference/runtime-crosswalk) (`AGF ↔ OWASP ACS ↔ CSA AARM ↔ Agent Hooks`).
-- **Want to see AGF tested against a real running system — including where AGF missed?** Read the [Security Market Pulse worked example](/docs/overview/worked-example-smp).
+- **Want to see AGF tested against concrete systems — including where AGF missed?** Read [Worked Example #1: Security Market Pulse](/docs/overview/worked-example-smp) (batch pipeline) and [Worked Example #2: Enterprise Multi-Party Decision Gate](/docs/overview/worked-example-enterprise-gate) (validated `GDR v1.1` receipts for payment release and clinical contingency gates).

@@ -1,9 +1,11 @@
 # AGF: A Reference Architecture for Governed Agentic Systems
 
-**Version:** 0.1 Draft
-**Last updated:** 2026-03-18
-**Status:** Living document — entry point for the AGF reference architecture
+**Version:** Deep Reference Spec (aligned with Decisions #12–#15; live site front door is `agf-docs/content/docs/overview/start-here.mdx`)
+**Last updated:** 2026-12-16 (positioning & D12/D13/D15 orientation note; core architecture narrative preserved)
+**Status:** Deep reference document — see [Start Here](../agf-docs/content/docs/overview/start-here.mdx) and [Source Guide](../agf-docs/content/docs/reference/source-guide.mdx) for the living Practitioner's Map
 **Terminology:** [Shared Vocabulary](shared-vocabulary.md)
+
+> **Positioning note (Decisions #12, #13, #15):** AGF is a practitioner's map across institutional agentic governance sources with narrow gap-fill proposals — not a layer beneath other standards. Under Decision #15 (Graceful Relinquishment), AGF cedes covered slices (threats, control catalogs, telemetry, runtime sandboxes) to authoritative bodies and focuses its active proposals on the connective map, Rings producer–verifier separation, Dual-Form gates / `GDR v1.1`, and task-scoped Trust Ladders. Technical mentions of "operating substrate" below refer strictly to Primitive #19 (the agent's runtime environment), not AGF's market position.
 
 ---
 

@@ -1,0 +1,291 @@
+---
+title: "Worked Example #2: Enterprise Multi-Party Decision Gate"
+description: "An enterprise runtime gate tested against AGF's Dual-Form contract and GDR v1.1 schema — contrasting a mandatory R3 payment hold with a pre-signed clinical contingency override."
+---
+
+[Worked Example #1 (Security Market Pulse)](/docs/overview/worked-example-smp) tested AGF against a solo-built, low-autonomy batch pipeline operating on public data in Wrapper mode. This second worked example tests a harder enterprise surface: a **multi-party runtime decision gate** operating in **Middleware/Interrupt mode** on high-consequence, irreversible (`R3`) actions.
+
+It draws vendor-neutrally from an executable policy-gate pattern pairing a deterministic decision contract (`MDKA v4.2`, an AST-evaluated rule set tested across 61 case fixtures and 38 policy-mutation checks) with a bounded **5-Line Human Challenge Card** for human authorizers. We use it to test two concrete questions:
+
+1. Does AGF's **Dual-Form gate contract** and **`GDR v1.1` schema** (`docs/schemas/gdr.yaml`) hold up cleanly across multi-party enterprise escalations without leaking sensitive data?
+2. Where do AGF's current defaults — especially fail-closed `HALT` — break down when life-safety or urgent clinical continuity enters the picture?
+
+## Scope and honest limits
+
+<Confidence level="informed">
+
+Read this example with four explicit limits in mind:
+
+1. **Same author.** The companion enterprise security operating model and executable contract (`MDKA v4.2`) were authored by the same maintainer as AGF. Convergence in structure reflects shared architectural habits as much as independent validation.
+2. **Executable reference contract, not a multi-quarter production deployment.** The gate logic is machine-verified against 61 synthetic test fixtures and 38 deliberate rule/clause mutations (0 bypasses), not yet proven in a live multi-team production rollout. AGF's external adoption proof gap (F33) remains open.
+3. **Vendor-neutral reference scenarios.** Financial payment release (`OUT-001` / `P2_new_destination_payment`) and urgent clinical handoff (`U1_clinical_assumption`) are illustrative reference patterns. Real hospital or financial deployments require local legal, clinical safety (e.g., hazard log and named clinical safety officer), and payment-rail sign-off.
+4. **Standards-mapping boundaries.** Regulatory mappings below follow AGF's standards-fidelity discipline: GDRs provide supporting evidence, never standalone compliance, and paywalled ISO/IEC 42001 Annex A wording must be verified directly against the published standard before certification reliance.
+
+</Confidence>
+
+## Architecture posture in AGF terms
+
+- **Deployment mode:** **Middleware/Interrupt** — a deterministic policy gate intercepts irreversible side-effect proposals before external execution.
+- **Composition pattern:** **Governed Decision Flow** (Rings 0, 1, and 2 active) with a **hardening posture** (`#15` adversarial signature and temporal-order checks evaluated first; `#17` strict zero-raw-PII/PHI minimization in audit records).
+- **Dual-Form pairing (Decisions #5, #8, #9, #14):** Every fired gate emits two synchronized artifacts at the same moment:
+  - **Human form:** a fixed **5-Line Human Challenge Card** generated directly from deterministic contract state so the reviewer sees what is known, what is missing, and what action settles the hold — avoiding long LLM-generated summaries that invite rubber-stamping (`OWASP ASI09`).
+  - **Machine form:** a schema-validated **`GDR v1.1`** YAML/JSON record (`docs/schemas/gdr.yaml`) correlated to Primitive #10 observability events by pre-allocated `decision_id`.
+
+## Scenario A: First-time new-destination payment (`R3` mandatory hold)
+
+Under enterprise outcome record `OUT-001` (*Timely, Authorized Fulfillment & Settlement*), a settlement agent prepares a payment to a supplier who recently changed banks. Because this is the first disbursement to a new beneficiary destination (`P2_new_destination_payment`), policy classifies the action as **`R3` (irreversible)**.
+
+Two invariants govern this gate:
+
+- **No trust-ladder relaxation (#11 ↔ #8):** Regardless of dollar amount or agent track record, a first payment to a new destination is a **mandatory gate** that never relaxes.
+- **No generic pre-authorization bypass:** Even when the workflow carries a pre-authorization token (`PAY-PREAUTH-01`) and a verified prior-contact signal (`sem:bank:prior_contact_verified@v1`, confidence `0.99`), deterministic rule evaluation enforces `AWAIT_R3_DECISION` and escalates to an independent human release officer.
+
+### Human form: 5-Line Human Challenge Card
+
+```text
+CHALLENGE CARD · New-destination payment · Outcome OUT-001 · Tier R3
+1. CLAIM & TIER    : Destination verified? SupportedClaim, 99%. R3 requires human release.
+2. GOVERNING NORM  : Commercial settlement (P2_new_destination_payment). Owner: Treasury Release Officer. Due 12:15Z.
+3. OBSERVED vs GAP : Prior-contact callback logged 12:06Z. Preauth token PAY-PREAUTH-01 rejected as R3 bypass.
+4. BLOCKING CAUSE  : First payment to a changed beneficiary bank account is irreversible (R3) and cannot auto-release.
+5. ACTION/OVERRIDE : AWAIT_R3_DECISION. Independent release officer approves after verifying pre-existing contact record.
+```
+
+### Machine form (Step 1): Non-terminal `escalated_pending` GDR v1.1
+
+When the gate fires and routes the challenge card to the release officer, the runtime emits a non-terminal **`escalated_pending`** GDR (schema v1.1, Decision #14). Notice that `audit.resolved_at` is omitted, `successor_required` is `true`, and `fallback_default_action` is terminal (`REJECT`, never `ESCALATE`) so an unanswered hold fails closed at `due_at` (`12:15Z`) rather than sitting open or looping.
+
+```yaml
+# Validated against docs/schemas/gdr.yaml (JSON Schema Draft 2020-12, v1.1)
+metadata:
+  decision_id: "GDR-2026-1214-042"
+  timestamp: "2026-12-14T12:07:12Z"
+  gdr_schema_version: "1.1"
+  status: escalated_pending
+  supersedes: null
+
+decision:
+  gate_resolution: ESCALATE
+  domain_outcome: await_r3_decision
+  label: "Hold first payment to new supplier bank destination pending R3 human release verification"
+
+subject:
+  type: payment_destination_release
+  outcome_ref: "OUT-001"
+  duty_id: "P2_new_destination_payment"
+  reversibility_class: "R3"
+  agent_id: "settlement-orchestrator-v2"
+
+inputs:
+  data_classifications: [financial, supplier_banking]
+  case_uri: "secure-store://settlements/OUT-001/case-2026-1214-042"
+  payment_payload_hash: "sha256:6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+  semantic_binding: "sem:bank:prior_contact_verified@v1"
+  epistemic_grade: SupportedClaim
+  confidence_score: 0.99
+  callback_evidence_uri: "secure-store://evidence/bank-callback-2026-1214-042"
+  callback_evidence_hash: "sha256:d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35"
+  challenge_card_hash: "sha256:4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce"
+  rejected_bypass_token: "PAY-PREAUTH-01"
+
+rationale:
+  composite_risk_score: critical
+  triggering_policies:
+    - name: R02_duty_mission_and_reversibility_binding
+      matched: true
+      reason: "P2_new_destination_payment is immutably bound to R3; caller preauthorization token cannot downgrade tier"
+    - name: P2_new_destination_payment_mandatory_human_gate
+      matched: true
+      reason: "First payment to a new beneficiary destination always requires independent human release"
+  evaluator:
+    type: hybrid
+    automated_recommendation: await_r3_decision
+    pending_authorizer: "role:treasury-release-officer"
+
+conditions:
+  - "Hold funds until an independent release officer verifies the beneficiary bank details against a pre-existing supplier contact record"
+  - "Do not allow generic preauthorization tokens to bypass R3 payment holds"
+
+authorization:
+  granted_by: null
+  valid_from: null
+  valid_until: null
+  routing_target: "role:treasury-release-officer"
+  due_at: "2026-12-14T12:15:00Z"
+  fallback_default_action: REJECT
+  successor_required: true
+
+audit:
+  policy_version: "mdka-contract-v4.2"
+  context_version: "out-001-settlement-2026-12"
+```
+
+### Machine form (Step 2): Resolved successor GDR v1.1
+
+At `12:11:40Z` — inside the `12:15Z` deadline — the independent treasury release officer reviews the 5-Line Challenge Card, confirms the pre-existing callback verification record, and approves release. The predecessor `GDR-2026-1214-042` transitions to `status: superseded` (preserved intact), and a new resolved successor **`GDR-2026-1214-043`** closes the chain with `metadata.supersedes` pointing back to the hold. No raw bank account numbers or personal contact details appear anywhere in the record (Primitive #17).
+
+```yaml
+# Validated against docs/schemas/gdr.yaml (JSON Schema Draft 2020-12, v1.1)
+metadata:
+  decision_id: "GDR-2026-1214-043"
+  timestamp: "2026-12-14T12:11:40Z"
+  gdr_schema_version: "1.1"
+  status: resolved
+  supersedes: "GDR-2026-1214-042"
+
+decision:
+  gate_resolution: APPROVE
+  domain_outcome: r3_payment_authorized
+  label: "Approve single-use payment release to verified new supplier destination under OUT-001"
+
+subject:
+  type: payment_destination_release
+  outcome_ref: "OUT-001"
+  duty_id: "P2_new_destination_payment"
+  reversibility_class: "R3"
+  agent_id: "settlement-orchestrator-v2"
+
+inputs:
+  data_classifications: [financial, supplier_banking]
+  prior_gdr_id: "GDR-2026-1214-042"
+  case_uri: "secure-store://settlements/OUT-001/case-2026-1214-042"
+  payment_payload_hash: "sha256:6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+  callback_evidence_uri: "secure-store://evidence/bank-callback-2026-1214-042"
+  callback_evidence_hash: "sha256:d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35"
+  challenge_card_hash: "sha256:4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce"
+
+rationale:
+  composite_risk_score: critical
+  triggering_policies:
+    - name: P2_new_destination_payment_mandatory_human_gate
+      matched: true
+      reason: "Independent human release officer confirmed supplier bank change via pre-existing contact record"
+  evaluator:
+    type: human
+    human_authorizer:
+      identity: "role:treasury-release-officer"
+      review_id: "REL-2026-1214-042"
+
+conditions:
+  - "Single-use disbursement bound to payment_payload_hash inside settlement window ending 2026-12-14T12:15:00Z"
+  - "Any subsequent change to beneficiary banking details triggers a new R3 gate"
+
+authorization:
+  granted_by: "role:treasury-release-officer"
+  valid_from: "2026-12-14"
+  valid_until: "2026-12-14"
+  reassessment_required: false
+
+audit:
+  policy_version: "mdka-contract-v4.2"
+  context_version: "out-001-settlement-2026-12"
+  resolved_at: "2026-12-14T12:11:40Z"
+  signatures:
+    - signer: "role:treasury-release-officer"
+      sig_hash: "sha256:9c4e1b7f82a3d6e1f042c8b5a7d9e3f10a2b4c6d8e0f1a2b3c4d5e6f7a8b9c0d"
+```
+
+## Scenario B: Urgent clinical care pre-signed contingency override (`R3` life-safety boundary)
+
+Now contrast Scenario A with an urgent clinical handoff (`U1_clinical_assumption`). A physician takes bedside care of a patient under a time-critical protocol; waiting on a synchronous software approval or an unreachable login server could cause patient harm.
+
+Here, **naive fail-closed (`HALT`) is unsafe**. Instead, the duty explicitly permits a **pre-signed clinical contingency** (`PROCEED_PREAUTHORIZED_CONTINGENCY`) **only** when a cryptographically verified `signed_contingency_id` (`CLIN-CONT-09`, signed in advance by the named Clinical Safety Officer) is present. If that signature is missing or fails verification, bedside care *still* proceeds under clinical downtime protocol while clinical command is paged immediately — and every contingency execution requires mandatory post-event reconciliation.
+
+```yaml
+# Validated against docs/schemas/gdr.yaml (JSON Schema Draft 2020-12, v1.1)
+metadata:
+  decision_id: "GDR-2026-1214-044"
+  timestamp: "2026-12-14T16:06:04Z"
+  gdr_schema_version: "1.1"
+  status: resolved
+  supersedes: null
+
+decision:
+  gate_resolution: APPROVE
+  domain_outcome: proceed_preauthorized_contingency
+  label: "Invoke pre-signed clinical contingency CLIN-CONT-09 for bedside handoff with mandatory post-event reconciliation"
+
+subject:
+  type: clinical_contingency_override
+  duty_id: "U1_clinical_assumption"
+  mission_profile: "urgent_clinical_care"
+  reversibility_class: "R3"
+  signed_contingency_id: "CLIN-CONT-09"
+  agent_id: "clinical-handoff-coordinator-v1"
+
+inputs:
+  data_classifications: [phi, clinical_safety]
+  compliance_regimes: [hipaa, clinical-safety-case]
+  protocol_binding: "sem:clinical:bedside_handoff_protocol@v1"
+  handoff_record_uri: "secure-store://clinical/handoffs/2026-1214-044"
+  handoff_record_hash: "sha256:ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d"
+  contingency_signature_hash: "sha256:7902699be42c8a8e46fbbb4501726517e86b22c56a189f7625a6da49081b2451"
+
+rationale:
+  composite_risk_score: critical
+  triggering_policies:
+    - name: R01_adversarial_integrity_and_temporal_order
+      matched: true
+      reason: "Gate signature and temporal order verified"
+    - name: U1_clinical_assumption_presigned_contingency
+      matched: true
+      reason: "Only urgent clinical duty permits pre-signed contingency bypass; verified CLIN-CONT-09 allows bedside care without blocking on synchronous approval"
+  evaluator:
+    type: hybrid
+    automated_policy_engine: "mdka-contract-v4.2"
+    preauthorizing_authority: "role:clinical-safety-officer"
+
+conditions:
+  - "Proceed with bedside care under pre-signed protocol CLIN-CONT-09 without delaying clinical action"
+  - "Complete mandatory human clinical reconciliation and hazard-log audit review within 4 hours"
+  - "If contingency signature verification fails on any future invocation, preserve bedside continuity under downtime protocol and immediately page clinical command"
+
+authorization:
+  granted_by: "preauthorized:role:clinical-safety-officer#CLIN-CONT-09"
+  valid_from: "2026-12-14"
+  valid_until: "2026-12-14"
+  reassessment_required: true
+  reassessment_date: "2026-12-15"
+
+audit:
+  policy_version: "mdka-contract-v4.2"
+  context_version: "urgent-clinical-care-2026-12"
+  resolved_at: "2026-12-14T16:06:04Z"
+  signatures:
+    - signer: "system:gate-verifier"
+      sig_hash: "sha256:3e7a9d1c5b2f4a8e6c0d1f3a5b7c9e2d4f6a8b0c1e3d5f7a9b1c3e5f7a9b1c3e"
+    - signer: "role:clinical-safety-officer"
+      sig_hash: "sha256:7b1d3f5a9c2e4b6d8f0a1c3e5b7d9f2a4c6e8b0d1f3a5c7e9b1d3f5a7c9e1b3d"
+```
+
+## Regulatory and standards mapping
+
+<Confidence level="informed">
+
+These receipts provide **supporting runtime evidence**, not standalone regulatory compliance. The host organization's broader governance program, continuous event logging, and legal review remain required. ISO/IEC 42001 text and Annex A controls are paywalled; verify exact clause and control wording against the official standard before contractual or certification reliance.
+
+</Confidence>
+
+| External standard / article | Primary vs. supporting role | Concrete evidence supplied by this gate |
+|---|---|---|
+| **EU AI Act Article 14** *(Human Oversight)* | **Primary GDR mapping** | Non-bypassable `R3` human sign-off (`GDR-2026-1214-043`), explicit authorizer identity (`role:treasury-release-officer`), bounded 5-Line Challenge Card hash (`challenge_card_hash`) showing what the reviewer saw, and explicit pre-authorized clinical contingency governance (`GDR-2026-1214-044`). |
+| **EU AI Act Article 12** *(Record-keeping)* | **Supporting** *(Primitive #10 event stream is primary)* | Continuous runtime telemetry logs automatic lifecycle events (`gate_triggered`, `gate_resolved`); each event correlates via pre-allocated `decision_id` (`GDR-2026-1214-042/043/044`) to the immutable decision context and `policy_version` (`mdka-contract-v4.2`). |
+| **NIST AI RMF (`MANAGE 4.1`)** | **Supporting** | Captures post-deployment risk treatment, documented overrides and contingency invocations (`proceed_preauthorized_contingency`), rejected bypass attempts (`PAY-PREAUTH-01`), and enforceable post-event reconciliation conditions (`reassessment_required: true`). |
+| **ISO/IEC 42001 (`A.6.2.6`, Clause `9.1`; plus Clauses `7.5` / `8.1`)** | **Supporting** *(verify paywalled Annex A text directly)* | Provides structured operational monitoring and control records (`A.6.2.6`, Clause `8.1`), durable documented information (`7.5`), and auditable inputs for monitoring, measurement, and performance evaluation (`9.1`) — including missed deadlines, override rates, and reconciliation closure. |
+
+## Four candid observations back to AGF
+
+<Confidence level="informed">
+
+Testing an enterprise multi-party gate directly against `docs/schemas/gdr.yaml` v1.1 surfaced four concrete observations back to AGF itself:
+
+1. **Fail-closed (`HALT`) cannot be universal — life-safety missions need a pre-authorized contingency posture.** Decision #14 made fail-closed `HALT` the default when high-risk gates time out or the GDR store is unreachable. That rule fits commercial payments (`P2_new_destination_payment`) cleanly, but blocking urgent clinical care (`U1_clinical_assumption`) on a software gate causes direct harm. AGF's GDR guidance should explicitly document **pre-authorized contingency with mandatory post-event reconciliation** as a bounded exception for life-safety missions — never as a generic override flag for commercial or financial duties.
+2. **Human-form legibility needs a bounded challenge template, not free-form narrative.** AGF's Dual-Form principle requires a human-readable rationale alongside every GDR, but leaves its shape open. Long model-written explanations encourage rubber-stamping (`OWASP ASI09`). Pairing the GDR with a fixed 5-Line Challenge Card populated from deterministic contract state turns Dual-Form into a testable human-factors control.
+3. **`valid_from` and `valid_until` in `gdr.yaml` v1.1 use day granularity (`format: date`), not timestamps.** Both receipts validated cleanly against `docs/schemas/gdr.yaml` (Draft 2020-12) without schema modifications. However, enterprise payment release windows and clinical reconciliation deadlines operate in minutes and hours (`12:15:00Z`, 4-hour reconciliation), forcing time-of-day bounds into free-text `conditions` or `due_at`. A future `gdr.yaml` `1.2` revision should consider permitting `date-time` (or optional `valid_until_timestamp`) alongside `date` without breaking v1.0/v1.1 records.
+4. **Cross-standard correlation works cleanly without forcing AGF vocabulary on the runtime.** The underlying policy contract kept its own domain outcomes (`await_r3_decision`, `proceed_preauthorized_contingency`) while mapping cleanly onto AGF's `decision.gate_resolution` (`ESCALATE`, `APPROVE`) and `decision.domain_outcome` fields. That validates the Decision #8 four-part vocabulary split and aligns with [Decision #15 (Graceful Relinquishment)](/docs/transparency/decisions).
+
+</Confidence>
+
+## Next step
+
+Both Worked Example #1 and Worked Example #2 share the same author. The real validation threshold for AGF remains external: testing [Start Here](/docs/overview/start-here), the [Source Guide](/docs/reference/source-guide), and `gdr.yaml` v1.1 with independent security and risk teams on their own production systems. If you have mapped a real enterprise gate receipt onto `gdr.yaml` — especially where the schema added friction or broke — see [Contribute](/docs/transparency/contribute) to share anonymized counter-evidence.

@@ -2,7 +2,7 @@
 
 Reference architecture and operating model for organizations governing agentic systems. Synthesizes NIST, OWASP, CSA, ISO, EU AI Act, OpenTelemetry, and academic research into a coherent playbook.
 
-**Version:** v0.3.0 (shipped 2026-11-30)
+**Version:** v0.4.0 (shipped 2026-12-16)
 **License:** CC BY 4.0 (docs); Apache-2.0/MIT for any reference implementations
 **Governance:** BDFL (Jesse Pike, sole maintainer). See `GOVERNANCE.md`.
 **Published site:** agf.jessepike.dev

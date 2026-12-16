@@ -1,6 +1,6 @@
 # AGF Publication Map
 
-**Last updated:** 2026-04-21
+**Last updated:** 2026-12-16 (aligned with Decisions #12–#15 and live Next.js + Fumadocs site at `https://agf.jessepike.dev`)
 
 How all AGF artifacts relate, link to each other, and should be packaged for publication.
 
@@ -8,44 +8,43 @@ How all AGF artifacts relate, link to each other, and should be packaged for pub
 
 ## Document Hierarchy
 
-```
-AGF: A Reference Architecture for Governed Agentic Systems
-(docs/agf-reference-architecture.md)
-│
-│  THE ENTRY POINT — routes readers to everything else
-│
+```text
+AGF Live Site Front Door (agf-docs/content/docs/ — canonical for living site pages per Decision #13)
+├── Practitioner's Map
+│   ├── Start Here (overview/start-here.mdx) ── Front door by stage + 12-question index
+│   ├── Source Guide (reference/source-guide.mdx) ── Dated source table + Relinquishment Matrix (D15)
+│   ├── Runtime Control Crosswalk (reference/runtime-crosswalk.mdx) ── AGF ↔ ACS ↔ AARM ↔ Hooks
+│   ├── Day-1 Playbooks (overview/first-30-days.mdx, overview/bought-vs-built-and-shadow-agents.mdx)
+│   └── Worked Examples (overview/worked-example-smp.mdx, overview/worked-example-enterprise-gate.mdx, overview/reference-walkthrough.mdx)
 ├── Domain Profiles (agf-docs/content/docs/profiles/)
-│   ├── Security Profile ─────── For CISOs, security architects
+│   ├── Security Profile ─────── For CISOs, security architects (incl. IR & Kill Switches)
 │   ├── Platform Profile ─────── For platform engineers
 │   ├── GRC Profile ──────────── For compliance officers, auditors
-│   ├── AI Engineering Profile ── For AI engineers, agent developers
+│   ├── AI Engineering Profile ── For AI engineers, agent developers (4 Composition Patterns)
 │   └── Observability Profile ── For SREs, detection engineers
-│
+├── Overview Proposals (agf-docs/content/docs/overview/)
+│   ├── What is AGF, Core Concepts, Rings Model, Trust Ladders, Composition Patterns
+└── Transparency (agf-docs/content/docs/transparency/)
+    └── Changelog, Decisions, Roadmap, Corrections, Governance, Contribute
+
+Deep Reference Specs & Schemas (docs/ — canonical per Decision #13)
+├── AGF Reference Architecture (docs/agf-reference-architecture.md)
 ├── Concept Docs (docs/)
-│   ├── Agentic Primitives ───── Foundation: 19 patterns, Rings, security, tensions
+│   ├── Agentic Primitives ───── 19 named patterns, Rings, security, tensions
 │   ├── Agentic Observability ── Capability layer: SIEM for agents
 │   └── Decision Intelligence ── Capability layer: governed decision flows
-│
-├── Overview Proposals (agf-docs/content/docs/overview/)
-│   ├── Trust Ladders ────────── How agents earn autonomy
-│   └── The Rings Model ─────── Concentric governance architecture
-│
-├── Supporting Docs (docs/)
-│   ├── Relationship to Frameworks ── AGF's position in the governance landscape (7-layer stack)
-│   ├── Governance Decision Record (GDR) ── Canonical audit artifact at gate boundaries (DECISIONS #9)
+├── Supporting Specs (docs/)
+│   ├── Relationship to Frameworks ── Landscape map + Relinquishment Matrix (D12, D15)
+│   ├── Governance Decision Record (GDR) ── Audit artifact at gate boundaries (D9, D14)
 │   ├── Shared Vocabulary ────── Canonical terminology
 │   ├── Cross-Concept Model ─── How DI, AO, and primitives relate
-│   ├── Strategic Positioning ── Market landscape, differentiation
+│   ├── AGF Primer ───────────── One-pass orientation for readers and agents
 │   └── Governance Framework ── Top-level operating model (5 functions)
-│
 ├── Schemas (docs/schemas/)
-│   └── gdr.yaml ────────────── JSON Schema for Governance Decision Records
-│
-├── Diagrams (diagrams/)
-│   └── 24 PNG architecture diagrams
-│
+│   └── gdr.yaml ────────────── JSON Schema Draft 2020-12 (v1.1, backward-compatible with v1.0)
+├── Diagrams (diagrams/ → mirrored to agf-docs/public/diagrams/)
 └── Intent (intent.md)
-    └── North Star — never auto-edited
+    └── North Star — sacred, never auto-edited
 ```
 
 ---
@@ -75,18 +74,17 @@ AGF: A Reference Architecture for Governed Agentic Systems
 
 ### Path D: "I want to implement governed agents"
 
-1. **Start:** AI Engineering Profile — 5-phase implementation priority
-2. **Phase 1:** Minimum Viable Control primitives
-3. **Architecture:** Platform Profile for deployment topology
-4. **Reference:** Primitives doc for full pattern detail
+1. **Start:** AI Engineering Profile — four canonical Composition Patterns (D10)
+2. **Pattern 1:** Minimum Viable Control primitives (`first-30-days.mdx`)
+3. **Architecture:** Platform Profile for deployment topology + Runtime Control Crosswalk
+4. **Reference:** Primitives doc for full pattern detail and `gdr.yaml` v1.1 for gate receipts
 
 ### Path E: "I'm evaluating this framework"
 
-1. **Start:** Meta doc — architecture overview, composition patterns, standards alignment
-2. **Context:** Relationship to Frameworks — how AGF relates to NIST, OWASP, CSA, ISO, Microsoft AGT, FAIR, TOGAF, SABSA
-3. **Depth:** White papers (Trust Ladders, Rings Model) for key concepts
-4. **Credibility:** GRC Profile for regulatory rigor
-5. **Positioning:** Strategic positioning doc for market context
+1. **Start:** `Start Here` + `Source Guide` (including the Decision #15 Relinquishment Matrix)
+2. **Context:** Relationship to Frameworks — how AGF maps NIST, OWASP, CSA, SCF, ISO, MITRE ATLAS, Microsoft AGT, FAIR, TOGAF, SABSA
+3. **Proof / Limits:** Worked Example #1 (Security Market Pulse) and Worked Example #2 (Enterprise Multi-Party Decision Gate)
+4. **Depth:** Overview proposals (Rings Model, Trust Ladders, Composition Patterns) and GRC Profile for regulatory evidence
 
 ---
 
@@ -179,7 +177,7 @@ GitHub repo for the source of truth + community contribution. Documentation site
 - [x] LICENSE file (CC BY 4.0)
 - [x] Final link audit (all relative paths verified)
 - [x] Consistent formatting pass
-- [ ] Publication site setup (GeistDocs or equivalent)
+- [x] Publication site live at `https://agf.jessepike.dev` (Next.js + Fumadocs, auto-deployed from `main` via Vercel)
 
 ---
 

@@ -7,6 +7,18 @@ AGF follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). This page 
 
 Site-level infrastructure changes (build config, MDX-only edits) are excluded unless they affect published framework content.
 
+## 0.4.0 — 2026-12-16
+
+### Added
+
+- **Graceful Relinquishment Policy & Status Matrix (Decision D15)** — added [Decision D15](/docs/transparency/decisions) and the 3-state [Relinquishment and Coverage Status Matrix](/docs/reference/source-guide#relinquishment-and-coverage-status-matrix) classifying every AGF construct and all 19 primitives as `Ceded to Institutional Standard`, `Watch / Ready to Cede`, or `Active Gap-Fill Proposal`.
+- **Worked Example #2: Enterprise Multi-Party Decision Gate** — added [`/docs/overview/worked-example-enterprise-gate`](/docs/overview/worked-example-enterprise-gate) with three JSON Schema Draft 2020-12 validated `GDR v1.1` receipts contrasting an `R3` mandatory new-destination payment hold (5-Line Human Challenge Card) with an urgent clinical pre-signed contingency override, mapped to EU AI Act Art. 14/12, NIST AI RMF (`MANAGE 4.1`), and ISO/IEC 42001 (`A.6.2.6`, Clause `9.1`).
+
+### Changed
+
+- **Source Guide & Landscape Map refresh (Dec 2026)** — added **Secure Controls Framework (SCF)** (`AAT` domain & `STRM`) and updated **MITRE ATLAS** (2026 `Agentic AI` techniques & mitigations), **IETF SCITT (`RFC 9943`)**, and **OpenID SSF/CAEP 1.0** checks across [Start Here](/docs/overview/start-here), [Source Guide](/docs/reference/source-guide), and [Relationship to Frameworks](/docs/reference/relationship-to-frameworks).
+- **Focused machine-schema scope (Decision D15)** — retired the earlier v0.2 aspiration of publishing 19 standalone primitive schemas, keeping AGF's normative machine contract focused on `docs/schemas/gdr.yaml` v1.1 while scrubbing remaining pre-D12 / v0.2.0 drift in deep `docs/`.
+
 ## 0.3.0 — 2026-11-30
 
 ### Added

@@ -14,6 +14,26 @@ _(No unreleased changes yet.)_
 
 ---
 
+## [0.4.0] — 2026-12-16
+
+### Added
+
+- **Graceful Relinquishment Policy (Decision #15)** — added `DECISIONS.md` #15 and `agf-docs/content/docs/transparency/decisions.mdx` formalizing AGF's discipline to explicitly cede and retire bespoke specifics as institutional standards mature, keeping AGF concentrated on its connective Practitioner's Map, Rings producer–verifier separation & learning isolation (`#1`–`#4`), Dual-Form gate contract & `GDR v1.1`, and task-scoped asymmetric Trust Ladders (`#11` runtime).
+- **Relinquishment & Coverage Status Matrix** — added 3-state matrix (`Ceded to Institutional Standard`, `Watch / Ready to Cede`, `Active Gap-Fill Proposal`) covering all AGF constructs and all 19 primitives in `agf-docs/content/docs/reference/source-guide.mdx` and `docs/relationship-to-frameworks.md` (with summary in `agf-docs/content/docs/reference/relationship-to-frameworks.mdx`).
+- **Worked Example #2: Enterprise Multi-Party Decision Gate** (`agf-docs/content/docs/overview/worked-example-enterprise-gate.mdx`) — tests AGF's Middleware/Interrupt Dual-Form contract and `docs/schemas/gdr.yaml` v1.1 across two contrasting `R3` irreversible scenarios: a mandatory human hold on a first-time new-destination supplier payment (`OUT-001` + 5-Line Human Challenge Card + `escalated_pending` → `resolved` successor GDR chain) and an urgent clinical pre-signed contingency override (`CLIN-CONT-09`), including three JSON Schema Draft 2020-12 validated GDR v1.1 receipts, explicit EU AI Act Art. 14/12, NIST AI RMF (`MANAGE 4.1`), and ISO/IEC 42001 (`A.6.2.6`, Clause `9.1`) mappings, honest limits, and four candid observations back to AGF.
+
+### Changed
+
+- **Source Guide & Landscape Map updates (2026-12-16)** — added **Secure Controls Framework (SCF)** (`AAT` domain, `AAT-44`/`AAT-45`, `SCF CORE` AI baselines, `STRM` crosswalks) to `source-guide.mdx`, `start-here.mdx`, and `relationship-to-frameworks`, and updated **MITRE ATLAS** (2026 `Agentic AI` platform tagging, `AML.T0116`–`AML.T0124`, `AML.M0037`/`AML.M0038`), **IETF SCITT (`RFC 9943`)**, and **OpenID SSF/CAEP 1.0** status checks.
+- **Retired 19-primitive standalone schema aspiration (Decision #15)** — updated `docs/relationship-to-frameworks.md`, `agf-docs/content/docs/reference/relationship-to-frameworks.mdx`, `docs/shared-vocabulary.md`, `agf-docs/content/docs/resources/vocabulary.mdx`, and `BACKLOG.md` to reflect AGF's focused machine-schema boundary (`docs/schemas/gdr.yaml`).
+- **Primer & state sync** — refreshed `docs/agf-primer.md`, `status.md`, `BACKLOG.md`, and site transparency pages (`decisions.mdx`, `roadmap.mdx`, `changelog.mdx`, `corrections.mdx`, `governance.mdx`).
+
+### Fixed
+
+- **Pre-D12 / v0.2.0 drift scrubbed in deep `docs/` & repo cleanup** — replaced stale v0.2.0 status note and lingering "Layer 0" / "prescriptive" wording in `docs/relationship-to-frameworks.md`, aligned `Four verbs` and `Governance landscape map` in `docs/shared-vocabulary.md`, refreshed `docs/publication-map.md` (retiring pre-site checklist & 5-phase path), added D12–D15 positioning banner to `docs/agf-reference-architecture.md`, updated `docs/release-playbook.md` and `docs/tooling-guide.md` to `v0.3.0+`, and removed four zero-reference superseded numbered PNGs from `diagrams/`.
+
+---
+
 ## [0.3.0] — 2026-11-30
 
 ### Added
@@ -107,7 +127,8 @@ Initial public release of the Agentic Governance Framework.
 
 ---
 
-[Unreleased]: https://github.com/jessepike/agf/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/jessepike/agf/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/jessepike/agf/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/jessepike/agf/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/jessepike/agf/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/jessepike/agf/releases/tag/v0.1.0

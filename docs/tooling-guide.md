@@ -1,8 +1,8 @@
 # AGF Tooling Guide
 
 **Audience:** Jesse Pike (sole maintainer). Quickstart + reference for the release infrastructure and AGF domain agent.
-**Last updated:** 2026-04-23
-**Applies to:** v0.2.0+
+**Last updated:** 2026-12-16
+**Applies to:** v0.3.0+ (Decision #13 split canonical ownership)
 
 ---
 
@@ -156,7 +156,7 @@ For future orientation, the release of this infrastructure itself is recorded in
 - `docs/release-playbook.md` — the release process philosophy and per-stage detail
 - `status.md` — dated project-state snapshot
 - `lessons.md` — hot-buffer of session insights
-- `CHANGELOG.md` — framework release log (v0.2.0 entry)
+- `CHANGELOG.md` — framework release log (v0.1.0–v0.4.0+ entries)
 - External agent/skill build log (2026-04-22–23 entry)
 - Git log: commit `c39f412` (scripts + governance scaffolding) + Forge commits for agent/skill
 - Capabilities registry entries for `agf-architect` and `agf-release`

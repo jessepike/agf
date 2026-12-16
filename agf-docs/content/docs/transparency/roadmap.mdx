@@ -3,7 +3,7 @@ title: "Roadmap"
 description: "What AGF is working on next — open items, planned work, and what is intentionally not yet scoped."
 ---
 
-AGF is maintained by a single author in public, with explicit confidence levels and acknowledged open questions. The roadmap below reflects the current state of work after v0.3.0; it is updated when meaningful items ship.
+AGF is maintained by a single author in public, with explicit confidence levels and acknowledged open questions. The roadmap below reflects the current state of work after v0.4.0 (December 2026); it is updated when meaningful items ship.
 
 This page is a public summary of where AGF is heading. Major decisions surface in [Decisions](/docs/transparency/decisions). Released work surfaces in the [Changelog](/docs/transparency/changelog).
 
@@ -11,8 +11,8 @@ This page is a public summary of where AGF is heading. Major decisions surface i
 
 <Confidence level="informed">
 
-- **External practitioner field trial & second worked example.** [Worked Example #1 (Security Market Pulse)](/docs/overview/worked-example-smp) is now live with honest limits and seven AGF misses, but it is solo-built by the framework's author on public data. Testing [Start Here](/docs/overview/start-here) and the [Source Guide](/docs/reference/source-guide) with 3–5 working security and risk leaders — and adding a second worked example from an enterprise or multi-team environment — is the highest-leverage next step.
-- **Agentic Compliance Blind Spots analysis.** A public gap analysis surfacing where current control catalogs (CSA AICM, NIST 800-53, ISO/IEC 42001) leave agent-specific failure modes uncovered. Operationalizes the "gap disclosure" commitment in [Relationship to Frameworks](/docs/reference/relationship-to-frameworks).
+- **External practitioner field trial (F33).** Both [Worked Example #1 (Security Market Pulse)](/docs/overview/worked-example-smp) and [Worked Example #2 (Enterprise Multi-Party Decision Gate)](/docs/overview/worked-example-enterprise-gate) are now live with honest limits and candid AGF misses, but both share the same author. Testing [Start Here](/docs/overview/start-here), the [Source Guide](/docs/reference/source-guide), and `gdr.yaml` v1.1 with 3–5 independent working security and risk leaders is the highest-leverage next step.
+- **Agentic Compliance Blind Spots analysis.** A public gap analysis surfacing where current control catalogs (CSA AICM, SCF, NIST 800-53, ISO/IEC 42001) leave agent-specific failure modes uncovered. Operationalizes the "gap disclosure" commitment in [Relationship to Frameworks](/docs/reference/relationship-to-frameworks).
 
 </Confidence>
 
@@ -20,8 +20,8 @@ This page is a public summary of where AGF is heading. Major decisions surface i
 
 <Confidence level="informed">
 
-- **GDR machine-form artifacts.** Reference [Governance Decision Record](/docs/reference/governance-decision-record) JSON Schema validators and example GDR libraries for canonical scenarios.
-- **Maturity-level conformance criteria.** Concrete, testable criteria for advancing through the AGF program-maturity levels (L1 Non-existent → L5 Optimized). Today the levels are labeled and characterized; they are not yet independently auditable.
+- **GDR v1.1 validation tooling & v1.2 candidate.** Reference [Governance Decision Record](/docs/reference/governance-decision-record) JSON Schema validators, canonical scenario receipts, and evaluating sub-day `date-time` support on `valid_from`/`valid_until` plus life-safety pre-authorized contingency guidance (surfaced by Worked Example #2).
+- **Maturity-level conformance criteria.** Lightweight readiness criteria for AGF's program-maturity orientation (L1 Non-existent → L5 Optimized) while ceding per-deployment autonomy tiers to CSA ATF, AWS Scoping, and SCF `AAT-44`/`AAT-45` (Decision D15).
 
 </Confidence>
 
@@ -29,6 +29,7 @@ This page is a public summary of where AGF is heading. Major decisions surface i
 
 <Confidence level="established">
 
+- **Graceful Relinquishment & Worked Example #2** (December 2026, v0.4.0, Decision D15) — formalized AGF's institutional ceding policy and 3-state [Relinquishment and Coverage Status Matrix](/docs/reference/source-guide#relinquishment-and-coverage-status-matrix), added SCF and updated MITRE ATLAS / SCITT / SSF checks, published [Worked Example #2: Enterprise Multi-Party Decision Gate](/docs/overview/worked-example-enterprise-gate) with three schema-validated `GDR v1.1` receipts, and scrubbed remaining pre-D12 / v0.2.0 drift in deep `docs/`.
 - **Runtime Control Crosswalk & Day-1 blind-spot guides** (November 2026) — shipped [Runtime Control Crosswalk](/docs/reference/runtime-crosswalk) (`AGF ↔ OWASP ACS ↔ CSA AARM ↔ Agent Hooks`), [Bought Agents & Shadow Discovery](/docs/overview/bought-vs-built-and-shadow-agents), RACI and US sector/SR 26-2 orientation in [First 30 Days](/docs/overview/first-30-days), and [Incident Response and Kill Switches](/docs/profiles/security#incident-response-and-kill-switches) on the live Security Profile.
 - **Worked Example #1 & two-layer sidebar IA** (November 2026) — published [Security Market Pulse](/docs/overview/worked-example-smp) scored candidly against all 19 primitives (including six gaps surfaced in the system and seven places AGF missed), and reordered docs navigation so `Start Here`, `Source Guide`, `First 30 Days`, and the worked example lead ahead of optional Architecture Proposals.
 - **Practitioner's map restart & split ownership** (November 2026, Decisions D12 & D13) — rebuilt the front door around [Start Here](/docs/overview/start-here), the dated [Source Guide](/docs/reference/source-guide), and [Changes and Corrections](/docs/transparency/corrections); completed a 3-family baseline audit across the live site; retired Layer 0 wording and established split canonical ownership between `agf-docs/content/docs/` and `docs/`.
@@ -43,8 +44,7 @@ This page is a public summary of where AGF is heading. Major decisions surface i
 
 <Confidence level="open">
 
-- **Primitive #14 Identity & Attribution upgrade.** Ten-point spec already drafted; integrates IETF AIMS, NIST NCCoE tenets, and CSA agentic-identity work. Scope: distinguish agent identity from delegated user identity; add credential lifecycle.
-- **Primitive #15 → "Agent SRE."** Rename and reframe to absorb SLO definition, error-budget policy, and chaos engineering for agentic systems.
+- **Primitive #14 Identity & Attribution watch.** Tracked as `Watch / Ready to Cede` under Decision D15 — watching NIST NCCoE Agent Identity Project, NIST CAISI/CAISSI, and IETF AIMS (`draft-ietf-wimse-aims`) before expanding local AGF spec surface.
 - **TOGAF / SABSA / COBIT crosswalks.** Enterprise architecture and IT governance frameworks outside AGF's current crosswalk scope; deferred until adopter demand surfaces.
 
 </Confidence>

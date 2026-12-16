@@ -1,6 +1,6 @@
 # AGF Shared Vocabulary
 
-**Last updated:** 2026-04-24
+**Last updated:** 2026-12-16 (aligned with Decisions #12–#15)
 
 This document defines the canonical terms used across all AGF documents — the reference architecture, primitives catalog, domain profiles, capability layer docs, and white papers. When terminology conflicts between documents, this vocabulary is authoritative.
 
@@ -8,20 +8,21 @@ This document defines the canonical terms used across all AGF documents — the 
 
 ## Positioning Terms
 
-These define AGF's position in the broader governance landscape. Introduced in DECISIONS.md #3 (AGF Positioning Pillars) and #4 (Seven-Layer Stack).
+These define AGF's position in the broader governance landscape. Introduced in DECISIONS.md #3 (AGF Positioning Pillars), #4 (Landscape Stack — Layer 0 superseded by #12), #12 (Practitioner's Map), and #15 (Graceful Relinquishment).
 
 | Term | Definition |
 |------|-----------|
 | **Agentic Governance** | AGF's category. The governance of systems with agency, autonomy, memory, tool use, and inter-agent collaboration. Narrower than AI governance; distinct from responsible AI (upstream) and ML governance (training-time). |
-| **Four verbs** | What AGF does, in causal order: **Synthesizes** (pulls from NIST, OWASP, CSA, ISO, Microsoft, EU AI Act, academic research), **Unifies** (organizes the synthesis with one shared model), **Prescribes** (recommends implementation pathways per primitive; since decision #12 AGF prescribes nothing a reader must conform to), **Operationalizes** (emits machine-readable artifacts so agents consume governance programmatically). |
-| **OTAA invariant** | Every AGF primitive MUST be **Observable** (runtime state externally visible), **Traceable** (every action links to principal, authorization basis, delegation chain), **Auditable** (evidence meets regulator/auditor requirements), **Agent-operable** (machine-readable form exists alongside human-readable form). A primitive that fails any OTAA property is not shipped. |
+| **Four verbs** | What AGF does, in causal order (D3 revised by D12): **Synthesizes** (pulls from NIST, OWASP, CSA, ISO, MITRE, SCF, Microsoft, EU AI Act, OpenTelemetry, academic research), **Organizes** (reads the synthesis through one shared model), **Recommends** (proposes implementation pathways where external sources leave seams; prescribes nothing a reader must conform to), **Operationalizes** (enforces dual-form records at gate boundaries via `GDR v1.1`). |
+| **OTAA invariant** | Every AGF primitive MUST be **Observable** (runtime state externally visible), **Traceable** (every action links to principal, authorization basis, delegation chain), **Auditable** (evidence meets regulator/auditor requirements), **Agent-operable** (machine-readable form exists alongside human-readable form). |
 | **Agent-operable** | A property of governance artifacts: a machine-readable form exists that agents can parse, interpret, and act on programmatically, alongside the human-readable form. Part of the OTAA invariant. |
-| **Dual-form principle** | "Machine-consumable, human-decidable." Every AGF primitive exists in two forms simultaneously — human (markdown prose, diagrams, rationale) and machine (JSON/YAML schema with control mappings, MUST/SHOULD/MAY requirements, evidence schemas, test criteria). Same truth, two audiences. Load-bearing at gate boundaries — every gate decision emits both forms. |
+| **Dual-form principle** | "Machine-consumable, human-decidable." Load-bearing at gate boundaries (DECISIONS.md #5, #9, #14): every Gate Resolution and Domain Outcome emits both a human-readable rationale (e.g., a bounded challenge card) and a machine-readable `GDR v1.1` (`docs/schemas/gdr.yaml`) simultaneously. Under Decision #15, AGF cedes wire and catalog schemas for other primitives to institutional standards rather than publishing 19 competing schemas. |
 | **Tempo taxonomy** | Three governance speeds: **Wire-speed enforcement** (<1 ms, deterministic policy/identity/tool allowlists/sandbox boundaries — R0/R1), **Near-realtime supervision** (sec–min, behavioral anomaly, trust scoring, revocation — R1/R2), **Human-speed governance** (hours–weeks, promotion reviews, post-mortems, policy revision — R2/R3). Governance infrastructure must support all three and hand off cleanly. |
 | **Wire-speed** | Sub-millisecond governance enforcement. The tempo at which R0/R1 controls operate — identity verification, tool allowlists, policy evaluation, sandbox boundaries. Deterministic, not LLM-evaluative. |
-| **Seven-layer stack** | AGF's map of who covers what. Since decision #12 (2026-11-10) AGF is the guide across the layers and is not counted as one; earlier text placed it at "Layer 0". Layer 1 = OWASP Agentic Top 10. Layer 2 = CSA MAESTRO + Microsoft Failure Mode Taxonomy. Layer 3 = control catalogs (AICM, ISO 42001/27001, NIST 800-53, EU AI Act, BSI AIC4). Layer 4 = CSA ATF. Layer 5 = runtime references (Microsoft AGT + CAF + Agent 365). Layer 6 (orthogonal) = risk quantification (FAIR, FAIR-CAM, ISO 31000, NIST AI RMF Measure). |
-| **NIST CSF parallel** | "AGF's Rings are to agentic governance what NIST CSF Functions are to cybersecurity" — a simple human-comprehensible top layer that unfolds into progressively detailed, machine-actionable primitives. |
-| **Practitioner's map** | AGF's role since decision #12 (2026-11-10): a guide across the agentic governance sources, with proposals for the gaps. The earlier term "architectural substrate" (AGF at "Layer 0") is retired. |
+| **Governance landscape map** | AGF's five-layer map of who covers what, plus an orthogonal sixth lens for risk quantification (formerly called the "seven-layer stack" before Decision #12 retired "Layer 0"). Layer 1 = OWASP Agentic Top 10 + MITRE ATLAS. Layer 2 = CSA MAESTRO + Microsoft Failure Mode Taxonomy. Layer 3 = control catalogs (CSA AICM, SCF, ISO 42001/27001, NIST 800-53, EU AI Act, BSI AIC4). Layer 4 = CSA ATF. Layer 5 = runtime references (OWASP ACS, CSA AARM, Microsoft AGT/CAF/Agent 365, AWS AgentCore/Scoping Matrix). Layer 6 (orthogonal) = risk quantification (FAIR, FAIR-CAM, ISO 31000, NIST AI RMF Measure). AGF is the guide across the layers, not a layer itself. |
+| **NIST CSF parallel** | "AGF's Rings are to agentic governance what NIST CSF Functions are to cybersecurity" — a simple human-comprehensible top layer that unfolds into progressively detailed governance patterns. |
+| **Practitioner's map** | AGF's role since Decision #12 (2026-11-10): a guide across the agentic governance sources, with proposals for the gaps. The earlier term "architectural substrate" (AGF at "Layer 0") is retired. |
+| **Graceful relinquishment** | AGF's lifecycle policy (Decision #15, 2026-12-16): explicitly ceding and retiring bespoke AGF specifics as institutional standards mature, classifying every construct and primitive as `Ceded to Institutional Standard`, `Watch / Ready to Cede`, or `Active Gap-Fill Proposal`. |
 
 ---
 

@@ -5,6 +5,15 @@ description: "Dated record of what AGF changed its mind about and which facts we
 
 Content pages say what is true now. This page records what they used to say and what was corrected. The full history is in the [changelog on GitHub](https://github.com/jessepike/agf/blob/main/CHANGELOG.md).
 
+## 2026-12-16
+
+### v0.4.0 sharpening pass — Graceful Relinquishment, external source refresh, & Worked Example #2
+
+- **Graceful Relinquishment & scope retirement (Decision D15).** Formalized AGF's policy to cede and retire bespoke specifics as institutional standards mature, published the 3-state [Relinquishment and Coverage Status Matrix](/docs/reference/source-guide#relinquishment-and-coverage-status-matrix) across all constructs and 19 primitives, and retired the earlier v0.2 aspiration of publishing standalone machine schemas for all 19 primitives (keeping AGF's normative machine schema focused on `docs/schemas/gdr.yaml`).
+- **External source updates.** Added **Secure Controls Framework (SCF)** (`AAT` domain, `AAT-44`/`AAT-45`, `SCF CORE` AI baselines, `STRM` crosswalks) to [Start Here](/docs/overview/start-here), [Source Guide](/docs/reference/source-guide), and [Relationship to Frameworks](/docs/reference/relationship-to-frameworks); updated **MITRE ATLAS** (2026 `YYYY.MM.N` / Format v6 `Agentic AI` platform tagging, `AML.T0116`–`AML.T0124`, `AML.M0037`/`AML.M0038`), **IETF SCITT (`RFC 9943`)**, and **OpenID SSF/CAEP 1.0** status checks.
+- **Worked Example #2 & GDR v1.1 observations.** Published [Worked Example #2: Enterprise Multi-Party Decision Gate](/docs/overview/worked-example-enterprise-gate) with three JSON Schema Draft 2020-12 validated `GDR v1.1` receipts contrasting an `R3` mandatory new-destination payment hold with an urgent clinical pre-signed contingency override, surfacing four candid observations back to AGF (including why universal fail-closed `HALT` needs a bounded life-safety contingency exception and day-only `valid_until` granularity friction).
+- **Deep-doc drift scrub & repo cleanup.** Scrubbed leftover pre-D12 / v0.2.0 status banners and "Layer 0" / "prescriptive" / "5-phase" drift across deep `docs/` specs (`relationship-to-frameworks.md`, `shared-vocabulary.md`, `publication-map.md`, `agf-reference-architecture.md`, `release-playbook.md`, `tooling-guide.md`) and removed four superseded numbered orphan PNGs from `diagrams/`.
+
 ## 2026-11-29
 
 ### External council audit fixes (v0.3.0 pre-tag)

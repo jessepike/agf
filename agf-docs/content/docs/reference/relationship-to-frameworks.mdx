@@ -3,7 +3,7 @@ title: "Relationship to Frameworks"
 description: "How AGF relates to NIST, OWASP, CSA AICM/ATF/MAESTRO, Microsoft AGT, ISO, EU AI Act, FAIR, TOGAF, SABSA, and more, and who covers what."
 ---
 
-Any organization deploying agentic systems in 2026 is looking at a crowded field: threat catalogs (OWASP, MITRE ATLAS), threat-modeling frameworks (CSA MAESTRO, Microsoft Failure Mode Taxonomy), control catalogs (CSA AICM, ISO 42001, NIST 800-53, EU AI Act, BSI AIC4), operating models (CSA ATF, NIST CSF), runtime implementations (Microsoft AGT, AWS, Google, open-source), and risk quantification methodologies (FAIR, FAIR-CAM, ISO 31000).
+Any organization deploying agentic systems in 2026 is looking at a crowded field: threat catalogs (OWASP, MITRE ATLAS), threat-modeling frameworks (CSA MAESTRO, Microsoft Failure Mode Taxonomy), control catalogs (CSA AICM, Secure Controls Framework, ISO 42001, NIST 800-53, EU AI Act, BSI AIC4), operating models (CSA ATF, NIST CSF), runtime implementations (OWASP ACS, CSA AARM, Microsoft AGT, AWS, Google, open-source), and risk quantification methodologies (FAIR, FAIR-CAM, ISO 31000).
 
 Each is authoritative within its scope. None is sufficient alone. AGF's job is not to replace any of them. It shows how they fit together and where the gaps are.
 
@@ -13,21 +13,25 @@ Each is authoritative within its scope. None is sufficient alone. AGF's job is n
 
 **No. You need a map of how the frameworks you already use fit together for agentic systems. That is what AGF offers.**
 
-AGF does not invent a new control catalog or threat taxonomy. It synthesizes existing work, organizes it with one shared model, and recommends pathways for implementation. The fourth verb — operationalize at machine speed — is the architectural commitment AGF is built around; the dual-form artifacts that fully realize it are planned work, not shipped capability today (see the [Roadmap](/docs/transparency/roadmap)).
+AGF does not invent a new control catalog or threat taxonomy. It synthesizes existing work, organizes it with one shared model, and recommends pathways for implementation. For the fourth verb — operationalize at machine speed — AGF ships the [Governance Decision Record (GDR) v1.1](/docs/reference/governance-decision-record) schema at gate boundaries and under [Decision #15 (Graceful Relinquishment)](/docs/transparency/decisions) explicitly cedes wire-level and control-catalog schemas to institutional standards rather than maintaining 19 competing schemas.
 
-## The Seven-Layer Stack
+## The Governance Landscape Map
 
-The landscape can be read as a stack. Five layers describe what an organization needs to know and do. A sixth, the risk quantification lens, cuts across the rest. AGF is a guide across the layers and is not counted as one (see [Decisions](/docs/transparency/decisions), D12).
+The landscape can be read as five layers of what an organization needs to know and do, plus an orthogonal sixth lens for risk quantification. AGF is a guide across the layers and is not counted as one (see [Decisions](/docs/transparency/decisions), D12 and D15).
 
 | Layer | Answers | Frameworks |
 |-------|---------|------------|
 | **6** (orthogonal) | What's the quantified risk? How should we prioritize investment? | FAIR, FAIR-CAM, ISO 31000, NIST AI RMF "Measure" |
-| **5** | What does a production implementation look like? | Microsoft AGT (MIT, self-assessed ATF mapping), Azure CAF, Agent 365 (GA May 1, 2026 per [Microsoft](https://blogs.microsoft.com/blog/2026/04/21/accelerating-frontier-transformation-with-microsoft-partners/); verify current status on Microsoft Learn) |
+| **5** | What does a production implementation look like? | OWASP ACS, CSA AARM, Microsoft AGT (MIT, self-assessed ATF mapping), Azure CAF, Agent 365 (GA May 1, 2026 per [Microsoft](https://blogs.microsoft.com/blog/2026/04/21/accelerating-frontier-transformation-with-microsoft-partners/); verify current status on Microsoft Learn), AWS AgentCore / Scoping Matrix |
 | **4** | How do we organize our team, policies, and decisions? | CSA Agentic Trust Framework (ATF) — 5 governance questions, 4-tier maturity, 25 requirements |
-| **3** | What controls must we implement for regulators and auditors? | CSA AICM v1.1, ISO 42001/27001, NIST 800-53 + AI 600-1, EU AI Act, BSI AIC4 |
-| **2** | What specifically can go wrong, by what mechanism, where? | CSA MAESTRO (7 layers), Microsoft Failure Mode Taxonomy (28 modes, 2×2) |
-| **1** | What are the most important things that can go wrong? | OWASP Agentic Top 10 (ASI-01 through ASI-10) |
+| **3** | What controls must we implement for regulators and auditors? | CSA AICM v1.1, Secure Controls Framework (SCF `AAT` domain & `STRM`), ISO 42001/27001, NIST 800-53 + AI 600-1, EU AI Act, BSI AIC4 |
+| **2** | What specifically can go wrong, by what mechanism, where? | CSA MAESTRO (7 layers; v2 draft), Microsoft Failure Mode Taxonomy (28 modes, 2×2) |
+| **1** | What are the most important things that can go wrong? | OWASP Agentic Top 10 (ASI01 through ASI10), MITRE ATLAS (2026 `Agentic AI` techniques & mitigations) |
 | **Across all** | How do the pieces fit together for an agentic system, and where are the gaps? | **AGF** — a guide across the layers above, with proposals for the gaps. Begin at [Start Here](/docs/overview/start-here). |
+
+## Graceful Relinquishment (Decision #15)
+
+As institutional standards mature, AGF explicitly cedes and retires bespoke specifics rather than defending vocabulary sprawl. Every AGF construct and all 19 primitives are tracked as **Ceded to Institutional Standard**, **Watch / Ready to Cede**, or **Active Gap-Fill Proposal** in the [Relinquishment and Coverage Status Matrix](/docs/reference/source-guide#relinquishment-and-coverage-status-matrix). AGF's active center of gravity stays narrow: the connective Practitioner's Map, Rings producer–verifier separation and learning isolation (`#1`–`#4`), the Dual-Form gate contract and `GDR v1.1` (`#8` / `gdr.yaml`), and task-scoped asymmetric Trust Ladders (`#11` runtime).
 
 Risk quantification at Layer 6 is a method that applies to every layer.
 
@@ -38,7 +42,7 @@ The four verbs from AGF's positioning pillars describe how AGF operates:
 - **Synthesizes** — pulls from every layer; does not invent primitives
 - **Organizes** — reads the synthesized material through one shared model (the Rings Model and the primitives)
 - **Recommends** — turns the synthesis into suggested implementation pathways per primitive. AGF prescribes nothing a reader must conform to (D12)
-- **Operationalizes** — the architectural commitment that every primitive must support a machine-readable form alongside its human-readable form (the dual-form principle). Today this is realized at gate boundaries via the [Governance Decision Record (GDR)](/docs/reference/governance-decision-record) schema; the broader machine-form library across the remaining primitives is planned (see the [Roadmap](/docs/transparency/roadmap) and [Decisions](/docs/transparency/decisions) #5, #8, #9).
+- **Operationalizes** — the dual-form principle ("machine-consumable, human-decidable") enforced at gate boundaries via the [Governance Decision Record (GDR) v1.1](/docs/reference/governance-decision-record) schema (`docs/schemas/gdr.yaml`). Under [Decision #15](/docs/transparency/decisions), AGF does not plan to build competing machine schemas for primitives already covered by institutional standards (such as OpenTelemetry, OWASP ACS, CSA AARM, or SCF/OSCAL).
 
 ## Important Honest Observations
 
@@ -72,7 +76,7 @@ Different roles enter this stack at different layers:
 
 ## What Sits Above This Stack
 
-AGF's seven-layer stack covers content frameworks and risk quantification. It does not include **enterprise architecture methods** that organizations use to develop, maintain, and integrate architecture artifacts into their broader business context:
+AGF's governance landscape map covers content frameworks and risk quantification. It does not include **enterprise architecture methods** that organizations use to develop, maintain, and integrate architecture artifacts into their broader business context:
 
 - **TOGAF** — enterprise architecture method (ADM, Architecture Repository). AGF can be adopted as an architecture artifact within a TOGAF Architecture Repository.
 - **SABSA** — security architecture method driven from business attributes. AGF's three-level security model can be expressed as inputs to SABSA's Logical and Component layers.

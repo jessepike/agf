@@ -1,16 +1,16 @@
 # AGF's Relationship to Existing Frameworks
 
-**Last updated:** 2026-11-10 (fact corrections; positioning revised to decision #12)
+**Last updated:** 2026-12-16 (Decision #15 Graceful Relinquishment matrix; SCF & MITRE ATLAS 2026 updates; pre-D12/v0.2 drift scrubbed)
 **Status:** Active
-**Related decisions:** DECISIONS.md #3 (Positioning Pillars), #4 (Seven-Layer Stack), #5 (Gate-Boundary Dual-Form), #6 (Maturity Model), #7 (Harness Definition), #12 (Practitioner's Map)
+**Related decisions:** DECISIONS.md #3 (Positioning Pillars), #4 (Landscape Stack — Layer 0 superseded by #12), #5 (Gate-Boundary Dual-Form), #6 (Maturity Model), #7 (Harness Definition), #12 (Practitioner's Map), #13 (Split Ownership), #14 (GDR v1.1 & Draft Closeout), #15 (Graceful Relinquishment)
 
-**Positioning note (2026-11-10).** Decision #12 changed how AGF describes itself. AGF is a practitioner's map across the sources below, with proposals for the gaps. It is no longer described as a layer or a substrate that other frameworks sit on. The stack below is kept as a map of who covers what. The label "Layer 0" survives only where this document records the earlier wording.
+**Positioning note (updated 2026-12-16).** Decision #12 established AGF as a practitioner's map across external governance sources, with narrow proposals where seams remain — not a layer or substrate that other frameworks sit on. Decision #15 (Graceful Relinquishment) formalizes AGF's commitment to cede and retire bespoke specifics as institutional bodies mature, keeping AGF concentrated on its connective map and active gap-fill proposals.
 
 ---
 
-## Status Note — What Ships Today vs. What's Planned
+## Status Note — What Ships Today vs. What AGF Intentionally Cedes
 
-AGF ships human-readable primitive forms today. v0.2.0 shipped on 2026-04-22 with one machine-readable schema, the Governance Decision Record (`docs/schemas/gdr.yaml`). Machine-readable schemas for the other primitives (the dual-form artifacts described below), FAIR-CAM control-effectiveness templates, and the full maturity-level conformance criteria were planned for v0.2, did not ship, and have no committed version. Where this document describes AGF "operationalizing at machine speed," treat that as the architectural commitment — the dual-form artifacts and runtime adapters that make it real are the next major work product.
+AGF ships its Practitioner's Map (`agf-docs/content/docs/`), deep reference specs (`docs/`), and one normative machine-readable schema: the **Governance Decision Record (`docs/schemas/gdr.yaml` v1.1, structurally backward-compatible with v1.0)** shipped in v0.3.0 (Decision #14). Under **Decision #15 (Graceful Relinquishment)**, AGF has retired the earlier v0.2 aspiration of publishing standalone machine schemas for all 19 primitives — institutional standards (OWASP ACS, CSA AARM, OpenTelemetry GenAI SemConv, CSA AICM v1.1, SCF, NIST OSCAL, IETF SCITT RFC 9943) increasingly own those wire and catalog surfaces. AGF focuses its normative machine contract on gate-boundary decision records (`gdr.yaml`) and points practitioners to authoritative bodies everywhere else.
 
 ---
 
@@ -20,7 +20,7 @@ Any organization deploying agentic systems in 2026 is looking at a crowded field
 
 - **Threat catalogs** from OWASP, MITRE ATLAS, and dozens of vendor advisories
 - **Threat-modeling frameworks** from CSA (MAESTRO) and Microsoft (Failure Mode Taxonomy)
-- **Control catalogs** from CSA (AICM), ISO (42001, 27001), NIST (800-53, AI 600-1), BSI (AIC4), the EU AI Act, and more
+- **Control catalogs** from CSA (AICM), Secure Controls Framework (SCF), ISO (42001, 27001), NIST (800-53, AI 600-1), BSI (AIC4), the EU AI Act, and more
 - **Operating models** from CSA (Agentic Trust Framework), NIST CSF, ISO 27001 Annex A
 - **Runtime implementations** from Microsoft (Agent Governance Toolkit), AWS (Agentic AI Security Scoping Matrix), Google, and emerging open-source projects
 - **Risk quantification methodologies** from FAIR, FAIR-CAM, ISO 31000
@@ -41,35 +41,37 @@ AGF is **derived from the composition of existing frameworks, guidance, and stan
 
 ---
 
-## The Seven-Layer Stack (Six Layers + Risk Quantification Lens)
+## The Governance Landscape Map (Five Layers + Risk Quantification Lens)
 
-The landscape can be read as a stack. Five layers (1 through 5) describe what an organization needs to know and do. A sixth, the risk quantification lens, cuts across the rest to produce investment and prioritization economics. Earlier versions of this document counted AGF as a seventh layer, "Layer 0", and called the whole a "seven-layer stack". Since decision #12, AGF is the guide across the layers and is not counted as one. The name "seven-layer stack" is kept below for continuity.
+The landscape can be read as a five-layer map of what an organization needs to know and do, paired with an orthogonal sixth lens for risk quantification and prioritization economics. (Earlier April 2026 versions counted AGF itself as a seventh layer, "Layer 0", and called the diagram a "seven-layer stack." Decision #12 retired that framing: AGF is the guide across the layers, not a layer beneath them.)
 
 ```text
 ┌────────────────────────────────────────────────────────────────────┐
 │ 6. Risk quantification lens     FAIR, FAIR-CAM, ISO 31000,         │
 │    (orthogonal, cross-cutting)  NIST AI RMF "Measure"              │
 ├────────────────────────────────────────────────────────────────────┤
-│ 5. Runtime reference            Microsoft AGT (MIT, ATF-mapped)    │
-│                                 + Microsoft CAF + Agent 365        │
+│ 5. Runtime reference            OWASP ACS, CSA AARM, Microsoft     │
+│                                 AGT / CAF / Agent 365, AWS         │
+│                                 AgentCore / Scoping Matrix         │
 ├────────────────────────────────────────────────────────────────────┤
 │ 4. Operating model              CSA ATF (5 Qs, 4-tier maturity,    │
 │                                 25 conformance requirements)       │
 ├────────────────────────────────────────────────────────────────────┤
-│ 3. Control catalog              CSA AICM v1.1 (18 domains,         │
-│                                 247 controls); ISO 42001/27001;    │
-│                                 NIST 800-53; EU AI Act;            │
-│                                 BSI AIC4                           │
+│ 3. Control catalog              CSA AICM v1.1 (18 domains, 247     │
+│                                 controls); SCF (AAT domain + STRM);│
+│                                 ISO 42001/27001; NIST 800-53;      │
+│                                 EU AI Act; BSI AIC4                │
 ├────────────────────────────────────────────────────────────────────┤
-│ 2. Threat modeling              CSA MAESTRO (7 layers) +           │
-│                                 Microsoft Failure Mode Taxonomy    │
+│ 2. Threat modeling              CSA MAESTRO (v1 7-layer / v2 draft)│
+│                                 + Microsoft Failure Mode Taxonomy  │
 │                                 (2×2, 28 named modes)              │
 ├────────────────────────────────────────────────────────────────────┤
-│ 1. Threat baseline              OWASP Agentic Top 10 (ASI-01–10)   │
+│ 1. Threat baseline              OWASP Agentic Top 10 (ASI01–ASI10) │
+│                                 + MITRE ATLAS (2026 Agentic AI)    │
 ├────────────────────────────────────────────────────────────────────┤
-│ Guide across                    AGF — 4 Rings + 19 Primitives +    │
-│ (not a layer)                   3 deployment modes + 3-level       │
-│                                 security + 7 tensions + OTAA       │
+│ Guide across                    AGF — Practitioner's Map + active  │
+│ (not a layer)                   gap-fill proposals (Rings, Dual-   │
+│                                 Form GDR v1.1, Trust Ladders)      │
 └────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -81,9 +83,9 @@ Each layer answers a distinct question. Organizations typically engage with seve
 
 ## What Each Layer Is For
 
-### AGF — the guide across the layers (formerly "Layer 0")
+### AGF — the guide across the layers
 
-**Answers:** *"How do the pieces fit together, architecturally, for an agentic system?"*
+**Answers:** *"How do the pieces fit together, architecturally, for an agentic system — and where do institutional sources still leave seams?"*
 
 AGF provides:
 
@@ -99,13 +101,14 @@ AGF does not replicate content from the other layers. It provides the structural
 
 **What AGF is not:** a control catalog, a certification regime, a product, a threat list, or a runtime. It is a guide across those layers, with proposals where they leave gaps.
 
-### Layer 1 — Threat Baseline (OWASP Agentic Top 10)
+### Layer 1 — Threat Baseline (OWASP Agentic Top 10 + MITRE ATLAS)
 
-**Answers:** *"What are the most important things that can go wrong?"*
+**Answers:** *"What are the most important things that can go wrong, and what techniques do adversaries use?"*
 
-OWASP's Agentic AI Top 10 (ASI-01 through ASI-10) is AGF's primary threat baseline — a community-vetted, freely-available list of the most significant risk categories for agentic systems. It is the shortest artifact anyone evaluating agentic security should be familiar with. Like the original OWASP Top 10 for web applications, its value is in ruthless prioritization.
+- **OWASP Top 10 for Agentic Applications for 2026** (`ASI01` through `ASI10`, published 9 December 2025) is AGF's primary prioritized threat baseline — a community-vetted, freely available list of the ten most significant risk categories for agentic systems.
+- **MITRE ATLAS** (`https://atlas.mitre.org/`, `mitre-atlas/atlas-data`) complements OWASP with a granular adversary technique and mitigation knowledge base. In 2026 (`YYYY.MM.N` content releases alongside Format v6.x, verified 2026-12-16), MITRE ATLAS added explicit `Agentic AI` platform tagging, autonomous agent techniques (`AML.T0116`–`AML.T0124`), and structural runtime mitigations (`AML.M0037` AI Agent Authority Expansion Controls and `AML.M0038` AI Agent Scope Drift Detection).
 
-AGF cites OWASP Agentic Top 10 as its recommended threat baseline. Every AGF security discussion should be readable by someone whose only prior exposure is the Top 10.
+AGF cedes threat-catalog maintenance entirely to OWASP and MITRE ATLAS (Decision #15). Every AGF security discussion should be readable by someone whose only prior exposure is the OWASP Agentic Top 10.
 
 ### Layer 2 — Threat Modeling (MAESTRO + Microsoft Failure Mode Taxonomy)
 
@@ -118,14 +121,15 @@ Where Layer 1 enumerates risk categories, Layer 2 provides structured frameworks
 
 These two frameworks are complementary, not competitive. MAESTRO is architectural. The Microsoft taxonomy is mode-by-mode. AGF cites both. Specific per-failure-mode-to-primitive mappings live in `agf-docs/content/docs/profiles/security.mdx`.
 
-### Layer 3 — Control Catalog (AICM, ISO 42001, NIST, EU AI Act, BSI AIC4)
+### Layer 3 — Control Catalog (AICM, SCF, ISO 42001, NIST, EU AI Act, BSI AIC4)
 
 **Answers:** *"What specific controls must we implement to satisfy regulators, auditors, and customers?"*
 
 Control catalogs are enumerative. They tell you what to do, not why or how it fits together.
 
 - **CSA AI Controls Matrix (AICM) v1.1** (22 June 2026) — 18 domains, 247 controls. Maps to ISO 42001, ISO 27001, NIST AI 600-1, BSI AIC4, EU AI Act. Five controls were explicitly agent-native as of v1.0.3, and v1.1 added no new agent-specific controls: AIS-11 (Agents Security Boundaries), AIS-13 (AI Sandboxing), AIS-15 (Prompt Differentiation), IAM-19 (Agent Access Restriction), TVM-11 (Guardrails). The rest are AI-general or cloud-inherited. Control IDs above are from v1.0.3 and should be rechecked against v1.1. Expected to grow in future revisions.
-- **ISO/IEC 42001:2023** — the AI Management System standard. Organizations seeking certification against 42001 need the AICM mapping (AICM maps to all 10 ISO 42001 domains, 39 controls).
+- **Secure Controls Framework (SCF)** (`https://securecontrolsframework.com/`, verified 2026-12-16) — a free, community-maintained control metaframework published quarterly in Excel and NIST OSCAL JSON formats. Its expanded **Artificial Intelligence & Autonomous Technologies (`AAT`)** domain adds explicit 2026 autonomy controls (including `AAT-44` Autonomy Levels and `AAT-45` Autonomy Human Oversight Level), paired with tailored **SCF CORE** baselines (`AI Model Deployment`, `AI-Enabled Operations`) and **Set Theory Relationship Mapping (`STRM`)** crosswalking to the EU AI Act, NIST AI RMF, NIST AI 600-1, ISO/IEC 42001, ISO/IEC 27001, and SOC 2.
+- **ISO/IEC 42001:2023** — the AI Management System standard. Organizations seeking certification against 42001 need the AICM or SCF mapping (AICM maps to all 10 ISO 42001 domains, 39 controls).
 - **ISO/IEC 27001:2022** — information security foundation; still relevant but doesn't cover AI-specific concerns.
 - **NIST 800-53 + NIST AI RMF + NIST AI 600-1 (Generative AI Profile)** — the U.S. federal control and risk-management stack.
 - **EU AI Act** — high-risk system requirements (Articles 9, 10, 12, 15, 16, 20, 26, 73 are the most commonly relevant).
@@ -186,9 +190,39 @@ This layer is orthogonal to the others. It does not tell you what to do; it tell
 
 FAIR is methodology, not primitive. AGF does not absorb FAIR into its architecture. Instead, AGF's **Decision Intelligence** capability layer (see `docs/decision-intelligence.md`) is the natural home for FAIR-style quantified reasoning — belief updating, probabilistic evidence integration, and explicit uncertainty modeling.
 
-FAIR-CAM is particularly valuable to AGF because it measures whether specific controls actually reduce risk, not just whether they exist. AGF's prescriptive implementation pathways need empirical validation that the prescribed controls work; FAIR-CAM supplies the methodology.
+FAIR-CAM is particularly valuable to AGF because it measures whether specific controls actually reduce risk, not just whether they exist. AGF's recommended implementation pathways need empirical validation that the recommended controls work; FAIR-CAM supplies the methodology.
 
 Organizations should not choose between AGF and FAIR. They are complementary tools answering different questions.
+
+---
+
+## Graceful Relinquishment & Coverage Status Matrix (Decision #15)
+
+AGF was never meant to replace institutional standards — it exists to stitch them together into a clear practitioner's map and propose answers only where real seams remain. Under **Decision #15 (Graceful Relinquishment)**, whenever institutional bodies mature to cover a slice where AGF previously supplied bespoke specificity, AGF explicitly cedes and retires that specificity rather than defending vocabulary sprawl.
+
+The matrix below classifies every AGF construct and all 19 primitives into three operational states (the living site summary sits in `agf-docs/content/docs/reference/source-guide.mdx`):
+
+- **Ceded to Institutional Standard** — 2–4 authoritative bodies cover this slice; AGF stops expanding bespoke spec surface here and points practitioners directly to those bodies.
+- **Watch / Ready to Cede** — institutional workstreams are actively converging; AGF tracks explicit ceding triggers.
+- **Active Gap-Fill Proposal** — AGF's narrow, durable center of gravity (`Informed` or `Open` proposals kept open to future ceding).
+
+*Published 2026 specification statuses below are `Established` (verified 2026-11-10 and 2026-12-16); coverage-depth judgments and watch triggers are `Informed`.*
+
+| Status | Governance Slice / AGF Construct | Primitives | Authoritative Bodies / Workstreams | AGF's Remaining Role & Ceding Trigger |
+|---|---|---|---|---|
+| **Ceded to Institutional Standard** | Threat taxonomy & adversarial failure modes | `#15` | OWASP Agentic Top 10 (`ASI01`–`ASI10`), MITRE ATLAS (2026 `Agentic AI` + `AML.M0037`/`AML.M0038`), Microsoft Failure Mode Taxonomy | Map threats onto Rings; no competing threat catalog. |
+| **Ceded to Institutional Standard** | Control catalogs, compliance & data governance | `#9` (catalog rules), `#17` | CSA AICM v1.1, Secure Controls Framework (`SCF` `AAT` & `STRM`), ISO/IEC 42001/27001, NIST SP 800-53 | Crosswalk evidence needs; retain only GDR sensitive-content minimization rule. |
+| **Ceded to Institutional Standard** | Organizational autonomy tiers & operating model | `#11` (org-tier scale) | CSA ATF, AWS Agentic AI Security Scoping Matrix, SCF `AAT-44`/`AAT-45`, NIST AI RMF | Point to ATF/AWS/SCF for deployment tiers; keep AGF L1–L5 strictly as lightweight program orientation. |
+| **Ceded to Institutional Standard** | Telemetry spans, event naming & wire schemas | `#5`, `#10` | OpenTelemetry GenAI Semantic Conventions, JSON Schema Draft 2020-12 | Recommend `decision_id` correlation on gate events until OTel defines native governance fields. |
+| **Ceded to Institutional Standard** | Runtime enforcement, sandboxing, fault recovery & pre-release assurance | `#7`, `#13`, `#16`, `#18`, `#19` | Microsoft AGT / Agent 365, AWS AgentCore / Scoping Matrix, MCP 2026-07-28, NIST SP 800-61 Rev. 3, CSA STAR for AI / AIUC-1 | Retain `Agent = Model + Harness` mental model and Ring placement only. |
+| **Watch / Ready to Cede** | Agent identity, delegation & attribution | `#14` | NIST NCCoE Agent Identity Project, NIST CAISI/CAISSI, IETF AIMS (`draft-ietf-wimse-aims`), SPIFFE/SPIRE | *Trigger:* Finalized NIST NCCoE guidance or IETF AIMS RFC covering delegated agent principals. |
+| **Watch / Ready to Cede** | Multi-agent threat modeling | *(cross-cutting)* | CSA MAESTRO v2.0 (peer-review draft), MITRE ATLAS agentic attack flows | *Trigger:* Final publication of CSA MAESTRO v2.0. |
+| **Watch / Ready to Cede** | Cryptographic provenance, state lineage & revocation/invalidation | `#6`, `#12` | IETF SCITT (`RFC 9943`, June 2026; SCRAPI in RFC Editor Queue), OpenID SSF & CAEP 1.0 (Final Aug 2025), W3C PROV-DM | *Trigger:* Agentic receipt/revocation profiles on SCITT/SSF; keep stateless runtime posture note under `#12`. |
+| **Watch / Ready to Cede** | Single-action runtime policy gate vocabularies | `#8` (per-action wire gate) | OWASP Agent Control Standard (`ACS` v0.1.0), CSA `AARM` v1.0, coding-agent hook interfaces | *Trigger:* Converged multi-vendor action-gate spec across ACS/AARM; maintain `runtime-crosswalk.mdx` in the meantime. |
+| **Active Gap-Fill Proposal** | Connective Practitioner's Map & Crosswalks | *(all)* | Spans all bodies above without duplicating them | AGF's primary durable artifact (`Start Here`, `Source Guide`, crosswalks, worked examples). |
+| **Active Gap-Fill Proposal** | Rings producer–verifier separation & Ring 3 learning isolation | `#1`, `#2`, `#3`, `#4` | Complements NIST AI RMF, CSA MAESTRO, runtime gateways | Deterministic verification first (`#1`), gate-and-hold batch option (`#2`), dedicated challenger (`#4`), non-self-enacting learning (`#3`). |
+| **Active Gap-Fill Proposal** | Dual-Form gate contract & cross-session / multi-party `GDR v1.1` | `#8` (cross-session / audit), `gdr.yaml` | Complements OWASP ACS, CSA AARM, EU AI Act Art. 14/12, NIST `MANAGE 4.1`, ISO/IEC 42001 | Maintain `docs/schemas/gdr.yaml` v1.1 (non-terminal `deferred_pending` / `escalated_pending`, bounded fallbacks, human-legible + machine-verifiable receipts). |
+| **Active Gap-Fill Proposal** | Task-scoped asymmetric Trust Ladders & mandatory-gate invariant | `#11` (runtime) | Complements CSA ATF deployment tiers | Retain runtime task-scoped demotion and non-relaxable mandatory-gate rule (`#11` ↔ `#8`) until an institutional standard covers them. |
 
 ---
 
@@ -256,7 +290,7 @@ AGF's relationship to every framework in this stack is governed by three commitm
 
 ## What Sits Above This Stack
 
-AGF's seven-layer stack describes the content frameworks (threat baseline, threat modeling, control catalog, operating model, runtime reference) and the risk-quantification lens relevant to an agentic system. It does not include the **enterprise architecture methods** that organizations use to develop, maintain, and integrate architecture artifacts into their broader business context.
+AGF's governance landscape map describes the content frameworks (threat baseline, threat modeling, control catalog, operating model, runtime reference) and the risk-quantification lens relevant to an agentic system. It does not include the **enterprise architecture methods** that organizations use to develop, maintain, and integrate architecture artifacts into their broader business context.
 
 These methods operate at a different abstraction and are deliberately out of scope for this document. They are noted here for future reference:
 
@@ -287,7 +321,7 @@ This document evolves when:
 - A new major framework, standard, or runtime enters the landscape at any layer
 - An existing framework ships a substantial update (e.g., AICM v1.1 with expanded agentic coverage)
 - AGF's own positioning pillars evolve (tracked in `DECISIONS.md`)
-- The seven-layer stack needs revision based on evidence from production AGF implementations
+- The landscape map or Relinquishment Matrix needs revision based on institutional releases or evidence from production AGF implementations
 
 This document is the deep reference for AGF's relationship to external frameworks. Role profiles live canonically in `agf-docs/content/docs/profiles/` (Decision #13). Positioning decisions — including the landscape map, the four verbs, OTAA, dual-form, tempo taxonomy, the maturity model, and harness terminology — live in `DECISIONS.md`.
 
@@ -306,7 +340,7 @@ This document is the deep reference for AGF's relationship to external framework
 - **`agf-docs/content/docs/profiles/platform.mdx`** — deployment modes, MCP integration and cost of governance
 - **`agf-docs/content/docs/profiles/ai-engineering.mdx`** — agent framework integration guidance
 - **`agf-docs/content/docs/profiles/observability.mdx`** — OpenTelemetry and telemetry schemas
-- **`DECISIONS.md`** — positioning and structural decisions, including #3–#13
+- **`DECISIONS.md`** — positioning and structural decisions, including #3–#15
 
 ---
 

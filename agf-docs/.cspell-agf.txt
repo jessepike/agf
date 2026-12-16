@@ -107,3 +107,14 @@ lifecycles
 NYCRR
 NYDFS
 RACI
+
+# Added 2026-12-16 for Decision #15 & Worked Example #2
+CAEP
+OSCAL
+SCITT
+SCRAPI
+bypassable
+evals
+metaframework
+relaxable
+workstreams

@@ -4,16 +4,17 @@ Prioritized work queue. P0 = blocking. P1 = high value. Active = in progress. Ba
 
 ---
 
-## Restart queue (added 2026-10-28)
-
-The project was dormant from May to October 2026. Until the future-state conversation happens, these items come before anything older below. The older priorities date from April and May 2026 and should be re-ranked after the October research lands.
+## Restart queue (added 2026-10-28, updated 2026-12-16)
 
 1. ~~**October 2026 landscape research**~~: landed on `main` 2026-11-10 in `research/2026-10/`.
-2. **Future-state conversation** — what AGF is for now, who it serves, and whether it's worth continued investment. Inputs are `docs/baseline/2026-10-28-current-state.md` and the October research.
-3. **Runtime integration contract forks** — decide the ten forks in `.private/drafts/runtime-integration-contract-2026-05-02.md`, or retire them if the future state changes direction.
-4. **Agent hooks reference implementation** — bring in the agent hooks article (deterministic lifecycle hooks: PreToolUse maps to #7/#8, PostToolUse to #6/#10, SessionStart to #14) and scope a hooks-based MVC reference implementation in middleware mode.
-5. **Refresh `docs/agf-primer.md` and the external context bundle.** Both are as of May 2026.
+2. ~~**Future-state conversation**~~: held 2026-11-10 (Decision #12: Practitioner's Map) and sharpened 2026-12-16 (Decision #15: Graceful Relinquishment).
+3. ~~**Runtime integration contract forks**~~: resolved 2026-11-27 via Decision #14 (4 GDR v1.1 lifecycle/atomicity rules adopted; 6 wire-level concurrency forks deferred).
+4. **Agent hooks reference implementation** — bring in the agent hooks article (deterministic lifecycle hooks: PreToolUse maps to #7/#8, PostToolUse to #6/#10, SessionStart to #14) and scope a hooks-based MVC reference implementation in middleware mode (see also `runtime-crosswalk.mdx`).
+5. ~~**Refresh `docs/agf-primer.md` and the external context bundle**~~: refreshed for v0.3.0 (2026-11-27) and v0.4.0 (2026-12-16).
 6. ~~**Disk cleanup**~~: done 2026-11-10. The two untrimmed MCP Dev Summit originals (about 12.5 GB) were deleted from `.private/research/AAIF/`.
+7. ~~**Graceful Relinquishment policy + Worked Example #2 (`v0.4.0`)**~~: shipped 2026-12-16 (Decision #15 + Relinquishment Matrix + `worked-example-enterprise-gate.mdx` with 3 schema-validated `GDR v1.1` receipts + deep-doc drift scrub + orphan diagram cleanup).
+8. **Cold practitioner field trial (F33)** — test https://agf.jessepike.dev against the four `intent.md` tests with 3–5 external security or risk leaders.
+9. **GDR v1.2 candidate (from Worked Example #2)** — evaluate permitting `date-time` timestamps alongside `date` on `authorization.valid_from`/`valid_until` for sub-day runtime release and reconciliation windows, and document pre-authorized life-safety contingency guidance in `docs/governance-decision-record.md`.
 
 ---
 
@@ -215,11 +216,11 @@ Each crosswalk: table of standard controls/requirements → AGF primitive → co
 ### ~~Rings-model canonical diagram selection~~ — RESOLVED 2026-04-24
 - v6 selected as canonical, superseding v1. v2–v5 removed. v6 renamed to `rings-model-governed-agentic-systems.png` and synced to `agf-docs/public/diagrams/`. Generation prompt archived in `diagrams/DIAGRAM-SPECS.md` under "Rings Model — Canonical (2026-04-22)".
 
-### Primitive upgrades (driven by 2026-04-17 extractions)
-- Primitive #14 Identity & Attribution — 10-point upgrade spec in `.private/research/extractions-2026-04-17/ms-docs-and-csa-identity.md` §11
-- Primitive #15 Resilience → rename "Agent SRE"; add SLOs, error budgets, chaos engineering (Microsoft AGT framing)
-- OTAA invariant rollout across existing primitives — each primitive audited against Observable/Traceable/Auditable/Agent-operable; gaps flagged
-- Machine-form schemas per primitive (dual-form principle implementation) — JSON/YAML with control mappings, MUST/SHOULD/MAY requirements, evidence schemas, test criteria
+### Primitive upgrades (driven by 2026-04-17 extractions — re-scoped by Decision #15)
+- Under Decision #15 (Graceful Relinquishment, 2026-12-16), standalone machine-form schemas across all 19 primitives are **retired**; AGF retains `docs/schemas/gdr.yaml` as its focused machine schema and cedes wire/catalog schemas to institutional standards.
+- Primitive #14 Identity & Attribution — `Watch / Ready to Cede` (tracking NIST NCCoE / CAISI & IETF AIMS before expanding local spec).
+- Primitive #15 Resilience — `Ceded to Institutional Standard` (OWASP ASI / MITRE ATLAS / Microsoft Failure Modes / SRE).
+- OTAA invariant rollout — enforced at gate boundaries via `GDR v1.1`; no blanket RFC-2119 rewrite across all 19 primitives (D14/D15).
 
 ### Profile doc upgrades
 - `docs/profiles/security-profile.md` — add Microsoft Failure Mode Taxonomy section (28 modes, 2×2, per-mode primitive mapping)
@@ -273,14 +274,9 @@ Residual tooling items. MI-F03/F04/F05 shipped in commit `3afefb4` (pre-push hoo
 - Q4: Taxonomy Updates — Ready for review (older)
 - ~~Q5: Relationship to Frameworks~~ **PROMOTED 2026-04-21** as `docs/relationship-to-frameworks.md` (commit `0e04172`).
 
-### Diagram orphan triage (NEW 2026-05-01)
+### ~~Diagram orphan triage~~ — RESOLVED 2026-12-16 (partial)
 
-Pre-campaign alignment audit surfaced 9 zero-reference PNGs in `diagrams/`. None deployed via site mirror (7/9 missing from `agf-docs/public/diagrams/`). 4 of the 9 are referenced from `CHANGELOG.md` 0.2.0 entry (`agent-harness-*` set + agent-environment) — intentional artifacts for the agent-harness repo to reference. 5 are real orphans:
-
-- `1_rings_model.png`, `2_deployment_modes.png`, `4_composition_patterns.png`, `5_multi_agent_coordination.png` — numbered originals from pre-2026-04-21 set; superseded by named versions
-- `multi-agent-coordination.png` — likely duplicate of `5_multi_agent_coordination.png`
-
-Decision needed: delete from canonical (zero history value), move to `diagrams/_archive/` (preserve), or log retirement in `DIAGRAM-SPECS.md`. Recommend **delete** for the four numbered originals (clearly superseded by named versions in the 2026-04-21 macro set + the 2026-04-22 canonical rings-model set) and **delete** for `multi-agent-coordination.png` if confirmed duplicate of named version. Not campaign-blocking; deferred.
+Four superseded numbered originals (`diagrams/1_rings_model.png`, `2_deployment_modes.png`, `4_composition_patterns.png`, `5_multi_agent_coordination.png`) deleted from `diagrams/` in v0.4.0 (preserved in git history). `diagrams/multi-agent-coordination.png` kept intact as it remains mirrored under `agf-docs/public/diagrams/`.
 
 ### Future / low priority (NEW 2026-04-22)
 - ISO 42001 clause verification — confirm Clauses 7.5 + 9.3 against official ISO text (paywalled). High-confidence based on Annex SL but not independently verified during GDR doc Standards section drafting. Soften citations if numbers are wrong.
