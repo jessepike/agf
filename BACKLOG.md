@@ -15,6 +15,8 @@ Prioritized work queue. P0 = blocking. P1 = high value. Active = in progress. Ba
 7. ~~**Graceful Relinquishment policy + Worked Example #2 (`v0.4.0`)**~~: shipped 2026-12-16 (Decision #15 + Relinquishment Matrix + `worked-example-enterprise-gate.mdx` with 3 schema-validated `GDR v1.1` receipts + deep-doc drift scrub + orphan diagram cleanup).
 8. **Cold practitioner field trial (F33)** — test https://agf.jessepike.dev against the four `intent.md` tests with 3–5 external security or risk leaders.
 9. **GDR v1.2 candidate (from Worked Example #2)** — evaluate permitting `date-time` timestamps alongside `date` on `authorization.valid_from`/`valid_until` for sub-day runtime release and reconciliation windows, and document pre-authorized life-safety contingency guidance in `docs/governance-decision-record.md`.
+10. **AGF Gap & First-30-Days Diagnostic workflow** — package a lightweight, repeatable diagnostic using the Source Guide, Decision #15 Relinquishment Matrix, and 3–5 real agent workflows so teams can turn named gaps into a concrete 30-day action plan (doubles as the structured field-trial instrument for F33).
+11. **Visible release-evolution cadence** — accompany every minor AGF release with a concise public evolution note on `jessepike.dev` (started with `v0.4.0` on 2026-12-16) explaining what changed, what AGF ceded to institutional standards, and what remains open.
 
 ---
 

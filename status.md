@@ -27,9 +27,9 @@ Purpose (reconfirmed 2026-11-10 and sharpened 2026-12-16): AGF is a **practition
 
 ## Next
 
-1. Run a cold field trial of https://agf.jessepike.dev against the four tests in `intent.md` with 3–5 working security or risk leaders (closes F33 external adoption proof).
+1. Run a cold field trial of https://agf.jessepike.dev against the four tests in `intent.md` with 3–5 working security or risk leaders (closes F33 external adoption proof), paired with a repeatable **AGF Gap & First-30-Days Diagnostic** workflow (`BACKLOG.md` #10).
 2. Consider a `gdr.yaml` `1.2` enhancement if field adopters confirm sub-day `valid_until` timestamps and life-safety contingency guidance (surfaced by Worked Example #2).
-3. Publish a brief `v0.4.0` release/evolution note on `jessepike.dev` and confirm whether to apply the optional 2-sentence Graceful Relinquishment addition to `intent.md`.
+3. Keep the public release-evolution cadence active on `jessepike.dev` for every minor release (`v0.4.0` post published 2026-12-16; `intent.md` updated 2026-12-16 with Jesse's approval).
 
 ## Known housekeeping
 

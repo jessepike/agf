@@ -1,7 +1,7 @@
 # Concepts — Intent
 
 **Status:** Active
-**Last updated:** 2026-11-27 (generalized item 3 under "What We're Building Toward"; "Who This Is For" added 2026-11-10; the rest is unchanged since 2026-03-17)
+**Last updated:** 2026-12-16 (added gap-to-action thinking tool and Graceful Relinquishment sentence under "Who This Is For"; item 3 under "What We're Building Toward" generalized 2026-11-27; "Who This Is For" added 2026-11-10; the rest is unchanged since 2026-03-17)
 
 ---
 
@@ -28,7 +28,7 @@ This reader has to work across many sources at once: NIST, OWASP, CSA, ISO, the 
 - where no source gives an answer, with a proposal or a clearly marked gap
 - where to begin and what to do next
 
-AGF does not replace these sources and does not compete with the bodies that publish them. New material appears in AGF only where a gap needs a bridge.
+AGF is also a practical thinking tool: once a team names a gap in their program, AGF helps them decide how to address it next. AGF does not replace these sources and does not compete with the bodies that publish them. New material appears in AGF only where a gap needs a bridge — and as institutional standards mature to cover an area AGF previously bridged, AGF explicitly cedes and retires its local specifics rather than keeping parallel vocabulary alive.
 
 ### How to judge AGF
 
